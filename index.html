@@ -603,7 +603,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <header><div class="wrap top">
 <a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a>
 <nav id="menu" aria-label="Hoofdnavigatie">
-<a href="#hoe">Hoe het werkt</a><a href="#opdrachtgevers">Opdrachtgevers</a><a href="#fabrikanten">Fabrikanten</a><a href="#flex">NMU Flex</a>
+<a href="#hoe">Hoe het werkt</a><a href="#fabrikanten">Voor fabrikanten</a><a href="#flex">NMU Flex</a>
 <a href="#over">Over NMU</a><a class="mobile" href="#aansluiten">Aansluiten als fabrikant</a><a class="mobile" href="mijn-nmu.html">Mijn NMU</a>
 </nav>
 <div class="actions"><a href="mijn-nmu.html" class="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Mijn NMU</a><a href="#offerte" class="btn small">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -616,10 +616,9 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div class="heroText">
 <div class="eyebrow identity">Nederlandse Maak Unie <a href="#pilot">Gratis pilot</a></div>
 <h1 id="mainTitle">De Nederlandse maakindustrie <span>binnen handbereik.</span></h1>
-<p class="lead">Beschrijf wat je wilt laten maken, met of zonder tekening. NMU zoekt passende fabrikanten voor <span style="white-space:nowrap">CNC-frezen</span>, <span style="white-space:nowrap">CNC-draaien</span>, lasersnijden en plaatbewerking.</p>
-<div class="buttons"><a class="btn accent" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button type="button" class="btn outline" id="uploadNow"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> <!--pilot:drawing-->Tekening kiezen<!--/pilot--></button></div>
-<small class="trialHint"><!--pilot:hero-->Probeer het met fictieve gegevens. Je aanvraag wordt niet verstuurd.<!--/pilot--></small>
-<div class="forFactory"><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg><span>Fabrikant? <a href="#fabrikanten">Zo bereik je nieuwe inkopers <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></span></div>
+<p class="lead">Vind een Nederlandse fabrikant, met of zonder tekening. Zelf fabrikant? Bereik nieuwe opdrachtgevers.</p>
+<div class="buttons"><a class="btn accent" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten"><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg> Als fabrikant aansluiten</a></div>
+<small class="trialHint"><!--pilot:hero-->Gebruik fictieve gegevens. Je aanvraag wordt niet verstuurd.<!--/pilot--></small>
 </div>
 <figure id="showcase" aria-label="Voorbeelden van maakwerk" aria-roledescription="carrousel">
 <div class="orbit" aria-hidden="true"></div>
@@ -650,21 +649,23 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </dialog>
 </div></div>
 <div class="trust"><div class="wrap">
-<div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Maximaal vijf fabrikanten per aanvraag</div><div><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Jij kiest wie je tekening ziet</div><div><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> <!--pilot:sample--><a href="#mijn-nmu">Vergelijk voorbeeldoffertes →</a><!--/pilot--></div>
+<div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Tot vijf passende fabrikanten</div><div><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Jij kiest wie je tekening ziet</div><div><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> <!--pilot:sample--><a href="#mijn-nmu">Vergelijk voorbeeldoffertes →</a><!--/pilot--></div>
 </div></div>
 <section class="wrap processes" aria-labelledby="procTitle">
- <div class="row"><h2 id="procTitle">Kies je bewerking</h2><a class="link" href="#offerte">Ik weet het nog niet →</a></div>
+<div class="row"><h2 id="procTitle">Wat wil je laten maken?</h2><button type="button" class="link" id="uploadNow"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> <!--pilot:drawing-->Tekening kiezen<!--/pilot--></button></div>
  <div class="techgrid photos" id="processCards"></div>
-</section>
+<a class="link unsure" href="#offerte" data-tech="5">Nog geen bewerking gekozen? Beschrijf je idee →</a></section>
 <div class="wrap space" id="hoe" tabindex="-1">
 <div class="row heading"><h2>Zo werkt NMU</h2><div class="switch" role="group" aria-label="Bekijk de stappen voor">
 <button aria-pressed="true" data-how="0">Opdrachtgevers</button><button aria-pressed="false" data-how="1">Fabrikanten</button></div></div>
-<div id="steps" class="steps" aria-live="polite"></div><a id="stepsLink" class="link" href="#opdrachtgevers">Meer voor opdrachtgevers <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<div id="steps" class="steps" aria-live="polite"></div>
+<div class="buttons stepActions"><a class="btn accent" id="startBuy" href="#offerte">Aanvraag maken →</a><a class="btn accent" id="startMake" href="#aansluiten" hidden>Gratis profiel maken →</a>
+<button type="button" class="btn outline" id="tryExample" aria-expanded="false" aria-controls="exampleArea">Bekijk een voorbeeld</button></div>
 </div>
-<section class="demoMatch" aria-labelledby="tryMatch"><div class="wrap space split">
+<div id="exampleArea" hidden><section class="demoMatch" aria-labelledby="tryMatch"><div class="wrap space split">
  <div><div class="eyebrow"><span class="bars"></span>Automatische selectie</div>
  <h2 id="tryMatch">Welke fabrikant past bij je opdracht?</h2>
- <p class="lead">Probeer het met een voorbeeld. Kies een onderdeel en verander het aantal. Je ziet meteen welke fictieve fabrikanten het materiaal, de maten en de serie aankunnen.</p>
+ <p class="lead">Kies een onderdeel en pas het aantal aan. Bekijk welke voorbeeldbedrijven de serie kunnen maken.</p>
  <div id="partPicks" role="group" aria-label="Kies een voorbeeldonderdeel"></div>
  <label for="matchQty" class="row">Aantal stuks <output id="matchAmount" for="matchQty"></output></label>
  <input id="matchQty" type="range" min="10" max="2000" step="10" value="100">
@@ -675,8 +676,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
  <a class="link" id="matchAction" href="#offerte">Start een eigen aanvraag →</a></div>
 </div></section>
 <section class="tint joinBand"><div class="wrap space split makersIntro">
-<div><div class="eyebrow"><span class="bars"></span>Voor fabrikanten</div><h2>Laat nieuwe inkopers je vinden</h2>
-<p class="lead">Weinig tijd voor marketing? Vul één keer in wat je maakt, met welke materialen en in welke aantallen. Bij een passende aanvraag kan NMU je automatisch voorstellen aan een nieuwe inkoper.</p>
+<div><div class="eyebrow"><span class="bars"></span>Voorbeeld voor fabrikanten</div><h2>Een inkoper zoekt 120 flensbussen</h2>
+<p class="lead">Je kunt messing draaien en de serie past op je machine. NMU kan je bedrijf daarom voorstellen, ook als de inkoper je nog niet kent.</p>
 <a class="btn accent" href="#aansluiten">Gratis profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <div class="panel matchExample"><div class="row"><strong>Past deze aanvraag bij jou?</strong><small>Voorbeeld</small></div>
 <div class="preview"><img id="matchPart" alt="Gedraaide flensbus van messing" width="190" height="152"><div><b>120 flensbussen</b><small>Messing · Ø 92 mm</small></div></div>
@@ -684,42 +685,12 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <b>CNC-draaien</b><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Draaibank</span>
 <b>Ø 92 mm</b><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Tot Ø 250 mm</span>
 <b>120 stuks</b><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 100–1.000 stuks</span></div>
-</div></div></section>
-</section>
-<section data-page="opdrachtgevers" hidden>
-<div class="tint"><div class="wrap space split">
-<div><div class="eyebrow">Voor opdrachtgevers</div><h1>Vind een fabrikant voor je onderdeel.</h1>
-<p class="lead">Bespaar tijd door je specificaties één keer in te vullen. NMU zoekt tot vijf Nederlandse fabrikanten die passen bij je onderdeel. Jij kiest wie je uitnodigt voor een offerte.</p>
-<a href="#offerte" class="btn accent">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-<div class="panel"><div class="row"><strong>Aanvraag voorbereiden</strong><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
-<ul class="lines"><li><b>Vorm en maat</b>Voeg een STEP-, DXF- of PDF-bestand toe en vermeld welke maten en toleranties belangrijk zijn.</li>
-<li><b>Materiaal en afwerking</b>Vermeld de legering en eventuele nabehandeling, zoals anodiseren.</li>
-<li><b>Aantal en planning</b>Geef de seriegrootte en de gewenste leverdatum door.</li></ul></div>
-</div></div>
-<div class="wrap space"><h2>Wat wil je laten maken?</h2><p>Kies een bewerking. Dan vullen we die alvast in op je aanvraag.</p>
-<div class="techgrid photos" id="techgrid"></div><!--pilot:other--><a class="link" href="#offerte" data-tech="4">Andere techniek beschrijven (buiten de pilot) →</a><!--/pilot--></div>
-<div class="tint"><div class="wrap space split"><h2>Welke offerte past het best?</h2><div><p>Een lage stukprijs zegt weinig als er nog instelkosten of transport bijkomen. Vergelijk de totaalprijs voor je hele serie, de afgesproken afwerking en de leverdatum.</p><a class="link" href="#mijn-nmu"><!--pilot:compare-->Vergelijk voorbeeldoffertes<!--/pilot--> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div>
-</section>
-<section data-page="fabrikanten" hidden>
-<div class="tint"><div class="wrap space split">
-<div><div class="eyebrow">Voor fabrikanten</div><h1>Kom in beeld bij nieuwe opdrachtgevers.</h1>
-<p class="lead">Een inkoper zoekt bijvoorbeeld een bedrijf dat 80 rvs-beugels kan zetten. Past dat bij je machines en seriegrootte? Dan kan NMU je voorstellen, ook als die inkoper je bedrijf nog niet kent.</p>
-<a href="#aansluiten" class="btn accent">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Volledig online · Gratis tijdens de pilot</p></div>
-<div class="panel"><div class="row"><strong>Uitnodiging voor een offerte</strong><small>Voorbeeld</small></div>
-<div class="preview"><img id="shaft" width="190" height="152" alt="Gezette rvs-beugel"><div><b>Gezette beugel</b><small>Plaatbewerking · rvs</small></div></div>
-<dl class="spec"><div><dt>Serie</dt><dd>Eenmalig · 80 stuks</dd></div><div><dt>Plaatdikte</dt><dd>2 mm</dd></div><div><dt>Gewenste levering</dt><dd>Binnen 4 weken</dd></div></dl></div>
-</div></div>
-<div class="wrap space"><h2>Van profiel naar offerte</h2>
-<div class="steps">
-<article><em>01</em><h3>Maak je profiel</h3><p>Vul zelf in welke bewerkingen je in Nederland uitvoert. Vermeld je machines, materialen en seriegroottes. Dat kan volledig online.</p></article>
-<article><em>02</em><h3>Kom in beeld bij inkopers</h3><p>NMU vergelijkt aanvragen automatisch met je profiel. De inkoper ziet eerst wat je kunt maken. Je bedrijfsnaam en contactgegevens blijven afgeschermd.</p></article>
-<article><em>03</em><h3>Kies waarop je reageert</h3><p>De inkoper kan maximaal vijf fabrikanten uitnodigen. Jij beslist per uitnodiging of je een offerte uitbrengt. Andere fabrikanten zien je prijs niet.</p></article>
-</div><a class="link" href="#flex">Vrije capaciteit aanbieden met NMU Flex <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="tint"><div class="wrap space split"><h2>De pilot is volledig kosteloos.</h2><div><p>Probeer met een voorbeeldprofiel hoe inkopers je vinden voor CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking. Ook NMU Flex is gratis.</p><a href="#pilot" class="link">Bekijk de pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div>
+</div></div></section></div>
 </section>
 <section data-page="flex" hidden>
 <div class="tint"><div class="wrap space split flexHero">
 <div><div class="eyebrow"><span class="bars"></span>Vrije productiecapaciteit</div><h1>NMU Flex</h1>
-<p class="lead">Heb je speling in je planning? Met NMU Flex geef je aan wanneer je de onderdelen uiterlijk nodig hebt. De fabrikant kan vrije machine-uren benutten en eventueel korting geven.</p>
+<p class="lead">Jij kiest de uiterste leverdatum. De fabrikant plant je order in vrije machine-uren en kan daarvoor korting geven.</p>
 <h2 id="chooseTechnique">Kies een bewerking</h2>
 <div id="flexTech" role="group" aria-labelledby="chooseTechnique"></div>
 <a class="link" id="flexQuote" href="#offerte">Aanvraag maken met NMU Flex <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -743,9 +714,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <small class="localNotice"><!--pilot:capacity-->Alleen in dit tabblad. Er worden geen uren gepubliceerd of geboekt.<!--/pilot--></small>
 <div class="error" id="flexError" role="alert"></div><div id="flexOffers" aria-live="polite"></div>
 </div></div></div>
-<div class="wrap space modes"><div class="eyebrow">Voor opdrachtgevers</div><h2>Wanneer heb je je onderdelen nodig?</h2><p>Kies de planning die bij je opdracht past. Vergelijk daarna de prijs en de leverdatum in elke offerte.</p><div id="modeLinks" class="steps"></div></div>
-<div class="wrap space split roles"><div><h2>Wanneer is Flex voordeliger?</h2><p>Elke fabrikant hanteert een eigen prijs. Een offerte met korting kan dus duurder zijn dan een andere zonder korting. Vergelijk wat je in totaal betaalt en wanneer je bestelling aankomt.</p><a class="link" href="#mijn-nmu"><!--pilot:flexcompare-->Vergelijk voorbeeldoffertes<!--/pilot--> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-<div><h2>Ruimte in je planning?</h2><p>Kies de bewerking, de productieweek en het aantal vrije uren. Geef aan hoeveel stuks je kunt maken. Je beslist per aanvraag of je een offerte uitbrengt.</p><a class="btn" href="#aansluiten">Aansluiten als fabrikant <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+<div class="wrap flexNext"><a class="link" href="#mijn-nmu"><!--pilot:flexcompare-->Vergelijk voorbeeldoffertes<!--/pilot--> →</a>
+<a class="link" href="#aansluiten">Als fabrikant aansluiten →</a></div>
 </section>
 <section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Voorbeeldoffertes</h1><a class="btn" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <p>De offertes zijn fictief en staan los van je eigen aanvraag. Je keuzes en concepten verdwijnen als je dit tabblad vernieuwt of sluit.</p>
@@ -762,17 +732,16 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div></section>
 <section data-page="offerte" class="formpage" hidden>
 <div class="wrap space work">
-<aside><div class="eyebrow">Voor opdrachtgevers</div><h1>Aanvraag maken</h1><p>Beschrijf je onderdeel of kies een tekening. Bekijk welke voorbeeldprofielen passen en download je aanvraag als concept.</p>
-<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Je tekening blijft op je apparaat.</p><p class="note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Kosteloos tijdens de pilot</p>
-<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> <span><b>Toekomstige functie</b><br>Nu vul je de specificaties zelf in. Later willen we met AI je tekening uitlezen en een stuklijst voorstellen die je kunt controleren.</span></p></aside>
+<aside><div class="eyebrow">Voor opdrachtgevers</div><h1>Aanvraag maken</h1><p>Begin met een omschrijving of tekening. Daarna zie je welke voorbeeldbedrijven passen.</p>
+<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Je tekening blijft op je apparaat.</p></aside>
 <form id="quote" class="panel" novalidate>
 <div class="pilotNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Gratis pilot · Gebruik fictieve gegevens. Er wordt niets verstuurd.</div>
 <div class="progress"></div>
 <div class="step" data-title="Onderdeel">
 <h2>Wat wil je laten maken?</h2>
-<div class="drop"><input type="file" id="drawing" multiple accept=".step,.stp,.dxf,.pdf,.dwg" aria-label="Tekening toevoegen" aria-describedby="types"><span><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><strong>Kies een tekening of sleep bestanden hierheen</strong><small id="types">STEP, STP, DXF, DWG of PDF</small></div>
+<div class="drop"><input type="file" id="drawing" multiple accept=".step,.stp,.dxf,.pdf,.dwg" aria-label="Tekening toevoegen" aria-describedby="types"><span><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><strong>Tekening toevoegen (optioneel)</strong><small id="types">STEP, STP, DXF, DWG of PDF</small></div>
 <div class="filelist" aria-live="polite"></div><div class="fileerror error" role="alert"></div>
-<small>Gebruik een voorbeeldtekening zonder bedrijfsnaam of contactgegevens. Controleer ook het titelblok en de bestandsnaam.</small><label>Omschrijving <small>(verplicht zonder tekening)</small><textarea name="Omschrijving" rows="2" placeholder="Bijv. lagerhuis met vier montagegaten"></textarea></label>
+<small>Gebruik een voorbeeldbestand zonder bedrijfsnaam of contactgegevens.</small><label>Omschrijving <small>(nodig als je geen tekening hebt)</small><textarea name="Omschrijving" rows="2" placeholder="Bijv. lagerhuis met vier montagegaten"></textarea></label>
 <div class="pair"><label>Techniek<select name="Techniek" id="tech"></select></label><label>Aantal stuks *<input name="Aantal stuks" type="number" min="1" step="1" required inputmode="numeric" placeholder="Bijv. 100"></label></div>
 <div class="pair"><label>Materiaal<input name="Materiaal" placeholder="Bijv. aluminium 6082"></label><label><span id="deadlineHint">Gewenste levertijd</span><input name="Gewenste levertijd" placeholder="Bijv. binnen 4 weken"></label></div>
 <fieldset><legend>Planning</legend><div class="delivery" id="delivery"></div><small id="flexTip" hidden>Geef je uiterste leverdatum op. De fabrikant kan vrije uren gebruiken en eventueel korting aanbieden.</small></fieldset><details><summary>Afmetingen, toleranties en soort opdracht</summary>
@@ -789,13 +758,13 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div></section>
 <section data-page="aansluiten" class="formpage" hidden>
 <div class="wrap space work">
-<aside><div class="eyebrow">Voor fabrikanten</div><h1>Bedrijfsprofiel maken</h1><p>Laat zien wat je kunt maken en bekijk welke voorbeeldaanvraag bij je bedrijf past. Je kunt je profiel daarna downloaden.</p>
-<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Je profiel wordt niet gepubliceerd.</p><p class="note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Kosteloos tijdens de pilot</p></aside>
+<aside><div class="eyebrow">Voor fabrikanten</div><h1>Bedrijfsprofiel maken</h1><p>Ontdek welke aanvragen passen bij jouw machines en materialen.</p>
+<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Je profiel wordt niet gepubliceerd.</p></aside>
 <form id="join" novalidate class="panel">
 <div class="pilotNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Gratis pilot · Gebruik fictieve gegevens. Er wordt niets verstuurd.</div>
 <div class="progress"></div>
 <div class="step" data-title="Technieken">
-<h2>Wat maak je zelf in Nederland?</h2><p>Kies CNC-frezen, CNC-draaien, lasersnijden of plaatbewerking. Beschrijf je machines en werkbereik. Andere technieken kun je vermelden, maar daarvoor zijn er nog geen voorbeeldaanvragen.</p>
+<h2>Wat maak je zelf in Nederland?</h2><p>Kies je bewerkingen en beschrijf je machines. Voor andere technieken zijn nog geen voorbeelden beschikbaar.</p>
 <fieldset id="abilities"><legend class="sr">Technieken *</legend><div class="chips"></div></fieldset>
 <div id="machinePanels"></div>
 <div class="drop"><input type="file" id="machines" multiple accept=".pdf,.xlsx,.xls,.csv" aria-label="Machinelijst toevoegen" aria-describedby="machTypes"><span><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><strong>Machinelijst toevoegen (optioneel)</strong><small id="machTypes">PDF, Excel of CSV · Kies of sleep bestanden</small></div>
@@ -816,8 +785,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <label class="tick"><input type="checkbox" name="Vertrouwelijkheid" required value="Akkoord"><span>Ik ga vertrouwelijk om met tekeningen en gegevens van opdrachtgevers.</span></label>
 </div></form></div></section>
 <section data-page="over" hidden>
-<div class="tint"><div class="wrap space split"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">NMU brengt inkopers en Nederlandse maakbedrijven online bij elkaar. Inkopers vergelijken offertes voor één aanvraag. Fabrikanten komen in beeld op basis van hun machines, materialen en seriegroottes.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
-<div class="panel"><div class="row"><strong>Zo werkt de automatische selectie</strong><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div><ul class="lines"><li><b>Online bedrijfsprofiel</b>Fabrikanten vullen zelf hun KVK-nummer in en geven aan wat ze in Nederland produceren.</li><li><b>Maximaal vijf voorstellen</b>NMU zoekt profielen die bij de aanvraag passen. De inkoper ziet de technische mogelijkheden, zonder bedrijfsnamen of contactgegevens.</li><li><b>Offertes via Mijn NMU</b>De inkoper kiest wie een uitnodiging krijgt. Fabrikanten bepalen zelf of ze reageren. De inkoper vergelijkt de offertes en kiest een fabrikant.</li></ul></div></div></div>
+<div class="tint"><div class="wrap space split"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">NMU brengt opdrachtgevers en Nederlandse maakbedrijven bij elkaar. De pilot is gratis voor beide partijen.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+<div class="panel"><h2>Wat kun je uitproberen?</h2><p>Maak een aanvraag of bedrijfsprofiel voor CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.</p><p><!--pilot:pilot-->Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd of gepubliceerd.<!--/pilot--></p><a class="link" href="#hoe">Zo werkt NMU →</a></div></div></div>
 <section class="wrap space faq" id="vragen" aria-labelledby="faqTitle" tabindex="-1">
 <div class="row heading"><h2 id="faqTitle">Veelgestelde vragen</h2>
 <div class="switch" role="group" aria-label="Kies een onderwerp">
@@ -851,16 +820,13 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div>
 </section>
 </section>
-<section data-page="pilot" hidden>
-<div class="wrap space"><div class="eyebrow"><span class="bars"></span>De NMU-pilot</div><h1>Probeer NMU gratis</h1><p class="lead">Ontdek hoe je werk uitbesteedt of nieuwe opdrachtgevers bereikt. Alle functies zijn gratis tijdens de pilot, voor CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.</p>
-<div class="steps pricing"><article><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><h3>Werk uitbesteden</h3><p><!--pilot:buyer-->Maak een concept en kies welke voorbeeldprofielen bij je onderdeel passen.<!--/pilot--></p><a class="link" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article><article><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg><h3>Opdrachten vinden</h3><p><!--pilot:maker-->Maak een profiel en zie bij welke voorbeeldaanvraag je in beeld komt.<!--/pilot--></p><a class="link" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article><article><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Vrije uren benutten</h3><p>Vul je vrije machine-uren in en bereken wat een eventuele korting betekent voor de prijs.</p><a class="link" href="#flex">Probeer NMU Flex <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article></div>
-<p class="note"><!--pilot:pilot-->Gebruik fictieve gegevens. Download je concept voordat je de pagina sluit. Je verstuurt geen aanvragen en er komt geen overeenkomst tot stand.<!--/pilot--></p></div></section></main>
+</main>
 <footer><div class="wrap">
 <div class="foot">
 <div><a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a><p>Nederlandse Maak Unie</p></div>
 <div><b>Opdrachtgevers</b><a href="#opdrachtgevers">Productie uitbesteden</a><a href="#offerte">Aanvraag maken</a></div>
 <div><b>Fabrikanten</b><a href="#fabrikanten">Nieuwe klanten bereiken</a><a href="#aansluiten">Aansluiten als fabrikant</a></div>
-<div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#flex">NMU Flex</a><a href="mijn-nmu.html">Mijn NMU</a><a href="#over">Over NMU</a><a href="#vragen">Veelgestelde vragen</a><a href="#pilot">Gratis pilot</a></div></div>
+<div><b>Platform</b><a href="#flex">NMU Flex</a><a href="mijn-nmu.html">Mijn NMU</a><a href="#vragen">Veelgestelde vragen</a></div></div>
 <!-- gids:start --><style>.guide{margin:24px 0;border-top:1px solid #ffffff36;padding:16px 0}.guide summary{color:white;cursor:pointer;background:transparent}.guide div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding-top:16px}.guide a{color:#dedbf6;font-size:15px}</style><details class="guide"><summary>Meer over maakwerk en capaciteit</summary><div><a href="cnc-frezen.html">CNC-frezen uitbesteden</a><a href="cnc-draaien.html">CNC-draaien uitbesteden</a><a href="lasersnijden.html">Lasersnijden uitbesteden</a><a href="plaatbewerking.html">Plaatbewerking uitbesteden</a><a href="kleine-series.html">Kleine series laten produceren</a><a href="spoedproductie.html">Spoedproductie in Nederland</a><a href="machinecapaciteit.html">Vrije machinecapaciteit benutten</a><a href="opdrachtgevers-vinden.html">Nieuwe opdrachtgevers vinden als maakbedrijf</a></div></details><script>
 window.addEventListener('load',()=>{
 const topic=new URLSearchParams(location.search).get('bewerking');
@@ -1016,15 +982,12 @@ $('#prev').onclick=()=>showPart(slide-1);$('#next').onclick=()=>showPart(slide+1
 let start;
 $('#art').addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
 $('#art').addEventListener('touchend',e=>{if(!start)return;let t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(t.clientY-start.clientY))showPart(slide-Math.sign(dx));start=null},{passive:true});
-$('#matchPart').src=$('img',parts[1]).src;$('#shaft').src=$('img',parts[3]).src;
+$('#matchPart').src=$('img',parts[1]).src;
 techs.forEach((t,i)=>{
  const a=el('a','');a.href='#offerte';a.dataset.tech=i;
  a.setAttribute('aria-label',displayTech(t)+' — aanvraag maken');
  a.innerHTML='<span class="row"><b>'+displayTech(t)+'</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>';
- a.className='process photo'+i;$('#techgrid').append(a);
- const card=a.cloneNode(true);
-
- $('#processCards').append(card);
+ a.className='process photo'+i;$('#processCards').append(a);
 });
 const illustrations=[
 '<g transform="translate(57 16) rotate(-8 44 43)"><rect x="-6" y="5" width="82" height="90" rx="6" fill="#e2ddff"/><path d="M2 0h58l20 20v68H2Z" fill="white"/><path d="M60 0v21h20M14 69h36M14 77h22"/><g transform="translate(14 17)"><path d="M0 14 22 3l22 11v17L22 42 0 31Z" fill="#f3f1ff"/><path d="m0 14 22 11 22-11M22 25v17"/><ellipse cx="22" cy="14" rx="9" ry="4"/></g></g><circle cx="142" cy="82" r="20" fill="#6040ee"/><path d="M142 91V73m-7 7 7-7 7 7" stroke="white" stroke-width="2.6"/>',
@@ -1035,14 +998,26 @@ const illustrations=[
 '<rect x="47" y="16" width="112" height="89" rx="9" fill="white"/><path d="M47 40h112M71 8v17m63-17v17" stroke-width="3"/><path fill="#ddd7ff" d="M63 53h18v15H63zm27 0h18v15H90zm27 0h18v15h-18zM63 77h18v15H63z"/><circle cx="140" cy="82" r="24" fill="#6040ee"/><path d="m129 82 8 8 15-17" stroke="white" stroke-width="3"/>'
 ];
 const steps=[
-[['Beschrijf je onderdeel','Kies CNC-frezen, CNC-draaien, lasersnijden of plaatbewerking. Voeg een tekening of omschrijving toe.'],['Bekijk de voorstellen','NMU zoekt automatisch naar passende fabrikanten. Jij kiest wie je uitnodigt en wie je tekening mag zien.'],['Vergelijk de offertes','Leg totaalprijs, leverdatum en ervaring naast elkaar. Je maakt de productieafspraken rechtstreeks met de gekozen fabrikant.']],
-[['Maak een profiel','Kies welke bewerkingen je in Nederland uitvoert, van CNC-frezen en CNC-draaien tot lasersnijden en plaatbewerking.'],['Bereik nieuwe inkopers','Bij een passende aanvraag kan NMU je profiel automatisch voorstellen. Zo kom je in beeld bij inkopers buiten je eigen netwerk.'],['Reageer op uitnodigingen','Jij kiest wanneer je een offerte uitbrengt. Kiest de inkoper voor jou? Dan spreken jullie samen de details af.']]
+[['Beschrijf je onderdeel','Een omschrijving en het aantal stuks zijn genoeg om te starten. Een tekening mag je toevoegen.'],['Kies je fabrikanten','NMU zoekt passende bedrijven. Jij bepaalt wie je uitnodigt en wie je tekening ziet.'],['Vergelijk de offertes','Vergelijk totaalprijs en leverdatum. Maak de afspraken rechtstreeks met de fabrikant.']],
+[['Maak je profiel','Vul één keer in wat je in Nederland maakt, met welke machines en in welke aantallen.'],['Bereik nieuwe inkopers','NMU stelt je automatisch voor bij passende aanvragen. Je bedrijfsnaam blijft eerst afgeschermd.'],['Kies je opdrachten','Jij beslist op welke uitnodigingen je reageert en welke prijs je aanbiedt.']]
 ];
 function how(i){
  $$('[data-how]').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  $('#steps').innerHTML=steps[i].map(([title,copy],j)=>`<article><em>0${j+1}</em><svg aria-hidden="true" class="diagram" viewBox="0 0 206 120" stroke="#5737db" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${illustrations[i*3+j]}</svg><h3>${title}</h3><p>${copy}</p></article>`).join('');
- const who=i?'fabrikanten':'opdrachtgevers';$('#stepsLink').href='#'+who;$('#stepsLink').innerHTML='Meer voor '+who+' <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
+ $('#startBuy').hidden=!!i;$('#startMake').hidden=!i;
+ $('.demoMatch').hidden=!!i;$('.joinBand').hidden=!i;
+ showExample(false);
 }
+function showExample(open){
+ const b=$('#tryExample');
+ $('#exampleArea').hidden=!open;
+ b.setAttribute('aria-expanded',String(open));
+ b.textContent=open?'Voorbeeld sluiten':$('#startBuy').hidden?'Bekijk een voorbeeldaanvraag':'Probeer de matching';
+}
+$('#tryExample').onclick=()=>{
+ showExample($('#exampleArea').hidden);
+ if(!$('#exampleArea').hidden)$('#tryExample').scrollIntoView({block:'start'});
+};
 $$('[data-how]').forEach((b,i)=>b.onclick=()=>how(i));how(0);
 let flexIndex=2;
 techs.forEach((name,i)=>{
@@ -1089,12 +1064,15 @@ function route(focus=true){
  closeChoice();syncChoices();
  if(location.hash==='#slots')history.replaceState(null,'','#flex');
  const hash=location.hash.slice(1),name=hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
- const page=key==='hoe'?'home':key==='vragen'?'over':key;toggle(false);
+ const onSteps=['hoe','opdrachtgevers','fabrikanten'].includes(key);
+ const page=onSteps?'home':['vragen','pilot'].includes(key)?'over':key;toggle(false);
+ if(onSteps)how(key==='fabrikanten'?1:0);
+ if(key==='pilot')topics[0].click();
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!==page);
- $$('header a').forEach(a=>a.hash==='#'+(key==='vragen'?'over':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $$('header a').forEach(a=>a.hash==='#'+(page==='over'?'over':key==='opdrachtgevers'?'hoe':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=key==='home'?titles.home:titles[key]+' | Nederlandse Maak Unie';
- const section=key==='hoe'||key==='vragen';
- const target=section?document.getElementById(key):$('main');
+ const section=onSteps||key==='vragen';
+ const target=section?document.getElementById(onSteps?'hoe':key):$('main');
  if(focus)target.focus({preventScroll:true});
  if(section)target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
 }
@@ -1104,7 +1082,7 @@ document.addEventListener('click',e=>{
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(a.classList.contains('skip')){e.preventDefault();$('main').focus({preventScroll:true});window.scrollTo(0,0);return}
  if(a.id==='flex')go(quote,0,false);
- if(a.hasAttribute('data-tech')){$('#tech').value=+a.dataset.tech===4?'Andere techniek':techs[+a.dataset.tech];go(quote,0,false)}
+ if(a.hasAttribute('data-tech')){$('#tech').value=+a.dataset.tech===5?'Nog niet zeker':+a.dataset.tech===4?'Andere techniek':techs[+a.dataset.tech];go(quote,0,false)}
  if(a.hash&&a.hash===location.hash){e.preventDefault();route()}
 });
 addEventListener('hashchange',()=>route());
@@ -1320,7 +1298,6 @@ for(const form of [quote,join]){
  go(form,0,false);
 }
 const modes=[['Express','Zo snel mogelijk','Vraag om de vroegste leverdatum. De fabrikant vermeldt een eventuele spoedtoeslag.'],['Standard','Vaste leverdatum','Geef aan wanneer je de onderdelen nodig hebt. Controleer of de fabrikant die datum kan halen.'],['Flex','Flexibele levering','Geef je uiterste leverdatum door. De fabrikant kiest een vrij moment en kan korting geven.']];
-$('#modeLinks').innerHTML=modes.map(([type,title,copy],i)=>`<article><em>NMU ${type}</em><h3>${title}</h3><p>${copy}</p><a class="link" href="#offerte" data-mode="${i}">Kies NMU ${type} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>`).join('');
 $('#delivery').innerHTML=modes.map(([type,title],i)=>`<label class="tick"><input type="radio" name="Planning" value="NMU ${type}" ${i===1?'checked':''}><span><b>${type==="Flex"?"NMU Flex":type}</b> · ${title}</span></label>`).join('');
 $('#flexQuote').dataset.mode='2';
 $('#delivery').onchange=quoteHints;
