@@ -2,6 +2,10 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Nieuwe homepagekop · 16 december 2026
+
+**De Nederlandse maakindustrie binnen handbereik.** De introductie legt uit dat je met of zonder tekening kunt beginnen en dat NMU passende fabrikanten zoekt. Ook de beschrijving voor zoekmachines en de deeltekst zijn bijgewerkt. De drie websitetests zijn geslaagd. In WebKit is de kop op 17 schermbreedtes van 320 tot 1440 pixels gecontroleerd. De aanvraagknop opent het formulier zonder verplichte bijlage.
+
 ## Website en klantteksten · 16 december 2026
 
 - De homepage verwijst rechtstreeks naar [voorbeeldoffertes](https://nitromannl.github.io/NMU-test/#mijn-nmu). Deze voorbeelden staan los van een zelfgemaakte aanvraag. De vier pilotbewerkingen zijn CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.
