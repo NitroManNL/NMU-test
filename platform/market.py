@@ -4,19 +4,31 @@ from features import *
 def fits(s,m,p):
     return (p['tech']==m['tech'] and p['material'] in m['materials'].split(',')
       and m['minimum']<=p['qty']<=m['maximum'] and all(p[k]<=m[k] for k in 'xyz') and meets(attributes(s,m['id']),p['attrs']))
+def score_match(s,r,c,flex):
+    w=workshop(s,c)
+    pref=preference(s,r['buyer'],c)
+    days=(date.fromisoformat(r['deadline'])-today()).days
+    speed=bool(w['lead'] and w['lead']<=days)
+    # Geen bonus of straf op basis van een klein aantal beoordelingen.
+    score=70+15*speed+10*bool(flex)+5*(pref=='preferred')
+    return dict(score=score,lead=w['lead'],speed=speed,domestic=w['domestic'],preference=pref)
+
 def candidates(s,r,parts):
     result=[]
+    domestic=sourcing(s,r["id"])["domestic"]
     for c in s.many('SELECT * FROM companies WHERE active=1 AND available=1 AND id<>?',r['buyer']):
         if r['cert'] and r['cert'].lower() not in [v.strip().lower() for v in c['certs'].split(',')]:continue
         machines=s.many('SELECT * FROM machines WHERE company=? AND active=1',c['id'])
         if not all(any(fits(s,m,p) for m in machines) for p in parts):continue
         flex=flex_for(s,c['id'],r,parts)
-        score=reputation(s,c['id'])
-        result.append((bool(flex),score['ontime'] if score['count']>=3 else 90,digest(r['id']+c['id']),c['id']))
+        score=score_match(s,r,c['id'],flex)
+        if score['preference']=='exclude' or (domestic and not score['domestic']):continue
+        if r['planning']=='Express' and not (score['speed'] or flex):continue
+        result.append((score['score'],digest(r['id']+c['id']),c['id']))
     ids=[x[-1] for x in sorted(result,reverse=True)]
     return ids
 def flex_for(s,c,r,parts):
-    if r['planning']!='Flex':return []
+
     rows=s.many("""SELECT m.*,f.id AS flexid,f.week,f.hours,f.discount FROM capacity f JOIN machines m ON m.id=f.machine
       WHERE m.company=? AND m.active=1 AND f.state='open' AND f.week BETWEEN ? AND ?""",c,today().isoformat(),r['deadline'])
     for v in rows:v["hours"]=remaining(s,v)
@@ -30,6 +42,12 @@ def refresh(s,r):
     seen={i['supplier'] for i in sent}
     ids=[k for k in candidates(s,r,parts_for(s,r)) if k not in seen][:5-len(sent)]
     record_matches(s,r,ids)
+    if workshop(s,r['buyer'])['flexmail']:
+        for k in ids+list(seen):
+            if k not in ids and not any(i['supplier']==k and not i['declined'] for i in sent):continue
+            weeks=flex_for(s,k,r,parts_for(s,r))
+            for f in sorted(weeks,key=lambda v:v['week'])[:1]:
+                notify(s,r['buyer'],'Passende Flex-capaciteit','Bekijk de beschikbare productieweek en vraag een offerte aan.',r['id'],'flexmatch'+r['id']+f['flexid'])
     pending=[i for i in old if not i['sent']]
     if set(ids)=={i['supplier'] for i in pending}:return
     s.sql('DELETE FROM invitations WHERE request=? AND sent IS NULL',r['id'])
@@ -68,10 +86,12 @@ def new_request(s,c,d):
     check(plan in ('Express','Standard','Flex'))
     contact_guard(s,c,field(d,'title'),field(d,'cert',80,True))
     rid=s.add('requests',buyer=c,title=field(d,'title'),deadline=day(d,'deadline'),planning=plan,nda=int(d.get('nda') is True),cert=field(d,'cert',80,True),created=now())
+    s.sql('INSERT INTO sourcing VALUES(?,?,?)',rid,int(d.get('domestic') is True),field(d,'folder',80,True))
     for n,p in enumerate(items):
         check(p.get('tech') in TECH and p.get('material') in METALS)
         pid=s.add('parts',request=rid,item=field(p,'item'),revision=field(p,'revision',32),qty=number(p,'qty'),tech=p['tech'],material=p['material'],specs=field(p,'specs',1200,True),position=n,**dimensions(p))
         store_attrs(s,pid,p)
+        s.sql('INSERT INTO catalog VALUES(?,?)',pid,field(p,'article',60,True))
         contact_guard(s,c,p['item'],p['revision'],p.get('specs',''))
         reuse=p.get('reuse',[])
         check(isinstance(reuse,list) and len(reuse)<=8 and all(isinstance(v,str) for v in reuse))
@@ -84,7 +104,7 @@ def new_request(s,c,d):
         files=p.get('files',[])
         check(isinstance(files,list) and len(files)+len(reuse)<=8)
         for f in files:
-            check(isinstance(f,dict) and f.get('ext') in ('step','stp','dxf','dwg','pdf','xlsx','csv'),'Bestandstype niet toegestaan.')
+            check(isinstance(f,dict) and f.get('ext') in ('step','stp','dxf','dwg','pdf','xlsx','csv','stl'),'Bestandstype niet toegestaan.')
             try:content=base64.b64decode(field(f,'data',15000000),validate=True)
             except ValueError:check(False,'Ongeldig bestand.')
             check(0<len(content)<=10485760,'Maximaal 10 MB per bestand.')
@@ -123,6 +143,8 @@ def make_bid(s,i,r,d):
         s.sql('UPDATE bids SET '+','.join(k+'=?' for k in payload)+' WHERE id=?',*payload.values(),b)
     else:
         b=s.add('bids',invitation=i['id'],**payload)
+    save_options(s,b,d,parts)
+    s.sql('INSERT INTO responses VALUES(?,?) ON CONFLICT(invitation) DO NOTHING',i['id'],now())
     if cap:s.sql('INSERT INTO flex_quotes VALUES(?,?)',b,hours)
     for k,v in prices.items():s.sql('INSERT INTO prices VALUES(?,?,?)',b,k,v)
     notify(s,r['buyer'],'Offerte ontvangen','Bekijk de prijs en leverdatum in Mijn NMU.',r['id'])
@@ -132,6 +154,7 @@ def version(s,key):
 
 def bid_view(s,b):
     v=public(b,'capacity')
+    v['extras']=options(s,b['id'])
     v['version']=version(s,b['id'])
     v['hours']=hours_for(s,b)
     v['units']={x['part']:x['unit'] for x in s.many('SELECT * FROM prices WHERE bid=?',b['id'])}
@@ -142,7 +165,33 @@ def change(s,u,action,d):
     c=u['company']
     ident=field(d,'id',32,True)
     owner=u['role']=='owner'
-    if action=='toggleCompany':
+    if action=='support':
+        topic=field(d,'topic')
+        check(topic in ('Bestanden','Technische storing','Toegang','Anders'))
+        check(not s.one("SELECT id FROM support WHERE company=? AND answer='' AND topic=?",c,topic),'Er staat al een vraag open in deze categorie.')
+        ident=s.add('support',company=c,topic=topic,body=field(d,'body',900),created=now())
+        for a in s.many("SELECT DISTINCT company FROM users WHERE role='admin'"):
+            notify(s,a['company'],'Technische vraag',topic,'beheer')
+    elif action=='resolve':
+        require(u['role']=='admin')
+        t=s.get('support',ident)
+        check(not t['answer'],'Deze vraag is al beantwoord.')
+        s.sql('UPDATE support SET answer=? WHERE id=?',field(d,'answer',900),ident)
+        notify(s,t['company'],'Antwoord van technische ondersteuning','Bekijk het antwoord in je bedrijfsomgeving.','bedrijf')
+    elif action=='preference':
+        i=s.get('invitations',ident)
+        require(owner and s.get('requests',i['request'])['buyer']==c and s.one('SELECT o.id FROM orders o JOIN bids b ON b.id=o.bid WHERE b.invitation=?',ident))
+        check(d.get('preference') in ('normal','preferred','exclude'))
+        s.sql('INSERT INTO relations VALUES(?,?,?) ON CONFLICT(buyer,supplier) DO UPDATE SET preference=excluded.preference',c,i['supplier'],d['preference'])
+    elif action=='withdraw':
+        i=s.get('invitations',ident)
+        r=s.get('requests',i['request'])
+        require(i['supplier']==c and r['state']=='open' and not i['declined'] and s.one('SELECT id FROM bids WHERE invitation=?',ident))
+        s.sql('UPDATE invitations SET declined=1 WHERE id=?',ident)
+        s.sql('INSERT INTO withdrawals VALUES(?,?)',ident,now())
+        notify(s,r['buyer'],'Offerte ingetrokken','Bekijk de overige offertes.',r['id'])
+        refresh(s,r)
+    elif action=='toggleCompany':
         require(u['role']=='admin' and ident!=c)
         s.get('companies',ident)
         s.sql('UPDATE companies SET active=1-active WHERE id=?',ident)
@@ -160,6 +209,16 @@ def change(s,u,action,d):
         s.sql('UPDATE users SET otp=? WHERE id=?',key,u['id'])
     elif action=='profile':
         require(owner)
+        contact_guard(s,c,field(d,'certs',250,True))
+        check(not d.get('available') or 'town' in d,'Vul je productieprofiel in.')
+        if 'town' in d:
+            town=field(d,'town',80,True)
+            lead=number(d,'lead',0,365)
+            check(not d.get('domestic') or town,'Vul je productielocatie in.')
+            check(not d.get('available') or (town and lead and s.one('SELECT id FROM machines WHERE company=? AND active=1',c)),'Vul locatie en doorlooptijd in en voeg een machine toe voordat je activeert.')
+            s.sql('''INSERT INTO workshops VALUES(?,?,?,?,?,?) ON CONFLICT(company) DO UPDATE SET town=excluded.town,
+                domestic=excluded.domestic,lead=excluded.lead,digestmail=excluded.digestmail,flexmail=excluded.flexmail''',
+                c,town,int(d.get('domestic') is True),lead,int(d.get('digestmail') is True),int(d.get('flexmail') is True))
         s.sql('UPDATE companies SET certs=?,available=?,verified=CASE WHEN name=? THEN verified ELSE 0 END,name=? WHERE id=?',field(d,'certs',250,True),int(d.get('available') is True),field(d,'name'),field(d,'name'),c)
     elif action=='team':
         require(owner)
@@ -258,6 +317,8 @@ def change(s,u,action,d):
             elif action=='decline':
                 require(not s.one('SELECT id FROM bids WHERE invitation=?',ident))
                 s.sql('UPDATE invitations SET declined=1 WHERE id=?',ident)
+                s.sql('INSERT INTO responses VALUES(?,?) ON CONFLICT(invitation) DO NOTHING',ident,now())
+                refresh(s,r)
                 notify(s,other,'Uitnodiging afgewezen','Een fabrikant ziet af van een offerte.',r['id'])
             elif action=='bid':
                 access(s,u,r)
@@ -266,6 +327,7 @@ def change(s,u,action,d):
             else:
                 b=s.one('SELECT * FROM bids WHERE invitation=?',ident)
                 check(b and b['valid']>=today().isoformat() and s.get('companies',other)['active'],'Deze offerte is niet meer beschikbaar.')
+                check(other in candidates(s,r,parts_for(s,r)),'De fabrikant voldoet niet meer aan je selectie. Zoek opnieuw.')
                 check(d.get('version',1)==version(s,b['id']),'Deze offerte is gewijzigd. Controleer eerst de nieuwe prijs.')
                 if b['capacity']:
                     cap=s.get('capacity',b['capacity'])
@@ -294,7 +356,7 @@ def change(s,u,action,d):
             s.sql('UPDATE orders SET state=?,delivered=? WHERE id=?',state,now() if state=='done' else None,ident)
             s.add('milestones',order_id=ident,state=state,created=now())
             supplier=s.get('invitations',s.get('bids',o['bid'])['invitation'])['supplier']
-            notify(s,supplier if buyer else r['buyer'],'Orderstatus gewijzigd','Bekijk de voortgang van je opdracht.',r['id'])
+            notify(s,supplier if buyer else r['buyer'],{'production':'Productie gestart','shipped':'Opdracht verzonden','done':'Ontvangst bevestigd'}[state],'Bekijk de voortgang van je opdracht.',r['id'])
         ident=r['id']
     elif action=='seen':
         s.sql("UPDATE notifications SET seen=1 WHERE person=? AND target NOT LIKE '@%'",u['id'])
@@ -311,6 +373,7 @@ def snapshot(s,u):
       team=s.many('SELECT name,email,role,active,id,verified FROM users WHERE company=?',c) if u['role']=='owner' else [],
       notices=s.many("SELECT subject,body,seen,target,created FROM notifications WHERE person=? AND target NOT LIKE '@%' ORDER BY created DESC LIMIT 100",u['id']),
       requests=[])
+    result.update(workshop=workshop(s,c),quality=quality(s,c),support=s.many('SELECT * FROM support WHERE company=? ORDER BY created DESC',c))
     result.update(rules=RULES,fields=FIELDS,commercial=report(s,c))
     for machine in result['machines']:machine['attrs']=attributes(s,machine['id'])
     for f in result['calendar']:f['remaining']=remaining(s,f)
@@ -320,10 +383,10 @@ def snapshot(s,u):
        FROM invitations i LEFT JOIN bids b ON b.invitation=i.id LEFT JOIN orders o ON o.bid=b.id
        WHERE i.supplier=? AND i.sent IS NOT NULL''',c)
     if u['role']=='admin':
-        result['admin']=dict(commercial=report(s),companies=s.many('SELECT * FROM companies ORDER BY created DESC'),
+        result['admin']=dict(metrics=administration(s),support=s.many("SELECT * FROM support WHERE answer='' ORDER BY created"),commercial=report(s),companies=s.many('SELECT * FROM companies ORDER BY created DESC'),
           events=s.many('SELECT action,created FROM events ORDER BY created DESC LIMIT 60'),
           counts=[s.one('SELECT count(*) n FROM '+t)['n'] for t in ['companies','requests','bids','orders']],
-          unmatched=s.one('SELECT count(*) n FROM requests r WHERE NOT EXISTS (SELECT id FROM invitations WHERE request=r.id)')['n'],
+          unmatched=s.one('SELECT count(*) n FROM requests r WHERE state IN (\'draft\',\'open\') AND NOT EXISTS (SELECT id FROM invitations WHERE request=r.id)')['n'],
           volume=s.one('SELECT COALESCE(sum(total),0) n FROM orders o JOIN bids b ON b.id=o.bid')['n'],
           queue=s.one('SELECT count(*) n FROM notifications WHERE sent IS NULL')['n'])
     for r in s.many('''SELECT * FROM requests WHERE buyer=? OR id IN
@@ -335,12 +398,14 @@ def snapshot(s,u):
         if not buyer and (r['state']=='closed' or (o and winner!=inv[0]['id'])):continue
         if o:o['timeline']=s.many('SELECT state,created FROM milestones WHERE order_id=? ORDER BY created',o['id'])
         row=dict(public(r,'buyer'),own=buyer,parts=[],offers=[],order=o)
+        if buyer:row.update(sourcing(s,r['id']))
         locked=not buyer and r['nda'] and not inv[0]['accepted']
         if locked:row['title']='Vertrouwelijke aanvraag'
         for p in parts_for(s,r):
             if locked:row['parts'].append(dict(tech=p['tech'],qty=p['qty'],material=p['material']))
             else:
                 files=s.many('SELECT id,ext FROM drawings WHERE part=?',p['id'])
+                if buyer:p['article']=(s.one('SELECT article FROM catalog WHERE part=?',p['id']) or {}).get('article','')
                 row['parts'].append(dict(p,files=files))
         for i in inv:
             if r['state'] not in ('draft','open') and not i['sent']:continue
@@ -352,6 +417,10 @@ def snapshot(s,u):
                 JOIN invitations v ON b.invitation=v.id WHERE v.supplier=?''',i['supplier'])['score']
             flex=flex_for(s,i['supplier'],r,parts_for(s,r))
             item['flex']=bool(flex)
+            if buyer:
+                item['match']=score_match(s,r,i['supplier'],flex)
+                item['quality']=quality(s,i['supplier'])
+                item['overdue']=bool(i['sent'] and not i['declined'] and now()-i['sent']>=172800)
             if not buyer and not locked:row['options']=flex
             if winner==i['id']:
                 peer=i['supplier'] if buyer else r['buyer']
@@ -364,7 +433,7 @@ def snapshot(s,u):
                 item['bid']=bid_view(s,b)
                 item['bid']['history']=[json.loads(h['snapshot']) for h in s.many('SELECT snapshot FROM versions WHERE bid=? ORDER BY created',b['id'])]
                 if not buyer:item['bid']['capacity']=b['capacity']
-                item['bid']['usable']=b['valid']>=today().isoformat() and bool(supplier['active'])
+                item['bid']['usable']=not i['declined'] and b['valid']>=today().isoformat() and bool(supplier['active'])
                 if b['capacity']:
                     cap=s.get('capacity',b['capacity'])
                     item['bid']['usable'] &= cap['state']=='open' and cap['week']>=today().isoformat() and remaining(s,cap)>=item['bid']['hours']
