@@ -40,7 +40,7 @@ def drawing(s,u,ident):
     return bytes(f['data']),f['ext']
 
 def dimensions(d):
-    x,y,z=[number(d,k,1,100000) for k in 'xyz']
+    x,y,z=[number(d,k,1,1000000 if k=="z" else 100000) for k in 'xyz']
     if d['tech']=='CNC draaien':z=1
     if d['tech'] in TECH[2:]:x,y=max(x,y),min(x,y)
     return dict(x=x,y=y,z=z)
@@ -96,6 +96,12 @@ def change(s,u,action,d):
         s.get('companies',ident)
         s.sql('UPDATE companies SET active=1-active WHERE id=?',ident)
         s.sql('DELETE FROM tokens WHERE person IN (SELECT id FROM users WHERE company=?)',ident)
+    elif action=='bookmark':
+        b=s.get('bids',ident)
+        i=s.get('invitations',b['invitation'])
+        require(s.get('requests',i['request'])['buyer']==c)
+        if not s.sql('DELETE FROM bookmarks WHERE company=? AND bid=?',c,ident).rowcount:
+            s.sql('INSERT INTO bookmarks VALUES(?,?)',c,ident)
     elif action=='otp':
         key=field(d,'key',32,True)
         check(not key or re.fullmatch('[A-Z2-7]{32}',key))
@@ -229,6 +235,11 @@ def snapshot(s,u):
       team=s.many('SELECT name,email,role,active,id,verified FROM users WHERE company=?',c) if u['role']=='owner' else [],
       notices=s.many("SELECT subject,body,seen,target,created FROM notifications WHERE person=? AND target NOT LIKE '@%' ORDER BY created DESC LIMIT 100",u['id']),
       requests=[])
+    result['performance']=s.one('''SELECT count(*) AS completed, AVG(o.rating) AS score FROM orders o
+       JOIN bids b ON b.id=o.bid JOIN invitations i ON i.id=b.invitation WHERE i.supplier=? AND o.state='done' ''',c)
+    result['sales']=s.one('''SELECT count(*) AS invited, count(b.id) AS quoted,count(o.id) AS won
+       FROM invitations i LEFT JOIN bids b ON b.invitation=i.id LEFT JOIN orders o ON o.bid=b.id
+       WHERE i.supplier=? AND i.sent IS NOT NULL''',c)
     if u['role']=='admin':
         result['admin']=dict(companies=s.many('SELECT * FROM companies ORDER BY created DESC'),
           events=s.many('SELECT action,created FROM events ORDER BY created DESC LIMIT 60'),
@@ -270,6 +281,7 @@ def snapshot(s,u):
             b=s.one('SELECT * FROM bids WHERE invitation=?',i['id'])
             if b:
                 item['bid']=public(b,'capacity')
+                item['bid']['saved']=bool(s.one('SELECT bid FROM bookmarks WHERE company=? AND bid=?',c,b['id']))
                 item['bid']['units']={x['part']:x['unit'] for x in s.many('SELECT * FROM prices WHERE bid=?',b['id'])}
             row['offers'].append(item)
         result['requests'].append(row)
