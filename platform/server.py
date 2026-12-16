@@ -28,7 +28,24 @@ def home():
     s=f.read_text()
     for before,after in [('#mijn-nmu','/app'),('#offerte','/app#nieuw'),('#aansluiten','/app#registreren')]:
         s=s.replace('href="'+before+'"','href="'+after+'"')
-    return HTMLResponse(s)
+    # Zet de publieksknoppen naar de applicatie, met de gekozen techniek en planning.
+    bridge="""<script>
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a,button');
+      if(!a)return;
+      if(a.id==='uploadNow'||a.matches('a[href="/app#nieuw"],a[data-tech],a[data-mode]')){
+        e.preventDefault();e.stopImmediatePropagation();
+        const q=new URLSearchParams();
+        if(a.dataset.tech)q.set('tech',['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'][+a.dataset.tech]||'');
+        if(a.dataset.mode){
+          q.set('tech',document.getElementById('activeTech').textContent);
+          q.set('plan',['Express','Standard','Flex'][+a.dataset.mode]);
+        }
+        location.href='/app?'+q+'#nieuw';
+      }
+    },true);
+    </script>"""
+    return HTMLResponse(s.replace('</body>',bridge+'</body>'))
 @app.get('/app')
 def frontend():return FileResponse(ROOT/'app.html')
 @app.get('/app.js')
