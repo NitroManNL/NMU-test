@@ -57,6 +57,7 @@ def meets(machine,part):
 def contact_guard(s,company,*values):
     text=' '.join(values).casefold()
     name=s.get('companies',company)['name'].strip().casefold()
+    text=re.sub(r'\s*(?:\[at\]|\(at\)|\[apenstaartje\])\s*','@',text)
     match=re.search(r'@|https?://|www\.|\b[\w-]+\.(?:nl|com|net|be|eu|de|org|io)\b|(?:\+31|0031|(?<!\d)0)(?:[\s().-]*\d){9}(?!\d)',text)
     check(not match and not (len(name)>=4 and name in text),'Verwijder contactgegevens of je bedrijfsnaam. Je kunt deze na gunning delen.')
 
@@ -124,3 +125,63 @@ def add_week(s,d,m):
         check(not s.one('SELECT id FROM capacity WHERE machine=? AND week=?',m['id'],week),'Er bestaat al een aanbod voor '+week+'. Er is niets gewijzigd.')
         result=s.add('capacity',machine=m['id'],week=week,hours=number(d,'hours',1,168),discount=number(d,'discount',0,3000))
     return result
+
+def workshop(s,c):
+    return s.one('SELECT * FROM workshops WHERE company=?',c) or dict(town='',domestic=0,lead=0,digestmail=0,flexmail=0)
+
+def sourcing(s,r):
+    return s.one('SELECT domestic,folder FROM sourcing WHERE request=?',r) or dict(domestic=0,folder='')
+
+def preference(s,c,supplier):
+    row=s.one('SELECT preference FROM relations WHERE buyer=? AND supplier=?',c,supplier)
+    return row['preference'] if row else 'normal'
+
+def options(s,bid):
+    row=s.one('SELECT payload FROM bid_options WHERE bid=?',bid)
+    return json.loads(row['payload']) if row else {}
+
+def save_options(s,bid,d,parts):
+    extra=d.get('extras',{})
+    valid={p['id']:p for p in parts}
+    check(isinstance(extra,dict) and extra.keys()<=valid.keys())
+    data={}
+    for key,v in extra.items():
+        check(isinstance(v,dict))
+        tiers=v.get('tiers',{})
+        alt=v.get('alternative','')
+        check(isinstance(tiers,dict) and tiers.keys()<={'10','50','100','500'})
+        check(alt=='' or (alt in METALS and alt!=valid[key]['material']),'Kies een ander alternatief materiaal.')
+        data[key]=dict(tiers={n:number(tiers,n,1,100000000) for n in tiers},alternative=alt)
+    s.sql('INSERT INTO bid_options VALUES(?,?) ON CONFLICT(bid) DO UPDATE SET payload=excluded.payload',bid,json.dumps(data))
+
+def quality(s,c):
+    rows=s.many("""SELECT i.sent,i.declined,COALESCE(a.responded,b.created) AS reply,w.created AS withdrawn
+        FROM invitations i LEFT JOIN responses a ON a.invitation=i.id LEFT JOIN bids b ON b.invitation=i.id
+        LEFT JOIN withdrawals w ON w.invitation=i.id WHERE i.supplier=? AND i.sent IS NOT NULL""",c)
+    times=[max(0,v['reply']-v['sent']) for v in rows if v['reply']]
+    mature=[v for v in rows if v['reply'] or v['declined'] or v['sent']<=now()-172800]
+    return dict(response=round(sum(times)/3600/len(times),1) if times else None,
+        answered=round(100*sum(bool(x['reply'] or x['declined']) for x in mature)/len(mature)) if mature else None,
+        sample=len(mature),withdrawn=sum(bool(x['withdrawn']) for x in rows))
+
+def administration(s):
+    def count(query,*args):return s.one('SELECT count(*) n FROM '+query,*args)['n']
+    return dict(active=count('companies WHERE active=1 AND available=1 AND EXISTS(SELECT 1 FROM machines WHERE company=companies.id AND active=1)'),
+        blocked=count('companies WHERE active=0'),
+        incomplete=count("companies WHERE available=1 AND active=1 AND NOT EXISTS(SELECT 1 FROM workshops WHERE company=companies.id AND town<>'' AND lead>0)"),
+        stale=count("requests r WHERE state='open' AND created<? AND NOT EXISTS(SELECT 1 FROM bids b JOIN invitations i ON b.invitation=i.id WHERE i.request=r.id)",now()-172800),
+        expired=count("requests WHERE state='closed' AND deadline<?",today().isoformat()),
+        repeat=count('(SELECT buyer FROM requests WHERE state=\'awarded\' GROUP BY buyer HAVING count(*)>1) buyers'),
+        late=count("orders o JOIN bids b ON b.id=o.bid WHERE o.state<>'done' AND b.delivery<?",today().isoformat()),
+        backlog=count('notifications WHERE sent IS NULL AND created<?',now()-86400),
+        signals=s.many("""SELECT company,count(*) AS n FROM events e JOIN users u ON e.actor=u.id WHERE action='download' AND e.created>=?
+            GROUP BY company HAVING count(*)>=30""",now()-3600))
+
+def summaries(s):
+    week=today().strftime('%G-%V')
+    for w in s.many('SELECT w.* FROM workshops w JOIN companies c ON c.id=w.company WHERE c.active=1 AND w.digestmail=1'):
+        c=w['company']
+        if s.one("SELECT id FROM notifications WHERE dedup LIKE ?",'weekly'+week+c+'%'):continue
+        d=report(s,c)
+        active=s.one("SELECT count(*) n FROM requests WHERE buyer=? AND state='open'",c)['n']
+        notify(s,c,'Je weekoverzicht',f"{active} open inkoopaanvragen. In de afgelopen 30 dagen ontving je {d['invited']} uitnodigingen en won je {d['orders']} opdrachten.",'overzicht','weekly'+week+c)
