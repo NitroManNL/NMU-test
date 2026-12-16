@@ -204,3 +204,25 @@ html:has(#viewer[open]){overflow:hidden}
 .bidBenefit{display:inline-flex;font-weight:650;font-size:.81rem;margin:14px 0 2px;color:#0c6957;background:#e6f8f2;border-radius:20px;padding:5px 11px}
 #offers .bid{transition:box-shadow .22s}
 #offers .bid .spec{border-top:1px solid #e8e9f2;padding-top:16px}
+.processes .unsure{margin-top:16px;font-size:.94rem}
+#uploadNow{border:0;background:transparent;cursor:pointer;font:inherit;font-weight:650;color:var(--purple)}
+#uploadNow .icon{width:19px;height:19px}
+.stepActions{margin-top:28px}
+.flexNext{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:28px}
+.flexNext a{margin:0}
+@media(max-width:680px){
+ .heroText .buttons,.stepActions{display:grid;grid-template-columns:1fr}
+ .heroText .buttons .btn,.stepActions .btn{width:100%;padding:13px 10px}
+ .processes>.row{flex-wrap:wrap}
+ .processes .unsure{font-size:.87rem;text-align:left}
+}
+@media(max-width:680px){
+ #hoe{padding-block:34px}
+ #steps article{display:grid;grid-template-columns:30px 1fr;gap:6px 12px;padding:17px}
+ #steps article .diagram{display:none}
+ #steps article em{position:static;grid-row:1/3;align-self:start;margin:0}
+ #steps article h3,#steps article p{margin:0;grid-column:2}
+ #steps article h3{font-size:1.07rem}
+ #steps article p{font-size:.92rem;line-height:1.5}
+ #steps{gap:10px}
+}
