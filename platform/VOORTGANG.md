@@ -2,7 +2,11 @@
 
 **16 december 2026 · pilot 003.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
-## Actueel · 16 december 2026 · ontwikkeling hervat
+## Herstelproef · 16 december 2026
+
+SQLite-herstel naar een nieuwe map toegevoegd aan backup.py. Beide tests in test_backup.py geslaagd met fictieve gegevens, inclusief vergelijking van gebruikers, orders, bestanden, offertes, capaciteit en aanvragen. Overschrijven en een ongeldig archief zijn geweigerd. Oude sessies en de bestaande verzendwachtrij zijn uitgeschakeld in de herstelkopie. Zie BEHEER.md. Nog open zijn versleutelde opslag, periodieke back-ups en de aparte PostgreSQL-proef op een Docker-host. Publieke site ongewijzigd.
+
+## Eerdere stand · 16 december 2026 · ontwikkeling hervat
 
 De openbare Pilot 003 is ongewijzigd. Op platform-pilot staat nu staging.py voor een tijdelijke, afzonderlijke PostgreSQL-proef. Zie [beheerinstructies](BEHEER.md). Geen nieuwe hosting of externe gegevensverwerking geactiveerd.
 
