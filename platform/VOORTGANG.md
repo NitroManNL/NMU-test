@@ -2,6 +2,16 @@
 
 **16 december 2026 · pilot 003.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Hervatpunt · 16 december 2026
+
+Pilot 003 is opgeslagen. De ontwikkeling is gepauzeerd op verzoek van de eigenaar. De openbare oefensite blijft bereikbaar.
+
+- [Vaste versie van de openbare website](https://github.com/NitroManNL/NMU-test/tree/410f79c443bf88eab423a0ea1c67b617fbff0a5c) · main · tien gepubliceerde HTML-bestanden gecontroleerd.
+- [Vaste versie van de technische pilot](https://github.com/NitroManNL/NMU-test/tree/d3ebdae924c1c8a05a351eb78f3ed1a6879c1de5/platform) · platform-pilot · tien bron- en testbestanden en drie documenten gecontroleerd vóór deze logaanvulling.
+- Alle 23 bestanden kwamen overeen met de lokale versies. Tien integratietests geslaagd. In de lokale browserproef werkten inloggen, aanvraag opslaan en uitnodigen op desktop en mobiel. De navigatie en fictieve beheerweergave zijn ook op de openbare site gecontroleerd.
+- Houd de pilot kosteloos en zelfstandig. De inkoper beslist over het delen van tekeningen en de gunning. Beheer is gericht op technische hulp en uitzonderingen.
+- Begin bij hervatting met de wijzigingen sinds bovenstaande versies en de lijst onder Eerstvolgende stappen. Eerste technische doel is een afgeschermde testomgeving met fictieve gegevens. Echte klantgegevens, externe mail en KVK-verificatie zijn nog niet in gebruik.
+
 ## Werkwijze voor vervolgwerk
 
 Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele branch en de wijzigingen sinds dit log. Werk na iedere inhoudelijke wijziging dit bestand bij met datum, gewijzigde onderdelen, bewijs van tests en eerstvolgende stap. Noteer afhankelijkheden en open beslissingen. Zet hier geen persoonsgegevens, tokens of sleutels. Publiceer nooit testaccounts of een ontwikkelomgeving met echte bedrijfsgegevens.
