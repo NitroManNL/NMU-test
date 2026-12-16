@@ -1,8 +1,18 @@
-# Mijn NMU · ontwikkelversie
+# Mijn NMU · pilot 004
 
 De applicatie staat in de branch **platform-pilot**. Gebruik uitsluitend verzonnen gegevens. De publieke GitHub Pages-site op main is zelfstandig en gebruikt deze database niet.
 
 [Voortgang, beslissingen en open werk](VOORTGANG.md) · [Draaiboek voor koppelingen en beheer](BEHEER.md)
+
+## Wat is nieuw?
+
+- [Mijn acties](https://nitromannl.github.io/NMU-test/mijn-nmu.html?inkoper#acties) bundelt open werk. Zoek op opdracht, filter op rol en bekijk wat er uiterlijk morgen aandacht vraagt. Het overzicht gebruikt de zichtbare aanvragen, uitnodigingen en opdrachten van het bedrijf.
+- Inkoop per bewerking verdeelt de waarde van gegunde orders exclusief btw. Een order met meerdere technieken staat onder Combinatie en telt één keer mee.
+- Open Lagerhuis via Mijn acties. In de besloten versie kun je het concept aanpassen, tekeningen behouden en opnieuw laten matchen. Verzending blijft een aparte keuze. Het openbare voorbeeld bewaart geen wijzigingen.
+- Onder Bedrijf en team in de besloten versie kun je je wachtwoord wijzigen of een verificatie-app koppelen. Bewaar alle acht herstelcodes buiten NMU. Een code werkt één keer. Log bij verlies van de app in met je wachtwoord en één herstelcode. Koppel binnen tien minuten een nieuwe app. Dit vervangt alle oude herstelcodes.
+- Platformbeheer toont in de besloten versie ook de status van archieven en e-mail. Externe e-mail en dagelijkse archieven staan standaard uit.
+
+**Bestaande lokale database?** Maak vóór de eerste start een aparte kopie. Lees de [overstapinstructies](BEHEER.md). Bij de eerste omzetting vervallen bestaande sessies en tijdelijke links. Bewaar ook je accountsleutel.
 
 ## Snel proberen
 
@@ -35,11 +45,12 @@ Verschillende tabs van dezelfde browser delen de inlogcookie. Gebruik verschille
 | server.py | FastAPI, publieke site, applicatie, bestandsdownloads en onderhoudscommando's |
 | app.html, app.css, app.js | Nederlandstalige gebruikersomgeving zonder externe scripts |
 | sample.py, test_pilot.py | Fictieve pilot en geïsoleerde integratietests |
-| backup.py | Lokale SQLite-kopie met integriteitscontrole |
+| backup.py, vault.py | SQLite-archieven, herstelcontrole en bescherming van accountgegevens |
+| delivery.py | Lokale postbus, uitgaande berichten en nieuwe verzendpogingen |
 
 Voer in een geactiveerde virtuele omgeving `python -m unittest -v` uit vanuit platform. Gebruik geen ingestelde NMU_DATABASE_URL voor deze tests.
 
-## Pilot 003 proberen
+## Pilot 004 proberen
 
 - [Open de publieke dashboards](https://nitromannl.github.io/NMU-test/mijn-nmu.html). Wissel tussen Inkoper, Fabrikant en Beheer. Alleen het besloten Python-platform verwerkt wijzigingen.
 - Bekijk als inkoper bij Uitbesteden de aanvraag Montageplaat. Vergelijk staffels, leverdata en Flex-korting. Gebruik Afdrukken / PDF om de offerte via de browser te bewaren.

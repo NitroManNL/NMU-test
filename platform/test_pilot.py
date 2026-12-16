@@ -6,6 +6,8 @@ from core import db,today,timedelta,TECH
 
 class Pilot(unittest.TestCase):
  def setUp(self):
+    from unittest.mock import patch
+    self.enterContext(patch.dict(os.environ, NMU_ACCOUNT_KEY_FILE='', NMU_BACKUP_DIR='', NMU_BACKUP_KEY_FILE=''))
     self.tmp=tempfile.TemporaryDirectory()
     self.addCleanup(self.tmp.cleanup)
     old=core.DATA
@@ -49,7 +51,7 @@ class Pilot(unittest.TestCase):
     self.api(client,'register',**data,name='Tester',business='Fictief '+str(i),kvk=str(12345678+i),terms=True)
     self.api(client,'login',401,**data)
     with db() as s:
-        token=s.one("SELECT body FROM notifications WHERE person=(SELECT id FROM users WHERE email=?)",email)['body']
+        token=core.mail_token(s,s.one("SELECT * FROM notifications WHERE person=(SELECT id FROM users WHERE email=?)",email))
     self.api(client,'activate',purpose='verify',token=token)
     self.api(client,'activate',401,purpose='verify',token=token)
     self.api(client,'login',**data)
@@ -121,7 +123,7 @@ class Pilot(unittest.TestCase):
  def test_team(self):
     self.api(self.a,'team',email='team@example.invalid',name='Collega')
     with db() as s:
-        token=s.one("SELECT body FROM notifications WHERE target='@invite'")['body']
+        token=core.mail_token(s,s.one("SELECT * FROM notifications WHERE target='@invite'"))
     self.api(self.d,'activate',purpose='invite',token=token,password='Eenlangwachtwoord',terms=True)
     self.api(self.d,'login',email='team@example.invalid',password='Eenlangwachtwoord')
     self.api(self.d,'profile',403,name='Fout')
@@ -132,7 +134,7 @@ class Pilot(unittest.TestCase):
     email='test0@example.invalid'
     self.api(self.a,'forgot',email=email)
     with db() as s:
-        token=s.one("SELECT body FROM notifications WHERE target='@reset'")['body']
+        token=core.mail_token(s,s.one("SELECT * FROM notifications WHERE target='@reset'"))
     self.assertNotIn(token,str(self.state(self.a)))
     self.api(self.a,'activate',purpose='reset',token=token,password='Mijn-nieuwe-wachtwoord')
     self.assertEqual(self.a.get('/api/state').status_code,401)
@@ -144,11 +146,17 @@ class Pilot(unittest.TestCase):
         buf=hmac.digest(base64.b32decode(key),(core.now()//30).to_bytes(8,'big'),'sha1')
         i=buf[-1]&15
         return str((int.from_bytes(buf[i:i+4],'big')&0x7fffffff)%1000000).zfill(6)
-    self.api(self.a,'otp',key=key,code=otp())
+    from unittest.mock import patch
+    first=core.now()
+    with patch('core.now',return_value=first):
+        self.api(self.a,'otp',key=key,code=otp(),current=data['password'])
     self.assertNotIn(key,str(self.state(self.a)))
     self.api(self.a,'logout')
     self.api(self.a,'login',401,**data)
-    self.api(self.a,'login',**data,code=otp())
+    with patch('core.now',return_value=first):
+        self.api(self.a,'login',401,**data,code=otp())
+    with patch('core.now',return_value=first+30):
+        self.api(self.a,'login',**data,code=otp())
     self.assertNotIn('admin',self.state(self.b))
     with db() as s:s.sql("UPDATE users SET role='admin' WHERE email=?",email)
     self.assertEqual(self.state(self.a)['admin']['counts'][0],4)
@@ -303,10 +311,95 @@ class Pilot(unittest.TestCase):
     self.assertFalse(self.state(self.c)['support'])
     with db() as s:
         s.sql("UPDATE users SET role='admin' WHERE email='test3@example.invalid'")
-    self.assertEqual(len(self.state(self.d)['admin']['support']),1)
+    admin=self.state(self.d)['admin']
+    self.assertEqual(len(admin['support']),1)
+    self.assertIn(admin['archive']['state'],['host','off'])
+    self.assertIn('delivery',admin)
+    self.assertNotIn('admin',self.state(self.b))
     self.api(self.d,'resolve',id=key,answer='Probeer STL')
     self.assertEqual(self.state(self.b)['support'][0]['answer'],'Probeer STL')
     self.assertFalse(self.state(self.d)['admin']['support'])
+
+ def test_recovery(self):
+    from unittest.mock import patch
+    import base64,hmac
+    user='test0@example.invalid'
+    pw='Tijdelijk-12345'
+    creds=dict(email=user,password=pw)
+    start=core.now()
+    def enroll():
+        key=base64.b32encode(os.urandom(20)).decode()
+        raw=hmac.digest(base64.b32decode(key),(start//30).to_bytes(8,'big'),'sha1')
+        i=raw[-1]&15
+        code=str((int.from_bytes(raw[i:i+4],'big')&0x7fffffff)%1000000).zfill(6)
+        result=self.a.post('/api/otp',json=dict(key=key,code=code,current=pw))
+        self.assertEqual(result.status_code,200)
+        codes=result.json()['codes']
+        self.assertEqual(len(set(codes)),8)
+        with db() as s:
+            secret=s.one('SELECT otp FROM users WHERE email=?',user)['otp']
+            self.assertNotIn(key,secret)
+            self.assertNotIn(codes[0],str(s.many('SELECT * FROM recovery_codes')))
+        return codes
+    with patch('core.now',return_value=start):
+        old_cookie=self.a.cookies.get('nmu')
+        codes=enroll()
+        self.assertNotEqual(old_cookie,self.a.cookies.get('nmu'))
+        self.assertNotIn(codes[0],str(self.state(self.a)))
+        self.api(self.a,'logout')
+        self.api(self.a,'login',**creds,code=codes[0])
+        self.assertTrue(self.state(self.a)['recovered'])
+        self.assertEqual(self.state(self.a)['codesLeft'],7)
+        self.api(self.a,'login',401,**creds,code=codes[0])
+        new=enroll()
+        self.assertFalse(self.state(self.a)['recovered'])
+        self.api(self.a,'logout')
+        self.api(self.a,'login',401,**creds,code=codes[1])
+        self.api(self.a,'login',**creds,code=new[0])
+    with patch('core.now',return_value=start+601):
+        self.assertFalse(self.state(self.a)['recovered'])
+        self.api(self.a,'otp',403,current=pw,key='A'*32,code='000000')
+
+ def test_password_change(self):
+    pw='Tijdelijk-12345'
+    fresh='Nieuw-wachtwoord-102'
+    user='test0@example.invalid'
+    self.api(self.a,'forgot',email=user)
+    with db() as s:
+        row=s.one("SELECT * FROM notifications WHERE target='@reset'")
+        link=core.mail_token(s,row)
+        self.assertNotIn(link,row['body'])
+    self.api(self.a,'change_password',403,current='Verkeerd-1234',newPassword=fresh)
+    self.api(self.a,'change_password',current=pw,newPassword=fresh)
+    self.api(self.a,'activate',401,token=link,purpose='reset',password=pw)
+    self.api(self.a,'logout')
+    self.api(self.a,'login',401,email=user,password=pw)
+    self.api(self.a,'login',email=user,password=fresh)
+
+ def test_draft_revision(self):
+    self.machine(self.b,TECH[2])
+    key=self.request(TECH[2])
+    original=self.row(self.a,key)
+    first=original['parts'][0]
+    part=dict(tech=first['tech'],qty=50,material='Staal',item=first['item'],x=300,y=100,z=200,
+              revision=first['revision'],reuse=[first['files'][0]['id']])
+    data=dict(id=key,revisionKey=first['id'],title='Nieuw',planning='Standard',
+              deadline=self.date,parts=[part])
+    self.api(self.c,'revise',403,**data)
+    self.api(self.a,'revise',422,**dict(data,parts=[dict(part,revision='X')]))
+    self.assertEqual(self.row(self.a,key)['parts'],original['parts'])
+    self.api(self.a,'revise',**data)
+    self.api(self.a,'revise',409,**data)
+    updated=self.row(self.a,key)
+    self.assertEqual((len(updated['parts']),updated['parts'][0]['qty']),(1,50))
+    self.assertEqual(self.state(self.b)['requests'],[])
+    self.assertEqual(self.a.get('/api/file/'+updated['parts'][0]['files'][0]['id']).content,b'test')
+    self.api(self.a,'send',403,id=key,invites=[original['offers'][0]['id']])
+    self.api(self.a,'send',id=key,invites=[updated['offers'][0]['id']])
+    self.api(self.a,'revise',403,**data)
+    with db() as s:s.sql("UPDATE requests SET deadline='2020-01-01' WHERE id=?",key)
+    self.assertEqual(self.b.get('/api/file/'+updated['parts'][0]['files'][0]['id']).status_code,403)
+    self.assertEqual(self.state(self.b)['requests'],[])
 
 class RegisterCheck(unittest.TestCase):
  def test_lookup_without_network(self):

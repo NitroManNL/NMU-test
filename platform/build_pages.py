@@ -10,7 +10,7 @@ with m.db(write=False) as s:
  data=[m.snapshot(s,s.one("SELECT * FROM users WHERE email=?",a+'@example.invalid')) for a in ('inkoop','fabriek','beheer')]
 raw=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert not any(x in raw for x in ('"password"','"otp"','"token"','"secret"','"session"'))
-out=Path('local/public8')
+out=Path('local/public10')
 out.mkdir(exist_ok=True)
 js=Path('app.js').read_text()
 js=js[:js.index('async function api')] + """
@@ -20,16 +20,19 @@ const pilotMessage='In deze openbare pilot kun je rondkijken. Er wordt niets opg
 async function api(action){if(action==='state')return examples[manager?2:+maker];throw Error(pilotMessage)}
 """ +js[js.index('const logo'):]
 js=js.replace('href="/"','href="./"').replace("||/^(verify|invite|reset)\\//.test(route())","").replace("${btn('logout','','Uitloggen')}","<a href=\"./\">Naar NMU</a>")
-js=js.replace('<small>Mijn NMU / lokale pilot</small>',"""<div class="pilot"><strong>Pilot · fictieve gegevens</strong><small>Alleen bekijken. Wijzigingen worden niet opgeslagen of verzonden.</small><div class="row"><a class="${maker||manager?'':'chosen'}" href="?inkoper#overzicht">Inkoper</a><a class="${maker?'chosen':''}" href="?fabrikant#werk">Fabrikant</a><a class="${manager?'chosen':''}" href="?beheer#beheer">Beheer</a><a href="./#mijn-nmu">Offertevoorbeeld</a></div></div>""")
+js=js.replace('<small>Mijn NMU / lokale pilot</small>',"""<div class="pilot"><strong>Pilot · fictieve gegevens</strong><small>Je wijzigingen worden niet bewaard of verzonden.</small><div class="rolePicker"><a class="${maker||manager?'':'chosen'}" href="?inkoper#overzicht">Inkoper</a><a class="${maker?'chosen':''}" href="?fabrikant#werk">Fabrikant</a><a class="${manager?'chosen':''}" href="?beheer#beheer">Beheer</a></div></div>""")
 js=js.replace(' calculate()\n}',""" root.querySelectorAll('input[type=file][name=files],input[type=password],input[type=email]').forEach(x=>x.disabled=true);
  root.querySelectorAll('a[href^="/api/"]').forEach(x=>{x.removeAttribute('href');x.textContent+=' (voorbeeld)'});
  calculate()
 }""",1)
 js=js.replace('run(e.submitter,()=>submit(e.target))','toast(pilotMessage)').replace("if(b.dataset.do==='award')","if(b.dataset.do){toast(pilotMessage);return}\n if(b.dataset.do==='award')")
 js=js[:js.index('// Vernieuw uitsluitend')]+'window.onhashchange=load;load();'
-js=js[:js.index("card('Tweestapsverificatie'")]+" '<p>Beveiliging is alleen beschikbaar bij een echt account.</p>'"+js[js.index('\n}',js.index("card('Tweestapsverificatie'")):]
-assert 'fetch(' not in js and '</script' not in js
-css=Path('app.css').read_text()+'.pilot{display:grid;gap:6px}.pilot .row a{padding:5px 9px;border-radius:8px;font-size:13px}.pilot .chosen{background:#5030de;color:white}.bar{flex-wrap:wrap}'
+js=js[:js.index('// Accountbeheer is alleen')] + "function accountSecurity(){return ''}\n" + js[js.index('function company(){'):]
+js=js.replace('if(result.codes)showCodes(result.codes);','')
+assert 'fetch(' not in js and 'pairKey' not in js and '</script' not in js
+assert 'toast(pilotMessage)' in js and '()=>submit(e.target)' not in js
+assert 'NMU_ACCOUNT_KEY' not in js and 'NMU_STAGE_KEY' not in js
+css=Path('app.css').read_text()+'.bar{flex-wrap:wrap}'
 page=Path('app.html').read_text()
 page=page[:page.index('<link')]+'<style>'+css+'</style></head>'+page[page.index('<body>'):].replace('</body>','<script>'+js+'</script></body>')
 (out/'mijn-nmu.html').write_text(page)

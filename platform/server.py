@@ -4,6 +4,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse,HTMLResponse
 from contextlib import asynccontextmanager
 from collections import deque
+import backup,delivery
 import asyncio,json,sys,uvicorn,logging
 from contextlib import suppress
 
@@ -11,11 +12,20 @@ ORIGIN=os.getenv('NMU_ORIGIN','http://127.0.0.1:8123')
 @asynccontextmanager
 async def startup(app):
     with db(init=True):pass
-    task=asyncio.create_task(maintenance_loop())
+    tasks=[asyncio.create_task(maintenance_loop())]
+    if os.getenv('NMU_MAIL_AUTOMATIC')=='1':
+        tasks.append(asyncio.create_task(dispatch_loop()))
     try:yield
     finally:
-        task.cancel()
-        with suppress(asyncio.CancelledError):await task
+        for task in tasks:task.cancel()
+        for task in tasks:
+            with suppress(asyncio.CancelledError):await task
+
+async def dispatch_loop():
+    while True:
+        try:await asyncio.to_thread(delivery.process,ORIGIN)
+        except Exception:logging.error('Controleer de uitgaande post en de serverconfiguratie.')
+        await asyncio.sleep(60)
 
 def maintenance():
     with db() as s:reminders(s)
@@ -24,6 +34,8 @@ async def maintenance_loop():
     while True:
         try:await asyncio.to_thread(maintenance)
         except Exception:logging.exception('Onderhoud NMU mislukt')
+        try:await asyncio.to_thread(backup.daily)
+        except Exception:logging.error('Controle van het NMU-archief is mislukt. Controleer sleutels en opslag.')
         await asyncio.sleep(900)
 
 app=FastAPI(lifespan=startup,docs_url=None,redoc_url=None,openapi_url=None)
@@ -91,7 +103,14 @@ def style():return FileResponse(ROOT/'app.css')
 def session(s,req):return resolve(s,req.cookies.get('nmu',''),'session')
 @app.get('/api/state')
 def state(req:Request):
-    with db(write=False) as s:return snapshot(s,session(s,req))
+    with db(write=False) as s:
+        value=snapshot(s,session(s,req))
+        if 'admin' in value:
+            value['admin']['archive']=backup.backup_status(s)
+            value['admin']['delivery']=dict(delivery.metrics(s),automatic=os.getenv('NMU_MAIL_AUTOMATIC')=='1',
+                                           configured=delivery.configured(ORIGIN))
+        value['recovered']=recovery_active(s,req.cookies.get('nmu',''))
+        return value
 @app.get('/api/file/{ident}')
 def download(ident:str,req:Request):
     with db() as s:content,ext=drawing(s,session(s,req),ident)
@@ -103,10 +122,11 @@ def execute(action,d,cookie):
             s.sql('DELETE FROM tokens WHERE digest=?',digest(cookie))
             return {}
         u=resolve(s,cookie,'session')
+        if action in ('otp','refresh_codes','change_password'):return account_change(s,u,action,d,cookie)
         return dict(id=change(s,u,action,d))
 @app.post('/api/{action}')
 async def post(action:str,req:Request,res:Response):
-    if action in ('login','activate','forgot','register','otp'):
+    if action in ('login','activate','forgot','register','otp','refresh_codes','change_password'):
         attempts_for=attempts.setdefault(req.client.host,deque())
         while attempts_for and attempts_for[0]<now()-300:attempts_for.popleft()
         require(len(attempts_for)<25,'Te veel pogingen. Probeer het over vijf minuten.',429)
@@ -142,6 +162,7 @@ def reminders(s):
         for f in s.many("SELECT id FROM capacity WHERE machine=? AND state='open' AND week=?",task['id'],(today()+timedelta(days=1)).isoformat()):
             notify(s,task['company'],'Productieweek begint morgen','Controleer de resterende vrije uren.','flex','week'+f['id'])
     s.sql('DELETE FROM tokens WHERE expires<=?',now())
+    s.sql("UPDATE notifications SET body='Vervallen',sent=? WHERE target LIKE '@%' AND created<=? AND sent IS NULL",now(),now()-1800)
     for r in s.many("SELECT * FROM requests WHERE state='open'"):
         for i in s.many('SELECT * FROM invitations WHERE request=? AND sent IS NOT NULL AND declined=0',r['id']):
             bid=s.one('SELECT * FROM bids WHERE invitation=?',i['id'])
@@ -155,33 +176,12 @@ def reminders(s):
     for o in s.many("SELECT o.*,i.supplier,b.delivery FROM orders o JOIN bids b ON b.id=o.bid JOIN invitations i ON i.id=b.invitation WHERE o.state IN ('confirmed','production')"):
         if o['delivery']==(today()+timedelta(days=1)).isoformat():
             notify(s,o['supplier'],'Levering morgen','Controleer de orderstatus.',o['request'],'delivery'+o['id'])
-def outbox(s,send=False):
-    import smtplib,ssl
-    from email.message import EmailMessage
-    for row in s.many('SELECT n.*,u.email FROM notifications n JOIN users u ON u.id=n.person JOIN companies c ON u.company=c.id WHERE sent IS NULL AND u.active=1 AND c.active=1 ORDER BY n.created'):
-        special=row['target'].startswith('@')
-        if special and not s.one('SELECT person FROM tokens WHERE digest=? AND expires>?',digest(row['body']),now()):continue
-        path=(row['target'][1:]+'/'+row['body']) if special else row['target']
-        text=('Open deze link binnen 30 minuten.' if special else row['body'])+'\n'+ORIGIN+'/app#'+path
-        if not send:
-            print(row['email'],row['subject'],text)
-            continue
-        check(ORIGIN.startswith('https://'))
-        msg=EmailMessage()
-        msg['Subject']='NMU · '+row['subject']
-        msg['From']=os.environ['SMTP_FROM']
-        msg['To']=row['email']
-        msg.set_content(text)
-        with smtplib.SMTP_SSL(os.environ['SMTP_HOST'],465,context=ssl.create_default_context(),timeout=10) as smtp:
-            smtp.login(os.environ['SMTP_USER'],os.environ['SMTP_PASSWORD'])
-            smtp.send_message(msg)
-        s.sql('UPDATE notifications SET sent=?,body=? WHERE id=?',now(),'' if special else row['body'],row['id'])
-
 if __name__=='__main__':
     cmd=sys.argv[1] if len(sys.argv)>1 else 'run'
     with db(init=True) as s:
         if cmd=='admin':
             check(s.sql("UPDATE users SET role='admin' WHERE email=? AND verified=1",sys.argv[2].lower()).rowcount==1,'Account niet gevonden')
         elif cmd=='reminders':reminders(s)
-        elif cmd in ('mail','send'):outbox(s,cmd=='send')
+        elif cmd=='mail':delivery.preview(s,ORIGIN)
+    if cmd=='send':print('Aangenomen door mailserver',delivery.process(ORIGIN))
     if cmd=='run':uvicorn.run(app,host='127.0.0.1',port=8123,access_log=False)

@@ -126,3 +126,25 @@ CREATE TABLE IF NOT EXISTS support(
 CREATE TABLE IF NOT EXISTS withdrawals(
  invitation TEXT PRIMARY KEY REFERENCES invitations, created BIGINT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS instance_info(
+ id INTEGER PRIMARY KEY CHECK(id=1), instance_id TEXT NOT NULL, account_key_id TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recovery_codes(
+ person TEXT NOT NULL REFERENCES users, digest TEXT NOT NULL, PRIMARY KEY(person,digest)
+);
+CREATE TABLE IF NOT EXISTS second_factor_usage(
+ person TEXT PRIMARY KEY REFERENCES users, last_step BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS maintenance_status(
+ job TEXT PRIMARY KEY, checked BIGINT NOT NULL, succeeded BIGINT, state TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recovery_sessions(
+ session_digest TEXT PRIMARY KEY REFERENCES tokens(digest) ON DELETE CASCADE,
+ expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS delivery_attempts(
+ notice TEXT PRIMARY KEY REFERENCES notifications(id) ON DELETE CASCADE,
+ attempts INTEGER NOT NULL, state TEXT NOT NULL, started BIGINT NOT NULL, retry_at BIGINT
+);
+CREATE INDEX IF NOT EXISTS delivery_queue ON notifications(sent,created);

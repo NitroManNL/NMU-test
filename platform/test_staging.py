@@ -15,6 +15,8 @@ class Staging(unittest.TestCase):
             self.assertEqual(app.get('ports',[]),['127.0.0.1:8123:8123'] if serve else [])
             self.assertNotIn('NMU_DATABASE_URL',tests['environment'])
             self.assertNotEqual(tests['environment']['NMU_TEST_KEY'],db['environment']['POSTGRES_PASSWORD'])
+            self.assertNotEqual(tests['environment']['NMU_STAGE_KEY'],app['environment']['NMU_STAGE_KEY'])
+            self.assertNotIn('NMU_MAIL_AUTOMATIC',app['environment'])
             self.assertIn('NOSUPERUSER',cfg['configs']['init']['content'])
             self.assertNotIn('SMTP_HOST',app['environment'])
             self.assertNotIn('KVK_API_KEY',app['environment'])

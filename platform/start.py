@@ -5,6 +5,8 @@ root=Path(__file__).resolve().parent
 os.chdir(root)
 if os.getenv('NMU_DATABASE_URL') or os.getenv('NMU_ORIGIN'):
     raise SystemExit('Dit startscript is alleen voor lokaal testen zonder externe koppelingen.')
+os.environ['NMU_MAIL_AUTOMATIC']='0'
+os.environ.pop('NMU_BACKUP_DIR',None)
 env=root/'.venv'
 python=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
 if not python.exists():venv.create(env,with_pip=True)

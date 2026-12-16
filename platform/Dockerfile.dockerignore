@@ -11,3 +11,6 @@ platform/**
 !platform/app.*
 !platform/register_check.py
 !platform/features.py
+
+!platform/vault.py
+!platform/delivery.py

@@ -1,6 +1,17 @@
 # NMU · voortgang en overdracht
 
-**16 december 2026 · pilot 003.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
+**16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
+
+## Actueel · pilot 004 · 16 december 2026
+
+**Hervatten bij de Docker- en PostgreSQL-proef** met `python staging.py` op een geschikte testhost. De huidige werkruimte bevat geen Docker, PostgreSQL of psycopg. Er is geen externe omgeving uitgerold. Lees eerst de [beheerinstructies](BEHEER.md) voor de sleutelbestanden en de overgang van een bestaande pilotdatabase.
+
+- Mijn acties toont alleen werk binnen het eigen bedrijf. Prioriteit op datum, filters op zoekterm, rol en uiterlijk morgen. Dashboard toont de inkoopwaarde per techniek. De statische versie toont de rollen en voorbeelden, zonder serveracties of toegang tot accountgegevens.
+- Concepten kunnen tot verzending worden aangepast. De server herberekent de kandidaten. Oude tabbladen krijgen bij een gelijktijdige wijziging een conflict. Behouden bestanden tellen mee voor de totale limiet van 20 MB. Toegang tot een verlopen aanvraag vervalt voor de fabrikant ook tussen onderhoudsrondes.
+- Tweestapsverificatie met eenmalige herstelcodes, tijdvenster van tien minuten voor een nieuwe app en een nieuw sessietoken na beveiligingswijzigingen. Verificatiesleutels en tijdelijke koppelingen worden versleuteld. Bij de eerste omzetting vervallen bestaande sessies en tijdelijke links.
+- Dagelijkse versleutelde SQLite-archieven met controle van inhoud en integriteit. Aparte mailverwerking met begrensde herhalingen. Beide functies vereisen configuratie en staan standaard uit. Platformbeheer rapporteert de status op de besloten server.
+- Controle met Python 3.12 en SQLite, 26 geslaagde tests. De mailtests gebruiken een nagebootste SMTP-verbinding. Getest met beschadigde bestanden, onjuiste sleutels, herstel naar een aparte map, gelijktijdige gunningen en accountwijzigingen. WebKit op 360 en 1440 pixels voor het openbare dashboard en 360 en 1280 voor de besloten applicatie. Controle van zoeken, concept bewerken, aanvraag verzenden, koppelen van de verificatie-app en weergave van acht herstelcodes. Geen onafhankelijke beveiligingsaudit.
+- Terugkijken kan via de [vorige technische versie](https://github.com/NitroManNL/NMU-test/tree/50f9afc94f2c7d09f4fe75ef5e2ddc6a2fef61ad/platform) en de [vorige publieke versie](https://github.com/NitroManNL/NMU-test/tree/410f79c443bf88eab423a0ea1c67b617fbff0a5c). Open een omgezette database nooit met de oude code.
 
 ## Herstelproef · 16 december 2026
 
@@ -42,17 +53,17 @@ Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele bra
 
 | Onderdeel | Wat werkt lokaal | Open werk |
 | --- | --- | --- |
-| Toegang | Registratie, activatie, wachtwoordherstel, sessie, TOTP, teamuitnodiging, blokkeren | Herstelcodes, eigendomsoverdracht, eigen account verwijderen, herauthenticatie en beveiligingsreview |
+| Toegang | Registratie, activatie, wachtwoordherstel, sessie, TOTP, eenmalige herstelcodes, teamuitnodiging, blokkeren | Eigendomsoverdracht, eigen account verwijderen, herauthenticatie en beveiligingsreview |
 | Bedrijf | Profiel, certificaten, pauzeren, medewerkers, naamcontrole met gesimuleerde KVK-API | Echt KVK-contract, bevoegdheidscontrole, verificatie van certificaten, Nederlandse productie en afhandeling van dubbele registraties |
 | Machines | Toevoegen en archiveren, materiaallijst, aantal, bereik, direct bewerken en eisen per techniek | Machine-import, materiaalafhankelijke grenzen en controle van beschikbare uren |
-| Aanvraag | Meerdere regels, revisie, bestanden, concept, matching, hercontrole voor verzending, gerichte uitnodigingen en automatisch sluiten | Concept bewerken en vervanging na vijf verstuurde uitnodigingen |
+| Aanvraag | Meerdere regels, revisie, bestanden, concept bewerken, matching, hercontrole voor verzending, gerichte uitnodigingen en automatisch sluiten | Vervanging na vijf verstuurde uitnodigingen |
 | Bestanden | Opslag in database, toegangscontrole, downloadlog, eenvoudige geheimhoudingsbevestiging | Privé-objectopslag indien gekozen, malwarecontrole, bestandsvalidatie, versies, verwijderbeleid, bindende NDA |
 | Offertes | Prijs per regel, instellen, transport, korting, sorteren, bewaren, geldigheid, vergelijking en versies | Overige valuta indien nodig en een eigen PDF-export zonder afdrukdialoog |
 | Opdrachten | Gunning, contact na keuze, productie, verzending, ontvangst en beoordeling | Juridische bevestiging, annulering, afwijkingen, bewijs van ontvangst en geschillen |
 | Dashboards | Inkoop, verkoop, orderwaarde, conversie, korting, prijsgrafiek, tekeningen hergebruiken, beheer en trends over 30 dagen | werkelijke levering, verloren offertes terugzien en servicebeheer |
-| Berichten | Conversatie per uitnodiging, meldingen, postbus, eenvoudige contactcontrole en automatische herinneringen | Afgeschermde SMTP-test, planning voor externe verzending, retries en afleverstatus |
+| Berichten | Conversatie per uitnodiging, meldingen, postbus, contactcontrole, geplande verzending en herhaalpogingen | Afgeschermde SMTP-proef en afleverstatus |
 | Beheer | Activiteiten, bedrijven blokkeren, totalen, wachtrij en aanvragen zonder match | Fijnere beheerdersrechten, monitoring, uitzonderingen en privacyverzoeken |
-| Herstel | Consistente SQLite-kopie en integriteitscontrole | Versleutelde automatische back-ups en volledige herstelproef |
+| Herstel | Versleutelde SQLite-archieven en herstelcontrole | Bewaarbeleid, offsite-opslag en herstel op aparte host |
 | Later | AI-herkenning blijft als toekomstplan op de publiekswebsite | Stuklijst uit tekeningen, STEP-weergave, ERP en eventueel betalingen pas na validatie |
 
 ## Derde versie · 16 december 2026
@@ -92,8 +103,8 @@ Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele bra
 ## Eerstvolgende stappen
 
 1. **Afgeschermde staging.** Maak een reproduceerbare installatie op een aparte host. Test de container en een lege PostgreSQL-database. Controleer dat de database buiten de API niet publiek bereikbaar is. Voer dezelfde tests op PostgreSQL uit met geïsoleerde fixtures en parallelle gunningen.
-2. **Toegang en gegevens.** Controleer bedrijfsbevoegdheid, sessies, objectrechten, identiteitslekken en bestanden. Verplaats eenmalige mailtokens en TOTP-geheimen naar passende beveiligde opslag. Voeg versiebeheer van SQL-migraties, quotas en beheerde sleutels toe.
-3. **Automatisering.** Verbind eerst testpost en KVK-testomgeving. Splits verzending af van de schrijftransactie, voeg voor externe verzending een scheduler, retries en foutmeldingen toe. Stel dagelijkse back-ups in en bewijs herstel.
+2. **Toegang en gegevens.** Controleer bedrijfsbevoegdheid, sessies, objectrechten, identiteitslekken en bestanden. Controleer de omzetting van bestaande accounts en plan sleutelrotatie. Voeg versiebeheer van SQL-migraties, quotas en beheerde sleutels toe.
+3. **Automatisering.** Verbind eerst testpost en KVK-testomgeving. Test bezorging en storingen met een aparte testinbox. Bevestig herstel op een afzonderlijke host.
 4. **Praktijktest.** Verbind de resterende losse websitevoorbeelden volledig met de accounts. Test offertewijzigingen, annulering, verval en meerdere gelijktijdige gebruikers. Laat de conceptteksten, AVG-processen en beveiliging beoordelen.
 5. **Besloten pilot.** Pas na de voorgaande controles met enkele bedrijven en vooraf afgesproken gegevens starten. Meet aanvragen zonder resultaat, reacties, gunningen en noodzakelijke menselijke interventies.
 

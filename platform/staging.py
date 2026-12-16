@@ -29,6 +29,7 @@ def configuration(serve=False):
                  volumes=['./platform/test_pilot.py:/srv/nmu/platform/test_pilot.py:ro'],
                  command=['python','-m','unittest','-v','test_pilot'])
     app = dict(common, environment={'NMU_DATABASE_URL':url,'NMU_ORIGIN':'http://127.0.0.1:8123'})
+    for service in (app,tests):service['environment']['NMU_STAGE_KEY']=secrets.token_hex(32)
     networks={'private':{'internal':True}}
     if serve:
         networks['ui']={}

@@ -63,7 +63,7 @@ def access(s,u,r):
     require(i and not i['declined'] and (not r['nda'] or i['accepted']))
     if r['state']=='awarded':
         require(s.one('SELECT o.id FROM orders o JOIN bids b ON b.id=o.bid WHERE b.invitation=?',i['id']))
-    else:require(r['state']=='open')
+    else:require(r['state']=='open' and r['deadline']>=today().isoformat())
     return False
 
 def drawing(s,u,ident):
@@ -79,13 +79,29 @@ def dimensions(d):
     if d['tech'] in TECH[2:]:x,y=max(x,y),min(x,y)
     return dict(x=x,y=y,z=z)
 
-def new_request(s,c,d):
+def new_request(s,c,d,draft=None):
     items=d.get('parts')
     check(isinstance(items,list) and 1<=len(items)<=30 and all(isinstance(p,dict) for p in items))
     plan=field(d,'planning')
     check(plan in ('Express','Standard','Flex'))
     contact_guard(s,c,field(d,'title'),field(d,'cert',80,True))
-    rid=s.add('requests',buyer=c,title=field(d,'title'),deadline=day(d,'deadline'),planning=plan,nda=int(d.get('nda') is True),cert=field(d,'cert',80,True),created=now())
+    values=dict(title=field(d,'title'),deadline=day(d,'deadline'),planning=plan,
+                nda=int(d.get('nda') is True),cert=field(d,'cert',80,True))
+    if draft is None:
+        rid=s.add('requests',buyer=c,created=now(),**values)
+    else:
+        rid=draft
+        r=s.get('requests',rid)
+        require(c==r['buyer'] and r['state']=='draft')
+        require(not s.one('SELECT id FROM invitations WHERE request=? AND sent IS NOT NULL',rid))
+        old=s.one('SELECT id FROM parts WHERE request=? AND position=0',rid)
+        require(old and old['id']==d.get('revisionKey'),'Iemand heeft dit concept al gewijzigd. Open de nieuwste versie.',409)
+        # Laat oude tekeningen beschikbaar tot de nieuwe regels binnen dezelfde transactie zijn bevestigd.
+        s.sql('UPDATE parts SET position=-1-position WHERE request=?',rid)
+        s.sql('UPDATE requests SET '+','.join(k+'=?' for k in values)+' WHERE id=?',*values.values(),rid)
+        s.sql('DELETE FROM sourcing WHERE request=?',rid)
+        s.sql('DELETE FROM invitations WHERE request=?',rid)
+    file_size=0
     s.sql('INSERT INTO sourcing VALUES(?,?,?)',rid,int(d.get('domestic') is True),field(d,'folder',80,True))
     for n,p in enumerate(items):
         check(p.get('tech') in TECH and p.get('material') in METALS)
@@ -100,6 +116,8 @@ def new_request(s,c,d):
             old=s.get('parts',source['part'])
             require(s.get('requests',old['request'])['buyer']==c)
             check(old['revision']==p['revision'] and old['item']==p['item'] and old['tech']==p['tech'],'Bij een andere revisie of ander artikel moet je de juiste bestanden opnieuw toevoegen.')
+            file_size+=len(source['data'])
+            check(file_size<=20971520,'Maximaal 20 MB samen, inclusief bestaande bestanden.')
             s.add('drawings',part=pid,ext=source['ext'],data=source['data'])
         files=p.get('files',[])
         check(isinstance(files,list) and len(files)+len(reuse)<=8)
@@ -108,7 +126,13 @@ def new_request(s,c,d):
             try:content=base64.b64decode(field(f,'data',15000000),validate=True)
             except ValueError:check(False,'Ongeldig bestand.')
             check(0<len(content)<=10485760,'Maximaal 10 MB per bestand.')
+            file_size+=len(content)
+            check(file_size<=20971520,'Maximaal 20 MB samen, inclusief bestaande bestanden.')
             s.add('drawings',part=pid,ext=f['ext'],data=content)
+    if draft is not None:
+        for table,column in [('drawings','part'),('catalog','part'),('specifications','object_id')]:
+            s.sql('DELETE FROM '+table+' WHERE '+column+' IN (SELECT id FROM parts WHERE request=? AND position<0)',rid)
+        s.sql('DELETE FROM parts WHERE request=? AND position<0',rid)
     refresh(s,s.get('requests',rid))
     return rid
 
@@ -202,11 +226,6 @@ def change(s,u,action,d):
         require(s.get('requests',i['request'])['buyer']==c)
         if not s.sql('DELETE FROM bookmarks WHERE company=? AND bid=?',c,ident).rowcount:
             s.sql('INSERT INTO bookmarks VALUES(?,?)',c,ident)
-    elif action=='otp':
-        key=field(d,'key',32,True)
-        check(not key or re.fullmatch('[A-Z2-7]{32}',key))
-        check(bool(key)!=bool(u['otp']) and otp_ok(key or u['otp'],field(d,'code',6)),'Controleer je code.')
-        s.sql('UPDATE users SET otp=? WHERE id=?',key,u['id'])
     elif action=='profile':
         require(owner)
         contact_guard(s,c,field(d,'certs',250,True))
@@ -266,8 +285,8 @@ def change(s,u,action,d):
         m=s.get('machines',f['machine'])
         require(owner and m['company']==c and m['active'] and f['state']!='booked')
         s.sql('UPDATE capacity SET state=? WHERE id=?','closed' if f['state']=='open' else 'open',ident)
-    elif action=='new':
-        ident=new_request(s,c,d)
+    elif action in ('new','revise'):
+        ident=new_request(s,c,d,ident if action=='revise' else None)
     elif action in ('match','send','cancel'):
         r=s.get('requests',ident)
         require(c==r['buyer'] and r['state'] in ('draft','open'))
@@ -373,6 +392,7 @@ def snapshot(s,u):
       team=s.many('SELECT name,email,role,active,id,verified FROM users WHERE company=?',c) if u['role']=='owner' else [],
       notices=s.many("SELECT subject,body,seen,target,created FROM notifications WHERE person=? AND target NOT LIKE '@%' ORDER BY created DESC LIMIT 100",u['id']),
       requests=[])
+    result['codesLeft']=s.one('SELECT count(*) n FROM recovery_codes WHERE person=?',u['id'])['n']
     result.update(workshop=workshop(s,c),quality=quality(s,c),support=s.many('SELECT * FROM support WHERE company=? ORDER BY created DESC',c))
     result.update(rules=RULES,fields=FIELDS,commercial=report(s,c))
     for machine in result['machines']:machine['attrs']=attributes(s,machine['id'])
@@ -395,7 +415,7 @@ def snapshot(s,u):
         inv=s.many('SELECT * FROM invitations WHERE request=? AND (supplier=? OR ?=1) ORDER BY alias',r['id'],c,int(buyer))
         o=s.one('SELECT * FROM orders WHERE request=?',r['id'])
         winner=s.get('bids',o['bid'])['invitation'] if o else None
-        if not buyer and (r['state']=='closed' or (o and winner!=inv[0]['id'])):continue
+        if not buyer and (r['state']=='closed' or (r['state']=='open' and r['deadline']<today().isoformat()) or (o and winner!=inv[0]['id'])):continue
         if o:o['timeline']=s.many('SELECT state,created FROM milestones WHERE order_id=? ORDER BY created',o['id'])
         row=dict(public(r,'buyer'),own=buyer,parts=[],offers=[],order=o)
         if buyer:row.update(sourcing(s,r['id']))

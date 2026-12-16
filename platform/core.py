@@ -1,4 +1,5 @@
 """Opslag, accounts en lokale koppelingen van de besloten NMU-pilot."""
+import vault
 import base64, hashlib, hmac, os, re, secrets, sqlite3, time
 from pathlib import Path
 from contextlib import contextmanager
@@ -73,6 +74,7 @@ def db(init=False,write=True):
         if init:
             for stmt in (ROOT/'schema.sql').read_text().split(';'):
                 if stmt.strip():store.sql(stmt)
+            initialize_protection(store)
         yield store
         conn.commit()
     finally: conn.close()
@@ -104,16 +106,119 @@ def invite_mail(s,user,purpose):
     link=ticket(s,user,purpose,1800)
     label={'verify':'Bevestig je e-mailadres','reset':'Kies een nieuw wachtwoord','invite':'Activeer je teamaccount'}[purpose]
     s.sql('UPDATE notifications SET body=?, sent=? WHERE person=? AND target=? AND sent IS NULL', 'Vervallen',now(),user,'@'+purpose)
-    s.add('notifications',person=user,subject=label,body=link,target='@'+purpose,created=now())
+    protected = vault.seal(protection_key(s), 'mail:'+user+':'+purpose, link)
+    s.add('notifications',person=user,subject=label,body=protected,target='@'+purpose,created=now())
 
-def otp_ok(secret,code):
-    if not secret: return True
+def protection_key(s):
+    key = vault.account_key(DATA,s.pg)
+    row = s.one('SELECT account_key_id FROM instance_info WHERE id=1')
+    if not row or not hmac.compare_digest(vault.key_id(key),row['account_key_id']):
+        raise ValueError('De accountsleutel past niet bij deze database.')
+    return key
+
+
+def initialize_protection(s):
+    # De transactie omvat ook de eenmalige omzetting van pilot 003.
+    if s.one('SELECT id FROM instance_info WHERE id=1'):
+        protection_key(s)
+        return
+    key = vault.account_key(DATA,s.pg,initialize=True)
+    s.sql('INSERT INTO instance_info VALUES(1,?,?)',uid(),vault.key_id(key))
+    for user in s.many("SELECT id,otp FROM users WHERE otp<>''"):
+        check(re.fullmatch('[A-Z2-7]{32}',user['otp']),'Controleer de bestaande 2FA-gegevens.')
+        s.sql('UPDATE users SET otp=? WHERE id=?',vault.seal(key,'otp:'+user['id'],user['otp']),user['id'])
+    # Eerder verzonden tokens vervallen bij de eerste migratie.
+    s.sql('DELETE FROM tokens')
+    s.sql("UPDATE notifications SET body='Vervallen', sent=? WHERE target LIKE '@%'",now())
+
+
+def mail_token(s,row):
+    purpose=row['target'][1:]
+    token=vault.unseal(protection_key(s),'mail:'+row['person']+':'+purpose,row['body'])
+    if s.one('SELECT person FROM tokens WHERE digest=? AND person=? AND purpose=? AND expires>?',
+             digest(token),row['person'],purpose,now()):
+        return token
+
+
+def totp_step(secret,code):
+    current=now()//30
     for offset in (-1,0,1):
-        buf=hmac.digest(base64.b32decode(secret),(now()//30+offset).to_bytes(8,'big'),'sha1')
+        buf=hmac.digest(base64.b32decode(secret),(current+offset).to_bytes(8,'big'),'sha1')
         i=buf[-1]&15
         value=(int.from_bytes(buf[i:i+4],'big')&0x7fffffff)%1000000
-        if hmac.compare_digest(str(value).zfill(6),code if code.isascii() else ''):return True
-    return False
+        if hmac.compare_digest(str(value).zfill(6),code if code.isascii() else ''):return current+offset
+    return None
+
+
+def verify_factor(s,u,code,allow_recovery=False):
+    if not u['otp']:return 'none'
+    user=u['id']
+    if allow_recovery and re.fullmatch(r'[0-9A-Fa-f]{5}(-?[0-9A-Fa-f]{5}){3}',code):
+        hashed=digest(user+':'+code.replace('-','').lower())
+        if s.sql('DELETE FROM recovery_codes WHERE person=? AND digest=?',user,hashed).rowcount:
+            return 'recovery'
+        return None
+    step=totp_step(vault.unseal(protection_key(s),'otp:'+user,u['otp']),code)
+    if step is None:return None
+    updated=s.sql('''INSERT INTO second_factor_usage VALUES(?,?) ON CONFLICT(person) DO UPDATE
+        SET last_step=excluded.last_step WHERE second_factor_usage.last_step<excluded.last_step''',user,step)
+    return 'totp' if updated.rowcount else None
+
+
+def recovery_active(s,cookie):
+    return bool(s.one('SELECT 1 FROM recovery_sessions WHERE session_digest=? AND expires>?',digest(cookie),now()))
+
+
+def issue_codes(s,user):
+    s.sql('DELETE FROM recovery_codes WHERE person=?',user)
+    codes=[]
+    for _ in range(8):
+        raw=secrets.token_hex(10)
+        s.sql('INSERT INTO recovery_codes VALUES(?,?)',user,digest(user+':'+raw))
+        codes.append('-'.join(raw[i:i+5] for i in range(0,20,5)))
+    return codes
+
+
+def account_change(s,u,action,d,cookie):
+    user=u['id']
+    stored=u['password']
+    require(hmac.compare_digest(password(field(d,'current',128),stored.split(':')[0]),stored),
+            'Controleer je huidige wachtwoord.',403)
+    result={}
+    if action=='change_password':
+        check(verify_factor(s,u,field(d,'code',6,True)),'Controleer je verificatiecode.')
+        value=field(d,'newPassword',128)
+        check(value!=field(d,'current',128),'Kies een nieuw wachtwoord.')
+        s.sql('UPDATE users SET password=? WHERE id=?',password(value),user)
+        subject='Wachtwoord gewijzigd'
+    elif action=='refresh_codes':
+        require(u['otp'] and verify_factor(s,u,field(d,'code',6)),'Controleer je verificatiecode.')
+        result['codes']=issue_codes(s,user)
+        subject='Nieuwe herstelcodes aangemaakt'
+    else:
+        key=field(d,'key',32,True)
+        if key:
+            require(not u['otp'] or recovery_active(s,cookie),'Gebruik een herstelcode om de app opnieuw te koppelen.')
+            check(re.fullmatch('[A-Z2-7]{32}',key))
+            step=totp_step(key,field(d,'code',6))
+            check(step is not None,'Controleer de code van je nieuwe app.')
+            s.sql('DELETE FROM second_factor_usage WHERE person=?',user)
+            s.sql('INSERT INTO second_factor_usage VALUES(?,?)',user,step)
+            s.sql('UPDATE users SET otp=? WHERE id=?',vault.seal(protection_key(s),'otp:'+user,key),user)
+            result['codes']=issue_codes(s,user)
+            subject='Verificatie-app gekoppeld'
+        else:
+            require(u['otp'] and verify_factor(s,u,field(d,'code',6)),'Controleer je verificatiecode.')
+            s.sql("UPDATE users SET otp='' WHERE id=?",user)
+            s.sql('DELETE FROM recovery_codes WHERE person=?',user)
+            s.sql('DELETE FROM second_factor_usage WHERE person=?',user)
+            subject='Tweestapsverificatie uitgeschakeld'
+    s.sql('DELETE FROM tokens WHERE person=?',user)
+    s.sql("UPDATE notifications SET sent=?,body='Vervallen' WHERE person=? AND target LIKE '@%' AND sent IS NULL",now(),user)
+    audit(s,u,action,user)
+    s.add('notifications',person=user,subject=subject,body='Was jij dit niet? Neem contact op met technische ondersteuning.',target='bedrijf',created=now())
+    result['session']=ticket(s,user,'session',43200)
+    return result
 
 def auth(s,action,d):
     if action=='activate':
@@ -147,6 +252,13 @@ def auth(s,action,d):
     pw=field(d,'password',128)
     stored=u['password'] if u and ':' in u['password'] else '00'*16+':-'
     ok=hmac.compare_digest(password(pw,stored.split(':')[0]),stored)
-    require(ok and u and u['verified'] and u['active'] and s.get('companies',u['company'])['active'] and otp_ok(u['otp'],field(d,'code',6,True)),'Controleer je account, activatie, wachtwoord en eventuele 2FA-code.',401)
+    factor = (ok and u and u['verified'] and u['active'] and s.get('companies',u['company'])['active']
+              and verify_factor(s,u,field(d,'code',24,True),allow_recovery=True))
+    require(factor,'Controleer je account, wachtwoord en eventuele verificatie- of herstelcode.',401)
     audit(s,u,'login',u['company'])
-    return {'session':ticket(s,u['id'],'session',43200)}
+    session=ticket(s,u['id'],'session',43200)
+    if factor=='recovery':
+        s.sql('INSERT INTO recovery_sessions VALUES(?,?)',digest(session),now()+600)
+        s.add('notifications',person=u['id'],subject='Herstelcode gebruikt',
+              body='Koppel je nieuwe verificatie-app bij Bedrijf en team.',target='bedrijf',created=now())
+    return {'session':session,'recovered':factor=='recovery'}

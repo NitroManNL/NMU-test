@@ -35,11 +35,12 @@ function gate(){
    content=head('Account activeren')+form('activate',(page==='verify'?'':pw)+(page==='invite'?terms:''),'Bevestigen')
  }else if(page==='registreren')content=head('Bedrijf aanmelden','Eén profiel om werk uit te besteden én aan te nemen.')+form('register',input('Bedrijfsnaam','business')+input('KVK-nummer','kvk','text','','pattern="[0-9]{8}" required')+input('Jouw naam','name')+email+pw+terms,'Account maken')+link('login','Al geregistreerd? Inloggen');
  else if(page==='herstel')content=head('Toegang herstellen')+form('forgot',email,'Nieuwe link aanvragen')+link('login','Terug naar inloggen');
- else content=head('Mijn NMU','Log in om je aanvragen, offertes en planning te beheren.')+form('login',email+pw+input('2FA-code indien ingesteld','code','text','','inputmode="numeric" maxlength="6"'),'Inloggen')+'<div class="row spread">'+link('registreren','Bedrijf aanmelden')+link('herstel','Wachtwoord vergeten?')+'</div>';
+ else content=head('Mijn NMU','Log in om je aanvragen, offertes en planning te beheren.')+form('login',email+pw+input('Appcode of herstelcode indien ingesteld','code','text','','autocomplete="one-time-code" maxlength="24" autocapitalize="off" spellcheck="false"'),'Inloggen')+'<div class="row spread">'+link('registreren','Bedrijf aanmelden')+link('herstel','Wachtwoord vergeten?')+'</div>';
  root.innerHTML='<div class="gate">'+logo+card('',content)+'<p class="hint">Lokale pilot · Gebruik fictieve gegevens. Activatielinks staan in de testpostbus van de ontwikkelaar.</p></div>'
 }
 const menu=[
  ['overzicht','Overzicht','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+ ['acties','Mijn acties','M4 5h16v15H4z M8 12l3 3 6-7'],
  ['aanvragen','Uitbesteden','M4 3h16v18H4z M8 8h8M8 12h8M8 16h4'],
  ['werk','Werk vinden','M3 7h18v13H3z M8 7V4h8v3 M3 12h18M10 12v2h4v-2'],
  ['orders','Opdrachten','M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 5 9-5M12 12v9'],
@@ -175,13 +176,126 @@ async function loadList(file){
  if(confirm('Huidige onderdeelregels vervangen door '+rows.length+' CSV-regels?'))$('#parts').innerHTML=rows.join('')
 }
 
+// De actielijst gebruikt alleen de aanvragen die de ingelogde gebruiker mag zien.
+function workQueue(requests,today){
+ const tasks=[];
+ for(const r of requests){
+   const push=(label,note,when='',kind='')=>tasks.push({id:r.id,title:r.title,label,note,when,kind,own:r.own});
+   if(r.order){
+     const due=won(r)?.delivery||r.deadline;
+     if(r.own&&r.order.state==='shipped')push('Controleer ontvangst','De fabrikant heeft de zending aangemeld.',due,'Levering');
+     if(r.own&&r.order.state==='done'&&!r.order.rating)push('Beoordeel levering','Je ontvangst is bevestigd.');
+     if(!r.own&&r.order.state==='confirmed')push('Start productie','De opdracht is gegund.',due,'Levering');
+     if(!r.own&&r.order.state==='production')push('Bevestig verzending','De productie loopt.',due,'Levering');
+     if(r.own&&['confirmed','production'].includes(r.order.state)&&due<today)push('Vraag een update','Nog geen verzending bevestigd.',due,'Levering');
+     continue
+   }
+   if(!['draft','open'].includes(r.state)||r.deadline<today)continue;
+   if(!r.own){
+     const i=r.offers[0];
+     if(!i||i.declined)continue;
+     if(!i.bid)push(r.nda&&!i.accepted?'Bekijk geheimhouding':'Breng offerte uit',r.parts.map(p=>p.tech).filter((t,j,x)=>x.indexOf(t)===j).join(' · '),r.deadline,'Levering');
+     else if(!i.bid.usable)push('Herzie offerte','De huidige versie is niet meer beschikbaar.',r.deadline,'Levering');
+     continue
+   }
+   const bids=r.offers.filter(i=>i.bid?.usable);
+   const options=r.offers.filter(i=>!i.sent);
+   if(bids.length){
+     const first=bids.map(i=>i.bid.valid).sort()[0];
+     push(bids.length>1?'Vergelijk offertes':'Beoordeel offerte',bids.length>1?bids.length+' offertes vanaf '+eur(Math.min(...bids.map(i=>i.bid.total))):eur(bids[0].bid.total)+' excl. btw',first,'Geldig t/m')
+   }else if(r.state==='draft'||options.length&&r.offers.some(i=>i.declined||i.overdue)){
+     push(options.length?'Kies fabrikanten':'Controleer je eisen',options.length?options.length+' passende '+(options.length===1?'fabrikant':'fabrikanten')+' beschikbaar':'Nog geen match. NMU blijft zoeken.',r.deadline,'Levering')
+   }else if(r.offers.some(i=>i.bid&&!i.declined))push('Vraag een nieuwe prijs','Er is geen geldige offerte meer.',r.deadline,'Levering');
+   else if(r.offers.length&&r.offers.every(i=>i.declined))push('Bekijk alternatieven','Alle uitgenodigde fabrikanten hebben afgezien van een offerte.',r.deadline,'Levering')
+ }
+ return tasks.sort((a,b)=>(a.when||'9999').localeCompare(b.when||'9999')||a.title.localeCompare(b.title,'nl'))
+}
+function taskPanel(requests,full=false){
+ const tasks=workQueue(requests,S.today);
+ const next=new Date(Date.parse(S.today)+86400000).toISOString().slice(0,10);
+ const urgent=tasks.filter(x=>x.when&&x.when<=next).length;
+ if(!tasks.length&&!full)return '';
+ const content=(full?tasks:tasks.slice(0,3)).map(x=>{
+   const due=x.when===S.today?'vandaag':x.when===next?'morgen':dayLabel(x.when);
+   const label=x.when?x.kind+' '+due:'Geen einddatum';
+   const tone=!x.when||x.when>next?'':x.when<S.today?'past':'soon';
+   return '<a class="workItem" href="#'+x.id+'" data-owner="'+(x.own?'buy':'sell')+'" data-soon="'+(tone?'yes':'no')+'">'+
+    '<span class="workIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+(x.own?'M5 4h14v16H5z M9 9h6 M9 13h4':'M4 20V9l6 4V9l5 4V4h5v16z')+'"/></svg></span>'+
+    '<span class="workName"><strong>'+esc(x.title)+'</strong><small>'+esc(x.note)+'</small></span>'+
+    '<span class="workDate '+tone+'">'+esc(label)+'</span><span class="workLink">'+esc(x.label)+' <span aria-hidden="true">→</span></span></a>'
+ }).join('');
+ const filters='<div class="workFilters">'+input('Zoeken','taskQuery','search','','placeholder="Zoek op opdracht of actie"')+
+ select('Rol','taskRole',[['all','Alle rollen'],['buy','Inkoper'],['sell','Fabrikant']])+tick('Uiterlijk morgen ('+urgent+')','taskSoon')+'</div>';
+ return '<section class="card taskPanel"><div class="row spread"><h2>Open acties <span class="count">'+tasks.length+'</span></h2>'+
+ (full?'':link('acties','Alle acties →'))+'</div>'+(full?filters:'')+content+
+ (full?'<p class="empty" id="noTasks" '+(tasks.length?'hidden':'')+'>'+(tasks.length?'Geen acties voor deze selectie.':'Je bent bij. Hier verschijnen je volgende acties.')+'</p>':'')+'</section>'
+}
+function filterTasks(){
+ const q=$('[name=taskQuery]').value.toLowerCase(),role=$('[name=taskRole]').value,soon=$('[name=taskSoon]').checked;
+ let count=0;
+ for(const item of root.querySelectorAll('.workItem')){
+   item.hidden=(role!=='all'&&item.dataset.owner!==role)||(soon&&item.dataset.soon!=='yes')||!item.textContent.toLowerCase().includes(q);
+   if(!item.hidden)count++
+ }
+ $('#noTasks').hidden=count>0
+}
+function mailStatus(a){
+ if(!a.delivery)return '';
+ const d=a.delivery;
+ const mode=d.automatic?(d.configured?'Automatisch':'Controleer configuratie'):'Handmatig';
+ return card('Uitgaande e-mail',line('Verzending',tag(mode,d.automatic&&d.configured))+
+  line('In wachtrij',String(d.waiting))+line('Wordt verzonden',String(d.sending))+line('Nieuwe poging gepland',String(d.scheduled))+
+  line('Gestopt na fout',String(d.failed))+line('Bezorgstatus onbekend',String(d.uncertain))+
+  (d.uncertain?'<p>Controleer het verzendlog bij de maildienst voordat je opnieuw verstuurt.</p>':''))
+}
+function storageStatus(a){
+ if(!a.archive)return '';
+ const b=a.archive;
+ const labels={host:'Via PostgreSQL-host te controleren',off:'Nog niet ingesteld',pending:'Eerste controle gepland',ok:'Herstelcontrole geslaagd',error:'Controle mislukt'};
+ return card('Dagelijkse back-up',line('Status',tag(labels[b.state],b.state==='ok'))+
+ (b.succeeded?line('Laatst geverifieerd',esc(date(b.succeeded))):'')+
+ (b.state==='error'?'<p role="alert">Controleer de archiefmap en sleutels. De server probeert het bij de volgende onderhoudsronde opnieuw.</p>':''))
+}
+
 function overview(page){
  const all=S.requests,buys=all.filter(own),jobs=all.filter(seller),orders=all.filter(ordered),income=total(jobs.filter(ordered),r=>won(r).total);
+ if(page==='acties')return head('Mijn acties','Hier zie je welke aanvragen en opdrachten op jou wachten. De eerstvolgende datum staat bovenaan.')+taskPanel(all,true);
  if(page==='aanvragen')return head('Uitbesteden','Kies een aanvraag om fabrikanten uit te nodigen en offertes te vergelijken.')+card('Mijn aanvragen',rows(buys))+card('Bewaarde offertes',buys.flatMap(r=>r.offers.filter(i=>i.bid?.saved).map(i=>line(link(r.id,r.title+' · Fabrikant '+i.alias),money(i.bid.total)))).join('')||empty('Bewaar een offerte bij het vergelijken.'));
- if(page==='werk')return head('Werk vinden','Je ontvangt uitnodigingen voor bewerkingen die bij je machines passen.')+performance(S.commercial)+card('Reacties en kwaliteit',qualityInfo(S.quality))+card('Uitnodigingen en offertes',rows(jobs))+link('machines','Machinepark beheren →','btn');
+ if(page==='werk')return head('Werk vinden','Je ontvangt uitnodigingen voor bewerkingen die bij je machines passen.')+taskPanel(jobs)+performance(S.commercial)+card('Reacties en kwaliteit',qualityInfo(S.quality))+card('Uitnodigingen en offertes',rows(jobs))+link('machines','Machinepark beheren →','btn');
  if(page==='orders')return head('Opdrachten','Volg productie, verzending en ontvangst.')+card('Uitbesteed',rows(orders.filter(own)))+card('Aangenomen',rows(orders.filter(seller)));
- return head('Welkom, '+S.user.name.split(' ')[0],S.company.name+' · '+new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))+stats([['Open aanvragen',buys.filter(r=>r.state==='open').length],['Uitnodigingen',jobs.filter(r=>!r.offers[0].bid).length],['Opdrachten',orders.length],['Werk aangenomen',eur(income)],['Flex-korting ontvangen',eur(total(orders.filter(own),r=>won(r).saving))]])+
- (S.machines.length||!owner()?'':disclosure('Wil je ook produceren?',setupSteps()))+chartHome()+'<div class="cols">'+card('Werk uitbesteden',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'))+card('Werk vinden',S.machines.length?rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'):empty('Voeg een machine toe om in beeld te komen bij passende aanvragen.')+link('machines','Machine toevoegen →'))+'</div>'+card('Recente berichten',notices(4))
+ return dashboard(all,buys,jobs,orders,income)
+}
+function dashboard(all,buys,jobs,orders,income){
+ const purchased=orders.filter(own),production=S.machines.length>0||jobs.length>0;
+ const buying=buys.length||!production;
+ const summary=[];
+ if(buying)summary.push(['Open aanvragen',buys.filter(r=>r.state==='open').length],
+  ['Geldige offertes',total(buys.filter(r=>r.state==='open'),r=>r.offers.filter(i=>i.bid?.usable).length)],
+  ['Inkoopwaarde',eur(total(purchased,r=>won(r).total))]);
+ if(production)summary.push(['Uitnodigingen',jobs.filter(r=>r.state==='open'&&!r.offers[0].bid).length],['Werk aangenomen',eur(income)]);
+ summary.push(['Lopende opdrachten',orders.filter(r=>r.order.state!=='done').length]);
+ if(buying&&!production)summary.push(['Flex-korting',eur(total(purchased,r=>won(r).saving))]);
+ const buyerCard=card('Mijn aanvragen',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'));
+ const sellerCard=card('Werk vinden',rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'));
+ const intro=head('Welkom, '+S.user.name.split(' ')[0],S.company.name+' · '+new Date(S.today+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}));
+ let body=intro+stats(summary)+taskPanel(all);
+ if(buying)body+='<div class="cols">'+buyerCard+purchaseCard(purchased)+'</div>';
+ if(production){
+  const chart=S.commercial.invited||S.commercial.quotes||S.commercial.orders?trend(S.commercial.trend):empty('Je eerste uitnodigingen en offertes verschijnen hier.');
+  body+='<div class="cols">'+sellerCard+card('Verkoop in 30 dagen',chart+link('werk','Bekijk alle resultaten →'))+'</div>'
+ }else if(owner())body+=card('',disclosure('Wil je ook produceren?','<p>Voeg je machines en doorlooptijd toe zodat NMU je kan voorstellen bij passende aanvragen.</p>'+link('bedrijf','Naar je productieprofiel →')));
+ return body+card('Recente berichten',notices(4))
+}
+function purchaseCard(orders){
+ const sums=new Map(),value=total(orders,r=>won(r).total);
+ for(const r of orders){
+   const techs=unique(r.parts.map(p=>p.tech));
+   const key=techs.length===1?techs[0]:'Combinatie';
+   sums.set(key,(sums.get(key)||0)+won(r).total)
+ }
+ const detail=[...sums].sort((a,b)=>b[1]-a[1]).map(([tech,amount])=>
+  '<div class="purchaseItem"><div class="row spread"><span>'+esc(tech)+'</span>'+money(amount)+'</div><div class="track"><div style="width:'+(value?100*amount/value:0)+'%"></div></div></div>').join('');
+ return card('Inkoop per bewerking',detail?'<p>'+orders.length+' '+(orders.length===1?'opdracht':'opdrachten')+' · gegund, excl. btw</p>'+detail+link('orders','Bekijk opdrachten →'):empty('Na de eerste gunning zie je hier de orderwaarde per bewerking.')+link('nieuw','Maak een aanvraag →'))
 }
 function notices(max=100){return S.notices.slice(0,max).map(n=>line(link(n.target||'overzicht',n.subject)+'<small>'+esc(n.body)+'</small>',(n.seen?'':tag('Nieuw'))+esc(date(n.created)))).join('')||empty('Je hebt nog geen meldingen.')}
 const dayLabel=d=>d?d.slice(0,10).split('-').reverse().join('-'):'–';
@@ -198,22 +312,6 @@ function performance(d,adminView=false){
  return '<div class="sectionTitle"><h2>'+h+'</h2>'+tag('Afgelopen 30 dagen')+'</div>'+
  stats([['Passende aanvragen',d.matches],['Uitnodigingen',d.invited],['Offertes',d.quotes],['Gewonnen',d.orders],['Conversie',d.conversion==null?'–':d.conversion+'%'],[adminView?'Nieuwe klantrelaties':'Nieuwe klanten',d.customers],['Orderwaarde',eur(d.value)],['Via NMU Flex',eur(d.flex)],['Geboekte Flex-uren',d.hours+' uur'],['Reactietijd',d.response==null?'–':d.response+' uur']])+
  card('Activiteit per vijf dagen',trend(d.trend)+'<details><summary>Hoe berekenen we dit?</summary><p>Een match telt één keer per aanvraag en fabrikant. Conversie is het aandeel gewonnen offertes van de afgelopen 30 dagen. Reactietijd loopt van uitnodiging tot laatste offerte. Orderwaarde en Flex-uren tellen vanaf gunning, ook als het werk nog niet is uitgevoerd. Een nieuwe relatie is een eerste gunning tussen twee bedrijven.</p></details>')
-}
-function chartHome(){
- const d=S.commercial,actions=[];
- for(const r of S.requests){
-  const i=r.offers[0],o=r.order;
-  let t='';
-  if(o){
-   if(r.own&&o.state==='shipped')t='Bevestig ontvangst';
-   if(r.own&&o.state==='done'&&!o.rating)t='Beoordeel levering';
-   if(!r.own&&['confirmed','production'].includes(o.state))t='Werk de status bij'
-  }else if(r.own&&r.state==='draft')t=r.offers.length?'Kies fabrikanten':'Wacht op een match';
-  else if(r.own&&r.state==='open'&&r.offers.some(x=>x.bid?.usable))t='Vergelijk offertes';
-  else if(!r.own&&r.state==='open'&&!i.bid)t='Bekijk uitnodiging';
-  if(t)actions.push(line(link(r.id,r.title)+'<small>'+esc(t)+'</small>',tag(shortDate(r.deadline))))
- }
- return '<div class="cols wideChart">'+card('Eerstvolgende stappen',actions.slice(0,5).join('')||empty('Je bent bij. Nieuwe acties verschijnen hier.'))+card('Verkoop in 30 dagen',trend(d.trend)+link('werk','Bekijk commerciële resultaten →'))+'</div>'
 }
 function specFields(t,p={},machine=false){
  const index=S.tech.indexOf(t),data=t===p.tech?p:{},attrs=data.attrs||{};
@@ -242,8 +340,8 @@ function attrData(set,machine){
 function specText(p,machine=false){
  return Object.entries(p.attrs||{}).map(([k,v])=>esc(S.fields[k][machine?1:0])+' '+esc(Array.isArray(v)?v.join(', '):v)).join(' · ')
 }
-function part(p={}){
- const reuse=(p.files||[]).map((f,i)=>tick('Bestaand bestand '+(i+1)+' (.'+f.ext+') opnieuw gebruiken','reuse',f.id)).join('');
+function part(p={},retain=false){
+ const reuse=(p.files||[]).map((f,i)=>tick('Bestaand bestand '+(i+1)+' (.'+f.ext+') opnieuw gebruiken','reuse',f.id,retain)).join('');
  return '<fieldset class="part"><legend>Onderdeel</legend><div class="fields">'+input('Eigen artikelnummer · privé','article','text',p.article,'maxlength=60')+input('Artikel of omschrijving','item','text',p.item)+input('Revisie','revision','text',p.revision||'A')+num('Aantal','qty',p.qty||1)+select('Materiaal','material',S.metals,p.material)+dims(p)+input('Legering en extra eisen','specs','text',p.specs,'maxlength="1200"')+input('Tekening of 3D-bestand','files','file','','multiple accept=".pdf,.step,.stp,.dxf,.dwg,.xlsx,.csv,.stl"')+'<small class="wide">STL, STEP, DXF, DWG, PDF, CSV of XLSX · 10 MB per bestand. Controleer ook het titelblok en de metadata.</small>'+reuse+'<div class="wide warning" hidden></div></div><button type="button" data-remove>Regel verwijderen</button></fieldset>'
 }
 function machineForm(m={}){
@@ -357,11 +455,19 @@ function inbox(){
  return head('Berichten','Gesprekken per aanvraag. Tijdens de selectie blijven bedrijfsgegevens verborgen.')+
  card('Gesprekken',items.map(({r,i,last})=>line('<b>'+esc(r.title)+' · '+(r.own?'Fabrikant '+i.alias:'Opdrachtgever')+'</b><small>'+esc(last.body.slice(0,100))+'</small>',date(last.created)+'<button data-open="'+r.id+'" data-thread-id="'+i.id+'">Openen</button>')).join('')||empty('Start een gesprek vanuit een aanvraag.'))+card('Meldingen',btn('seen','','Alles als gelezen markeren')+notices())
 }
-function create(){
+function create(draft){
  const p=S.requests.filter(own).flatMap(r=>r.parts).find(p=>p.id===pending);pending='';
- return head('Nieuwe aanvraag','Deel geen bedrijfsgegevens in omschrijvingen, bestanden of metadata.')+card('',`<form data-action="new"><div class="fields">${input('Projectnaam','title','text',p?.item)+input('Projectmap · privé','folder','text',S.requests.find(r=>r.parts.includes(p))?.folder,'maxlength=80')+tick('Alleen productie in Nederland (eigen verklaring)','domestic')+input('Uiterste leverdatum','deadline','date','','required min="'+S.today+'"')+select('Planning','planning',[['Standard','Standard'],['Flex','NMU Flex'],['Express','Express']],prefill.plan)+input('Vereist certificaat (optioneel)','cert','text','','')+tick('Eerst geheimhouding laten bevestigen','nda')}</div>
+ const action=draft?'revise':'new';
+ const info=draft?'Alleen jij en je team zien dit concept. Na opslaan zoekt NMU opnieuw naar passende fabrikanten.':'Deel geen bedrijfsgegevens in omschrijvingen, bestanden of metadata.';
+ return (draft?link(draft.id,'← Terug naar concept'):'')+head(draft?'Concept aanpassen':'Nieuwe aanvraag',info)+card('',`<form data-action="${action}" data-id="${draft?.id||''}" data-revision="${draft?.parts[0]?.id||''}"><div class="fields">${input('Projectnaam','title','text',draft?.title??p?.item)+
+ input('Projectmap · privé','folder','text',draft?.folder??S.requests.find(r=>r.parts.includes(p))?.folder,'maxlength=80')+
+ tick('Alleen productie in Nederland (eigen verklaring)','domestic','on',draft?.domestic)+
+ input('Uiterste leverdatum','deadline','date',draft?.deadline||'','required min="'+S.today+'"')+
+ select('Planning','planning',[['Standard','Standard'],['Flex','NMU Flex'],['Express','Express']],draft?.planning||prefill.plan)+
+ input('Vereist certificaat (optioneel)','cert','text',draft?.cert||'','')+
+ tick('Eerst geheimhouding laten bevestigen','nda','on',draft?.nda)}</div>
  <p class="hint">Geef voor plaatwerk lengte, breedte en plaatdikte op. Bij draaien tellen alleen diameter en lengte mee. Vul alleen harde eisen in. Een machine zonder het gevraagde kenmerk valt buiten de selectie.</p>
- <details><summary>Stuklijst uit CSV inlezen</summary><p>Maximaal 30 regels. Maten in mm met decimale punt. Gebruik bij draaien 1 voor z. Controleer iedere regel en voeg daarna tekeningen toe.</p><a download="nmu-stuklijst.csv" href="data:text/csv;charset=utf-8,artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z%0A10;Plaat;A;100;Lasersnijden;Staal;120;80;2.5">Voorbeeldbestand</a><input type="file" id="bom" accept=".csv" aria-label="CSV kiezen"></details><div id="parts">${part(p)}</div><div class="row spread"><button type="button" data-add>+ Onderdeel</button><button class="primary">Opslaan en fabrikanten zoeken →</button></div></form>`)
+ <details><summary>Stuklijst uit CSV inlezen</summary><p>Maximaal 30 regels. Maten in mm met decimale punt. Gebruik bij draaien 1 voor z. Controleer iedere regel en voeg daarna tekeningen toe.</p><a download="nmu-stuklijst.csv" href="data:text/csv;charset=utf-8,artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z%0A10;Plaat;A;100;Lasersnijden;Staal;120;80;2.5">Voorbeeldbestand</a><input type="file" id="bom" accept=".csv" aria-label="CSV kiezen"></details><div id="parts">${draft?draft.parts.map(item=>part(item,true)).join(''):part(p)}</div><div class="row spread"><button type="button" data-add>+ Onderdeel</button><button class="primary">Opslaan en fabrikanten zoeken →</button></div></form>`)
 }
 function detail(r){
  const id=r.id,open=r.state==='open',supplier=!r.own,locked=supplier&&r.nda&&!r.offers[0].accepted;
@@ -380,7 +486,7 @@ function detail(r){
  }
  html+=card('Onderdelen',r.parts.map(p=>line((locked?'':('<b>'+esc(p.item)+' · '+esc(p.revision)+'</b><br>'))+esc(p.tech)+' · '+esc(p.material)+' · '+p.qty+' stuks'+(locked?'':'<small>'+size(p)+' · '+esc(p.specs)+'</small><small>'+specText(p)+'</small>'),(p.files||[]).map((f,n)=>'<a href="/api/file/'+f.id+'">Tekening '+(n+1)+' · '+f.ext.toUpperCase()+'</a>').join(''))).join(''));
  if(locked)return html+card('Geheimhouding','<p>Ik gebruik deze gegevens alleen voor deze aanvraag en deel ze niet met derden. Deze pilotbevestiging is bedoeld voor fictieve gegevens.</p>'+btn('nda',r.offers[0].id,'Akkoord en openen','Geheimhouding bevestigen namens je bedrijf?')+' '+btn('decline',r.offers[0].id,'Afwijzen'));
- if(r.state==='draft')return html+inviteList(r)+line(link('nieuw','Andere aanvraag maken'));
+ if(r.state==='draft')return html+line(link('wijzig/'+r.id,'Concept aanpassen','btn'))+inviteList(r);
  const offers=r.offers.filter(i=>i.sent).sort((a,b)=>a.bid&&b.bid?(a.bid[sort]>b.bid[sort]?1:-1):Number(!!b.bid)-Number(!!a.bid));
  if(r.own&&open)html+=card('Offertes vergelijken', '<div class="row spread">'+select('Sorteren op','sort',[['total','Laagste totaalprijs'],['delivery','Vroegste levering']],sort)+btn('cancel',id,'Aanvraag sluiten','Alle uitnodigingen intrekken?')+'</div>'+comparison(r,offers));
  for(const i of offers){
@@ -406,26 +512,67 @@ function detail(r){
  if(open&&r.own)html+=inviteList(r);
  return html
 }
+// Accountbeheer is alleen beschikbaar op de besloten server.
+function accountSecurity(){
+ const current=input('Huidig wachtwoord','current','password','','autocomplete="current-password" maxlength="128" required');
+ const code=input('Nieuwe code van zes cijfers','code','text','','pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required');
+ const pw=form('change_password',current+input('Nieuw wachtwoord','newPassword','password','','minlength="12" maxlength="128" autocomplete="new-password" required')+(S.twofactor?code:''),'Wachtwoord wijzigen');
+ const paired=S.twofactor&&!S.recovered;
+ let panel;
+ if(paired){
+   panel=line('Verificatie-app',tag('Actief',true))+line('Ongebruikte herstelcodes',String(S.codesLeft))+
+   disclosure('Nieuwe herstelcodes maken','<p>Je bestaande codes vervallen direct. Gebruik een nieuwe code uit je app.</p>'+form('refresh_codes',current+code,'Acht codes maken'))+
+   disclosure('Tweestapsverificatie uitschakelen','<p>Hierna kun je alleen met je wachtwoord inloggen.</p>'+form('otp',current+code,'Uitschakelen'))
+ }else{
+   const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
+   panel=disclosure(S.recovered?'Vervang je verificatie-app':'Verificatie-app koppelen',
+    '<p>Voeg in je verificatie-app een tijdgebonden account voor NMU toe. Gebruik deze persoonlijke sleutel en deel hem met niemand.</p><code class="pairKey">'+key+'</code>'+
+    form('otp',current+code+'<input type="hidden" name="key" value="'+key+'">','Koppelen en herstelcodes tonen'),S.recovered);
+ }
+ return '<div id="accountSecurity">'+card('Inloggen en beveiliging',panel+disclosure('Wachtwoord wijzigen',pw)+
+   '<p class="hint">Een appcode werkt één keer. Wacht bij een volgende actie op een nieuwe code.</p>')+'</div>'
+}
+function showCodes(codes){
+ const modal=document.createElement('dialog');
+ modal.className='codeDialog';
+ modal.setAttribute('aria-labelledby','codesTitle');
+ modal.innerHTML='<h2 id="codesTitle">Bewaar je herstelcodes</h2><p>Bewaar deze acht codes in je wachtwoordmanager. Elke code werkt één keer, samen met je wachtwoord. Na het sluiten kun je deze lijst niet opnieuw bekijken.</p>'+
+ '<div class="codeGrid">'+codes.map(code=>'<code>'+esc(code)+'</code>').join('')+'</div>'+
+ '<div class="row spread"><button type="button" id="copyCodes">Kopieer codes</button><button type="button" class="primary" id="closeCodes">Ik heb ze bewaard</button></div><small role="status"></small>';
+ document.body.append(modal);
+ modal.querySelector('#copyCodes').onclick=async()=>{
+   let status=modal.querySelector('[role=status]');
+   try{await navigator.clipboard.writeText(codes.join('\n'));status.textContent='Gekopieerd. Plak de codes in je wachtwoordmanager.'}
+   catch{status.textContent='Selecteer de codes om ze handmatig te kopiëren.'}
+ };
+ modal.querySelector('#closeCodes').onclick=()=>modal.close();
+ modal.onclose=()=>{modal.remove();codes.length=0};
+ modal.showModal()
+}
 function company(){
- const c=S.company,w=S.workshop,key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
+ const c=S.company,w=S.workshop;
  return head(c.name,'KVK '+c.kvk+' · '+({'0':'KVK-controle open','1':'Naam en nummer komen overeen','-1':'Controleer bedrijfsnaam en KVK-nummer'}[c.verified]))+
  (owner()?setupSteps()+card('Bedrijfsprofiel',form('profile',input('Bedrijfsnaam','name','text',c.name)+input('Productieplaats','town','text',w.town,'maxlength=80')+num('Gebruikelijke doorlooptijd in dagen · 0 indien onbekend','lead',w.lead,0,365)+tick('Ik verklaar dat de productie in Nederland plaatsvindt','domestic','on',w.domestic)+tick('Persoonlijk weekoverzicht','digestmail','on',w.digestmail)+tick('Meld nieuwe Flex-capaciteit voor mijn aanvragen','flexmail','on',w.flexmail)+input('Certificaten, gescheiden door komma’s','certs','text',c.certs,'')+tick('Beschikbaar voor nieuwe aanvragen','available','on',c.available),'Opslaan'))+
  card('Medewerkers',S.team.map(m=>line(esc(m.name)+'<small>'+esc(m.email)+'</small>',m.role==='owner'?tag('Eigenaar'):btn('toggleUser',m.id,m.active?'Blokkeren':'Herstellen'))).join('')+form('team',input('Naam','name')+input('E-mail','email','email'),'Medewerker uitnodigen')):'')+
- helpDesk(S.support)+card('Tweestapsverificatie',(S.twofactor?'Voer je huidige code in om uit te schakelen.':'<p>Voeg deze sleutel handmatig toe aan je authenticator-app (tijdgebonden).</p><code>'+key+'</code>')+form('otp',input('Zescijferige code','code')+'<input type="hidden" name="key" value="'+(S.twofactor?'':key)+'">',S.twofactor?'Uitschakelen':'Inschakelen'))+btn('logout','','Uitloggen')
+ helpDesk(S.support)+accountSecurity()+btn('logout','','Uitloggen')
 }
 function admin(){
  const a=S.admin;
  return head('Platformbeheer','Alleen voor beheerders')+stats(['Bedrijven','Aanvragen','Offertes','Orders'].map((k,i)=>[k,a.counts[i]]).concat([['Orderwaarde',eur(a.volume)],['Zonder match',a.unmatched],['E-mailwachtrij',a.queue]]))+
- adminMetrics(a)+performance(a.commercial,true)+card('Bedrijven',a.companies.map(c=>line(esc(c.name)+' · '+c.kvk,c.id===S.company.id?'':btn('toggleCompany',c.id,c.active?'Blokkeren':'Herstellen','Toegang wijzigen?'))).join(''))+card('Activiteiten',a.events.map(e=>line(esc(e.action),date(e.created))).join(''))
+ adminMetrics(a)+(a.archive?'<div class="cols">'+storageStatus(a)+mailStatus(a)+'</div>':'')+performance(a.commercial,true)+card('Bedrijven',a.companies.map(c=>line(esc(c.name)+' · '+c.kvk,c.id===S.company.id?'':btn('toggleCompany',c.id,c.active?'Blokkeren':'Herstellen','Toegang wijzigen?'))).join(''))+card('Activiteiten',a.events.map(e=>line(esc(e.action),date(e.created))).join(''))
 }
 function render(){
  if(!S||/^(verify|invite|reset)\//.test(route())){gate();return}
  let p=route(),r=S.requests.find(v=>v.id===p);
  const screens={nieuw:create,bedrijf:company,machines,flex:calendar,bibliotheek:library,berichten:inbox};
  if(S.admin)screens.beheer=admin;
+ if(p.startsWith('wijzig/')){
+   const draft=S.requests.find(v=>v.id===p.slice(7)&&v.own&&v.state==='draft');
+   screens[p]=()=>draft?create(draft):head('Concept niet beschikbaar','Alleen onverzonden concepten kunnen worden aangepast.')+link('aanvragen','Terug naar aanvragen')
+ }
  const active=r?r.own?'aanvragen':'werk':p;
  const nav=menu.map(([k,t,d])=>`<a href="#${k}" class="${active===k?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('');
- const screen=r?detail(r):Object.hasOwn(screens,p)?screens[p]():overview(p);
+ const screen=(S.recovered?'<p class="hint">Je bent ingelogd met een herstelcode. Koppel binnen tien minuten je nieuwe app bij '+link('bedrijf','Bedrijf en team')+'.</p>':'')+(r?detail(r):Object.hasOwn(screens,p)?screens[p]():overview(p));
  root.innerHTML=`<aside class="rail">${logo}<nav>${nav}${S.admin?link('beheer','Platformbeheer'):''}</nav><footer><b>${esc(S.company.name)}</b><small>${esc(S.user.email)}</small>${btn('logout','','Uitloggen')}</footer></aside>
  <div class="page"><div class="inner"><div class="row spread bar"><small>Mijn NMU / lokale pilot</small><div class="row">${link('berichten','Meldingen ('+S.notices.filter(n=>!n.seen).length+')')}${link('nieuw','+ Nieuwe aanvraag','btn primary')}</div></div>${screen}</div></div>`;
  $('.rail nav a.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -460,7 +607,11 @@ async function submit(f){
  if(a==='activate')[d.purpose,d.token]=route().split('/');
  for(const k of ['terms','available','nda','domestic','digestmail','flexmail'])if(k in d)d[k]=true;
  if(['machine','updateMachine'].includes(a)){d.attrs=attrData(f,true);d.materials=fd.getAll('materials');dimensions(d)}
- if(a==='new'){
+ if(a==='new'||a==='revise'){
+   if(a==='revise'){
+     d.revisionKey=f.dataset.revision;
+     if(!confirm('Dit concept vervangen door de huidige regels en geselecteerde bestanden? Er wordt nog niets verzonden.'))return
+   }
    if([...f.querySelectorAll('[type=file]')].flatMap(x=>[...x.files]).reduce((n,x)=>n+x.size,0)>20971520)throw Error('Maximaal 20 MB samen.');
    d.parts=[];
    for(const set of f.querySelectorAll('.part')){
@@ -489,15 +640,17 @@ async function submit(f){
 }
 async function act(a,d){
  const result=await api(a,d);
+ if(result.codes)showCodes(result.codes);
  if(['new','capacity'].includes(a))prefill={};
  if(['logout','activate','register','forgot'].includes(a)){
   S=null;history.replaceState(null,'','/app#login');render();if(result.message)toast(result.message);return
  }
  S=await api('state');
  if(a==='message')jump=d.id;
- let next=a==='withdraw'?'werk':a==='new'?result.id:a==='decline'?'werk':a==='login'&&!['nieuw','flex'].includes(route())?'overzicht':route();
+ let next=result.recovered?'bedrijf':a==='withdraw'?'werk':['new','revise'].includes(a)?result.id:a==='decline'?'werk':a==='login'&&!['nieuw','flex'].includes(route())?'overzicht':route();
  history.replaceState(null,'',(['new','capacity'].includes(a)?'/app':'')+'#'+next);render();reveal();toast(a==='login'?'Ingelogd':'Opgeslagen');
- if(['new','login','send','award'].includes(a))window.scrollTo(0,0)
+ if(result.recovered||['otp','refresh_codes','change_password'].includes(a))$('#accountSecurity')?.scrollIntoView({block:'start'});
+ else if(['new','revise','login','send','award'].includes(a))window.scrollTo(0,0)
 }
 async function run(b,fn){if(b)b.disabled=true;try{await fn()}catch(err){toast(err.message,true)}finally{if(b)b.disabled=false}}
 root.onsubmit=e=>{e.preventDefault();run(e.submitter,()=>submit(e.target))};
@@ -513,11 +666,12 @@ function filterParts(){
  }
  $('#noItems').hidden=count>0;
 }
-root.oninput=e=>{if(e.target.name==='search')filterParts();calculate()};
+root.oninput=e=>{if(e.target.name==='taskQuery')filterTasks();if(e.target.name==='search')filterParts();calculate()};
 root.onchange=e=>{
  const x=e.target,f=x.form;
  if(x.id==='bom'){run(null,()=>loadList(x.files[0]));return}
  if(x.id==='stl'){run(null,async()=>{const f=x.files[0];if(!f||f.size>10485760)throw Error('Kies een STL van maximaal 10 MB.');showModel(triangles(await f.arrayBuffer()))});return}
+ if(['taskRole','taskSoon'].includes(x.name))filterTasks();
  if(x.name==='sort'){sort=x.value;render()}
  if(x.name==='filter'||x.name==='project')filterParts();
  if(x.name==='tech'){
