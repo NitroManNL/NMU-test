@@ -109,7 +109,7 @@ def change(s,u,action,d):
         s.sql('UPDATE users SET otp=? WHERE id=?',key,u['id'])
     elif action=='profile':
         require(owner)
-        s.sql('UPDATE companies SET certs=?,available=?,name=? WHERE id=?',field(d,'certs',250,True),int(d.get('available') is True),field(d,'name'),c)
+        s.sql('UPDATE companies SET certs=?,available=?,verified=CASE WHEN name=? THEN verified ELSE 0 END,name=? WHERE id=?',field(d,'certs',250,True),int(d.get('available') is True),field(d,'name'),field(d,'name'),c)
     elif action=='team':
         require(owner)
         email=mailaddress(d)
