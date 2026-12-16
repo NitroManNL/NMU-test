@@ -1,6 +1,6 @@
 # NMU · voortgang en overdracht
 
-**16 december 2026 · tweede lokale versie met zelfstandige afhandeling.** Branch platform-pilot, gebaseerd op de publieke versie 8fc9497. De bestaande GitHub Pages-site op main is ongewijzigd. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
+**16 december 2026 · pilot 003.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
 ## Werkwijze voor vervolgwerk
 
@@ -11,7 +11,7 @@ Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele bra
 - De pilot is kosteloos. Toon geen platformtarieven. Bewaar bedragen voor maakwerk per offerte in eurocenten en geef de korting in basispunten door.
 - Eén bedrijf kan inkopen en produceren. Geen kennismakingsgesprek, kaart of openbaar bedrijvenregister. Alleen technische ondersteuning.
 - Vier bewerkingen vanaf dag één. CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.
-- Maximaal vijf uitnodigingen per aanvraag. Koppeling op alle onderdelen, materiaal, afmetingen, serie en optioneel certificaat. Een leverancier moet alle regels kunnen uitvoeren. Flex krijgt voorrang, overige gelijke matches worden willekeurig gesorteerd.
+- Maximaal vijf uitnodigingen per aanvraag. Koppeling op alle onderdelen, materiaal, afmetingen, serie en optioneel certificaat. Een leverancier moet alle regels kunnen uitvoeren. De score sorteert geschikte kandidaten met een vaste loting per aanvraag bij gelijke scores.
 - Een fabrikant plant per machine maximaal twaalf weken in één reeks. Bij gunning reserveert NMU de opgegeven uren en houdt de rest beschikbaar. De leverancier bevestigt zelf de haalbaarheid. Geen automatische berekening van bewerkingstijd. De tijdelijke optie uit het losse rekenvoorbeeld is nog geen echte reservering.
 - Anonieme weergave tot gunning. Vrije tekst en bestandsinhoud kunnen identificerende gegevens bevatten. Automatische anonimisering ontbreekt.
 - De werkende lokale versie gebruikt Python, FastAPI en SQLite met eigen accounts. PostgreSQL is voorbereid. De eerder genoemde Next.js en Supabase Auth zijn niet geïmplementeerd.
@@ -25,13 +25,32 @@ Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele bra
 | Machines | Toevoegen en archiveren, materiaallijst, aantal, bereik, direct bewerken en eisen per techniek | Machine-import, materiaalafhankelijke grenzen en controle van beschikbare uren |
 | Aanvraag | Meerdere regels, revisie, bestanden, concept, matching, hercontrole voor verzending, gerichte uitnodigingen en automatisch sluiten | Concept bewerken en vervanging na vijf verstuurde uitnodigingen |
 | Bestanden | Opslag in database, toegangscontrole, downloadlog, eenvoudige geheimhoudingsbevestiging | Privé-objectopslag indien gekozen, malwarecontrole, bestandsvalidatie, versies, verwijderbeleid, bindende NDA |
-| Offertes | Prijs per regel, instellen, transport, korting, sorteren, bewaren, geldigheid, vergelijking en versies | Overige valuta indien nodig en favorieten voor bedrijven |
+| Offertes | Prijs per regel, instellen, transport, korting, sorteren, bewaren, geldigheid, vergelijking en versies | Overige valuta indien nodig en een eigen PDF-export zonder afdrukdialoog |
 | Opdrachten | Gunning, contact na keuze, productie, verzending, ontvangst en beoordeling | Juridische bevestiging, annulering, afwijkingen, bewijs van ontvangst en geschillen |
 | Dashboards | Inkoop, verkoop, orderwaarde, conversie, korting, prijsgrafiek, tekeningen hergebruiken, beheer en trends over 30 dagen | werkelijke levering, verloren offertes terugzien en servicebeheer |
 | Berichten | Conversatie per uitnodiging, meldingen, postbus, eenvoudige contactcontrole en automatische herinneringen | Afgeschermde SMTP-test, planning voor externe verzending, retries en afleverstatus |
 | Beheer | Activiteiten, bedrijven blokkeren, totalen, wachtrij en aanvragen zonder match | Fijnere beheerdersrechten, monitoring, uitzonderingen en privacyverzoeken |
 | Herstel | Consistente SQLite-kopie en integriteitscontrole | Versleutelde automatische back-ups en volledige herstelproef |
-| Later | AI-herkenning blijft als toekomstplan op de publiekswebsite | Stuklijst uit tekeningen, 3D-viewer, ERP en eventueel betalingen pas na validatie |
+| Later | AI-herkenning blijft als toekomstplan op de publiekswebsite | Stuklijst uit tekeningen, STEP-weergave, ERP en eventueel betalingen pas na validatie |
+
+## Derde versie · 16 december 2026
+
+1. **Matching.** Eerst alle technische eisen, certificaten, uitsluitingen en optionele Nederlandse productie controleren. Bij Express is een passende opgegeven doorlooptijd of vrije Flex-week nodig. Geschikte bedrijven starten op 70 punten. Een passende doorlooptijd geeft 15, een passende Flex-week 10 en een voorkeur 5 extra. Geen slaagkans of levergarantie. Voorkeuren gelden na een eerste gunning. Na 48 uur zonder offerte volgt een melding met de resterende suggesties. Geen automatische nieuwe ontvangers.
+2. **Flex.** Kleurlegenda inclusief gedeeltelijk geboekte weken. Ook bij Express en Standard kan een fabrikant passende uren aanbieden. Maximaal twaalf weken per reeks. Een boeking geldt voor één machine die de hele aanvraag aankan.
+3. **Offertes.** Staffels bij 10, 50, 100 en 500 stuks en alternatief materiaal per regel zijn indicatief. Alleen de aangevraagde aantallen en het gevraagde materiaal tellen voor gunning. Een aanpassing bewaart de eerdere versie. Afdrukken en bewaren als PDF via de browser. Offertes intrekken kan vóór gunning.
+4. **Bibliotheek.** Privé-artikelnummer en projectmap blijven bij de inkoper. CSV-invoer met voorbeeldbestand en controle per regel. STL-weergave van lokale bestanden en een voorbeeldmodel. Controleer maten altijd aan de hand van de brontekening.
+5. **Kwaliteit.** Tijd tot eerste offerte of afwijzing, antwoordpercentage, eerdere ontvangsten, beoordeling en ingetrokken offertes. Geen straf voor een nieuwe leverancier. Ingetrokken offertes zijn geen geannuleerde orders. Geschillen en annulering na gunning zijn nog open.
+6. **Aanmelden.** Zeven stappen met voortgang. Nieuwe bedrijven beginnen als inkoper. Productie inschakelen vereist een machine, plaats en doorlooptijd. Nederlandse productie is een eigen verklaring. Controle van certificaten, productielocatie en bevoegdheid blijft open.
+7. **Beheer.** Technische vragen per bedrijf, antwoord en afsluiten voor beheerders. Wachtrij, te late leveringen, bedrijven met onvolledige gegevens, herhaalklanten en activiteitssignaal vanaf 30 downloads binnen een uur. Eerst beoordelen, geen automatische blokkade.
+8. **Communicatie.** Optionele weekoverzichten en meldingen over passende Flex-weken, statusgebonden orderberichten en bestaande herinneringen. De lokale postbus en externe verzending zijn gescheiden.
+9. **Contactbescherming.** Uitgebreide tekstcontrole op contactgegevens, ook in certificaattekst. Geen inhoudelijke controle van bestanden, metadata, titelblokken of afbeeldingen. Controleer die zelf. Na gunning zijn contactgegevens beschikbaar aan de gekozen partijen.
+10. **Vindbaarheid.** Acht HTML-pagina’s op main met eigen tekst, paginatitel, beschrijving, canonieke URL en vervolgstap. Geen openbare profielen. Indexering en acquisitie zijn niet gegarandeerd.
+
+### Publicatie en controles
+
+- Publieke versie gebouwd met build_pages.py vanuit een tijdelijke lege database, zonder echte accounts. Main bevat index.html, mijn-nmu.html en de acht informatiepagina’s. De openbare beheerweergave is een voorbeeld. Zij heeft geen toegang tot de besloten server.
+- Controle op 360 en 1440 pixels in WebKit. Overzichten, bedrijf, bibliotheek, vergelijking, Flex, beheer, laden van de voorbeeldgeometrie, genereren van het afdrukdocument, CSV-regel met 2,5 mm plaatdikte en de link van de laserpagina naar het juiste aanvraagformulier. Het daadwerkelijk opslaan van een PDF hangt af van de browser.
+- Tests toegevoegd voor technische ondersteuning, rechten, wekelijkse ontdubbeling, eigen verklaring, score, verborgen inkoopvelden, staffels en leveranciersuitsluiting. Bij de volgende ronde ook testen met grote bestanden, echte mailbezorging in een testinbox, privacycontrole en gelijktijdige gebruikers.
 
 ## Tweede versie · 16 december 2026
 
@@ -43,7 +62,7 @@ Lees eerst dit bestand, README.md en BEHEER.md. Controleer daarna de actuele bra
 
 ## Uitgevoerde controles
 
-- Python 3.12, SQLite en FastAPI. Acht tests geslaagd met python -m unittest -v. Vier fictieve bedrijven, alle vier bewerkingen, plaatdikte, geheimhouding en bestanden, afscherming van offertes, berichten, favorieten, kortingsberekening, één gunning, dubbele Flex-boeking geweigerd, orderverloop, beoordeling, team, blokkeren, sessies, herstel, 2FA, herkomstcontrole, aanmeldlimiet en KVK-vergelijking zonder netwerk.
+- Python 3.12, SQLite en FastAPI. Tien tests geslaagd met python -m unittest -v. Vier fictieve bedrijven, alle vier bewerkingen, plaatdikte, geheimhouding en bestanden, afscherming van offertes, berichten, favorieten, kortingsberekening, één gunning, dubbele Flex-boeking geweigerd, orderverloop, beoordeling, team, blokkeren, sessies, herstel, 2FA, herkomstcontrole, aanmeldlimiet en KVK-vergelijking zonder netwerk.
 - Lokale WebKit-proef op 1280 en 360 pixels. Login, navigatie door tien schermen, nieuwe aanvraag met plaatdikte 2,5 mm en uitnodiging versturen. Aanvullende schermcontrole bij 360 en 1440 pixels. Geen volledige browserregressietest.
 - Voorbeeldgenerator en SQLite-back-up uitgevoerd. De testclient meldt een waarschuwing over de toekomstige vervanging van httpx door httpx2.
 - Niet uitgevoerd met extern netwerk, echte post, PostgreSQL, echte KVK-gegevens, Docker of een schone Windows/macOS-installatie. Geen onafhankelijke beveiligingsaudit.
