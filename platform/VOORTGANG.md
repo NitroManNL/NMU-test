@@ -2,9 +2,17 @@
 
 **16 december 2026 · pilot 003.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
-## Hervatpunt · 16 december 2026
+## Actueel · 16 december 2026 · ontwikkeling hervat
 
-Pilot 003 is opgeslagen. De ontwikkeling is gepauzeerd op verzoek van de eigenaar. De openbare oefensite blijft bereikbaar.
+De openbare Pilot 003 is ongewijzigd. Op platform-pilot staat nu staging.py voor een tijdelijke, afzonderlijke PostgreSQL-proef. Zie [beheerinstructies](BEHEER.md). Geen nieuwe hosting of externe gegevensverwerking geactiveerd.
+
+- Lokaal zijn 13 tests geslaagd, inclusief twee controles van de configuratie en foutafhandeling. De gelijktijdige gunningen voor dezelfde acht Flex-uren leverden precies één opdracht op. De tweede gunning werd geweigerd. Gecontroleerd met SQLite.
+- Een aparte HTTP-proef met een lege SQLite-database controleerde de app-pagina, de sessiecontrole en het blokkeren van een POST zonder geldige origin.
+- Eerstvolgende stap is de echte containerproef met `python staging.py` op een Docker-host. Docker, PostgreSQL en psycopg ontbreken in deze werkruimte. De Docker-build, PostgreSQL-schema’s, netwerkisolatie en opruiming zijn dus nog niet in uitvoering geverifieerd. Leg de resultaten vast vóór inzet buiten een lokale testhost.
+
+## Eerder hervatpunt · 16 december 2026
+
+Pilot 003 is opgeslagen. De ontwikkeling werd hier tijdelijk gepauzeerd. De openbare oefensite blijft bereikbaar.
 
 - [Vaste versie van de openbare website](https://github.com/NitroManNL/NMU-test/tree/410f79c443bf88eab423a0ea1c67b617fbff0a5c) · main · tien gepubliceerde HTML-bestanden gecontroleerd.
 - [Vaste versie van de technische pilot](https://github.com/NitroManNL/NMU-test/tree/d3ebdae924c1c8a05a351eb78f3ed1a6879c1de5/platform) · platform-pilot · tien bron- en testbestanden en drie documenten gecontroleerd vóór deze logaanvulling.
