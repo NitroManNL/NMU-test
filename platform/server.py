@@ -124,6 +124,7 @@ async def post(action:str,req:Request,res:Response):
     return result
 
 def reminders(s):
+    summaries(s)
     # Alleen suggesties. Zonder een keuze van de koper krijgt niemand toegang.
     for r in s.many("SELECT * FROM requests WHERE state IN ('open','draft')"):
         if r['deadline']<today().isoformat():
