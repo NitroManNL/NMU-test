@@ -12,12 +12,30 @@ class Pilot(unittest.TestCase):
     core.DATA=Path(self.tmp.name)
     self.addCleanup(setattr,core,'DATA',old)
     self.assertFalse(os.getenv('NMU_DATABASE_URL'),'Gebruik een geïsoleerde lokale testdatabase.')
+    if os.getenv('NMU_PG_TEST')=='1':
+        self.postgres_fixture()
     with db(init=True):pass
     server.attempts.clear()
     self.a,self.b,self.c,self.d=[self.account(i) for i in range(4)]
     server.attempts.clear() # Fixtureverkeer telt niet mee voor het te testen gebruikerspad.
     self.week=today()+timedelta(days=7-today().weekday())
     self.date=(self.week+timedelta(days=7)).isoformat()
+
+ def postgres_fixture(self):
+    import psycopg
+    from psycopg import sql
+    from psycopg.conninfo import make_conninfo
+    # Alleen de tijdelijke testservice. Nooit de URL van de applicatie overnemen.
+    url=make_conninfo(host='testdb',dbname='nmu_test',user='nmu_test',
+                      password=os.environ['NMU_TEST_KEY'],connect_timeout=5)
+    name='test_'+core.uid()
+    conn=psycopg.connect(url,autocommit=True)
+    self.addCleanup(conn.close)
+    self.assertEqual(conn.execute("SHOW is_superuser").fetchone()[0],'off')
+    conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(name)))
+    self.addCleanup(conn.execute,sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(name)))
+    os.environ['NMU_DATABASE_URL']=make_conninfo(url,options='-c search_path='+name)
+    self.addCleanup(os.environ.pop,'NMU_DATABASE_URL')
 
  def api(self,client,action,status=200,**body):
     r=client.post('/api/'+action,json=body)
@@ -168,6 +186,36 @@ class Pilot(unittest.TestCase):
         self.api(self.a,'message',id=offer['id'],body='Lukt levering volgende week?')
     self.assertEqual(self.state(self.b)['commercial']['matches'],4)
     self.assertEqual(self.state(self.b)['commercial']['invited'],4)
+
+ def test_parallel_flex_awards(self):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    machine=self.machine(self.b,TECH[2])
+    cap=self.api(self.b,'capacity',machine=machine,week=self.week.isoformat(),hours=8,discount=500)
+    ids=[]
+    for _ in range(2):
+        req=self.request(TECH[2])
+        row=self.row(self.a,req)
+        inv=row['offers'][0]['id']
+        self.api(self.a,'send',id=req,invites=[inv])
+        self.api(self.b,'nda',id=inv)
+        self.api(self.b,'bid',id=inv,hours=8,capacity=cap,delivery=self.date,
+                 valid=self.week.isoformat(),setup=0,shipping=0,units={p['id']:1000 for p in row['parts']})
+        ids.append(inv)
+    start=Barrier(2,timeout=10)
+    def award(inv):
+        client=TestClient(server.app,headers={'origin':server.ORIGIN})
+        client.cookies.update(self.a.cookies)
+        try:
+            start.wait()
+            return client.post('/api/award',json={'id':inv,'version':1}).status_code
+        finally:client.close()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        self.assertEqual(sorted(pool.map(award,ids)),[200,422])
+    with db(write=False) as s:
+        self.assertEqual(s.one('SELECT count(*) n FROM orders')['n'],1)
+        self.assertEqual(server.booked(s,cap),8)
+    self.assertEqual(self.state(self.b)['calendar'][0]['remaining'],0)
 
  def test_partial_and_versions(self):
     machine=self.machine(self.b,TECH[2])
