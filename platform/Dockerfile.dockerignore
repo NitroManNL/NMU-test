@@ -9,3 +9,4 @@ platform/**
 !platform/backup.py
 !platform/schema.sql
 !platform/app.*
+!platform/register_check.py
