@@ -602,9 +602,9 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a>
 <nav id="menu" aria-label="Hoofdnavigatie">
 <a href="#hoe">Hoe het werkt</a><a href="#opdrachtgevers">Opdrachtgevers</a><a href="#fabrikanten">Fabrikanten</a><a href="#flex">NMU Flex</a>
-<a href="#over">Over NMU</a><a class="mobile" href="#aansluiten">Aansluiten als fabrikant</a><a class="mobile" href="#mijn-nmu">Mijn NMU</a>
+<a href="#over">Over NMU</a><a class="mobile" href="#aansluiten">Aansluiten als fabrikant</a><a class="mobile" href="mijn-nmu.html">Mijn NMU</a>
 </nav>
-<div class="actions"><a href="#mijn-nmu" class="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Mijn NMU</a><a href="#offerte" class="btn small">Offerte aanvragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<div class="actions"><a href="mijn-nmu.html" class="account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Mijn NMU</a><a href="#offerte" class="btn small">Offerte aanvragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu openen"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 </div></header>
 <main id="inhoud" tabindex="-1">
@@ -718,7 +718,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </section>
 <section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Mijn NMU</h1><a class="btn" href="#offerte">Offerte aanvragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 <p>Pilot · Je vergelijkt hier fictieve offertes. Je keuzes en concepten blijven in dit tabblad tot je de pagina vernieuwt.</p>
-<div id="drafts"></div>
+<p><a class="link" href="mijn-nmu.html">Bekijk het volledige pilotdashboard →</a></p><div id="drafts"></div>
 <div class="dashTabs" role="group" aria-label="Onderdelen van Mijn NMU"><button aria-pressed="true">Offertes</button><button aria-pressed="false">Onderdelen</button><button aria-pressed="false">Bewaard</button></div><div class="dashContent"><div class="panel example"><div class="row"><h2>Offertes vergelijken</h2><span class="label">Fictief voorbeeld</span></div>
 <div class="bidIntro"><div class="preview component"><img alt="" width="90" height="72" id="housing"><div><b id="partTitle"></b><small id="partDetails"></small></div></div><label>Voorbeeld per bewerking<select id="exampleTech"></select></label></div>
 <div class="row toolbar"><label class="sort">Sorteren op <select id="sort"><option>Laagste totaalprijs</option><option>Kortste levertijd</option><option>Leverbetrouwbaarheid</option><option>Hoogste beoordeling</option></select></label><span id="difference"></span></div>
@@ -828,7 +828,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div><a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a><p>Nederlandse Maak Unie</p></div>
 <div><b>Opdrachtgevers</b><a href="#opdrachtgevers">Productie uitbesteden</a><a href="#offerte">Offerte aanvragen</a></div>
 <div><b>Fabrikanten</b><a href="#fabrikanten">Nieuwe klanten bereiken</a><a href="#aansluiten">Aansluiten als fabrikant</a></div>
-<div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#flex">NMU Flex</a><a href="#mijn-nmu">Mijn NMU</a><a href="#over">Over NMU</a><a href="#vragen">Veelgestelde vragen</a><a href="#pilot">Gratis pilot</a></div></div>
+<div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#flex">NMU Flex</a><a href="mijn-nmu.html">Mijn NMU</a><a href="#over">Over NMU</a><a href="#vragen">Veelgestelde vragen</a><a href="#pilot">Gratis pilot</a></div></div>
 <div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span>Pilot · Er worden geen gegevens verzonden.</span></div></div></footer>
 <noscript>Schakel JavaScript in om de formulieren en de andere pagina’s van NMU te gebruiken.</noscript>
 <script>'use strict';
@@ -1057,7 +1057,7 @@ document.addEventListener('click',e=>{
  if(a.classList.contains('skip')){e.preventDefault();$('main').focus({preventScroll:true});window.scrollTo(0,0);return}
  if(a.id==='flex')go(quote,0,false);
  if(a.hasAttribute('data-tech')){$('#tech').value=+a.dataset.tech===4?'Andere techniek':techs[+a.dataset.tech];go(quote,0,false)}
- if(a.hash===location.hash){e.preventDefault();route()}
+ if(a.hash&&a.hash===location.hash){e.preventDefault();route()}
 });
 addEventListener('hashchange',()=>route());
 if('scrollRestoration' in history)history.scrollRestoration='manual';
