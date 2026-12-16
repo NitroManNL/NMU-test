@@ -102,3 +102,20 @@ thead th,thead td{background:#f7f7fc}
  .weeks th:first-child{min-width:96px}
  .line .row:empty{display:none}
 }
+/* Pilot 003 */
+progress{accent-color:var(--accent);height:14px;width:min(340px,65%)}
+.key8{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.key8 span{border-radius:8px;background:#edeff5;padding:5px 10px;font-size:13px}
+.key8 span:first-child{background:#dcf6ec;color:#066047}
+.weeks .partial,.key8 span:nth-child(2){background:#fff0ce;color:#805000}
+.key8 span:nth-child(3){background:#ece8ff;color:#4d2cca}
+#model{width:100%;margin-top:16px;background:radial-gradient(ellipse,#fff,#eeedfa);border-radius:14px;cursor:grab;touch-action:none}
+#model:active{cursor:grabbing}
+input[type=range]{accent-color:var(--accent)}
+#quotePrint{display:none}
+@media print{
+ body:has(#quotePrint) #root,#toast{display:none}
+ #quotePrint{display:block;color:#181928;background:white;padding:2em}
+ #quotePrint header{border-bottom:3px solid #5331da;padding-bottom:1em;margin-bottom:2em}
+ #quotePrint .line{break-inside:avoid}
+}
