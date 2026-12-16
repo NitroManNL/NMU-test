@@ -123,7 +123,9 @@ small{display:block}
 .plan i{height:66px;background:repeating-linear-gradient(-45deg,#e5e6ee 0 2px,#f2f3f8 2px 6px);border-radius:6px}
 .plan .open{background:var(--purple)}
 .label{display:inline-block;background:var(--pale);color:var(--deep);font-size:.84rem;font-weight:bold;padding:6px 11px;border-radius:7px}
-.faq{align-items:start;grid-template-columns:.75fr 1.25fr}
+.faq{max-width:920px}
+.faq details p{max-width:76ch}
+.faq summary{font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.45;letter-spacing:-.025em}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:bold;list-style:none}
@@ -255,7 +257,6 @@ figcaption{gap:8px}
 #showcase{margin:-12px auto 0;width:min(100%,520px)}
 .trust .wrap{flex-direction:column;align-items:start;padding-block:22px;gap:14px}
 .split,.steps{grid-template-columns:1fr}
-.faq{gap:24px}
 .space{padding-block:52px}
 #steps article{display:grid;grid-template-columns:32% auto;gap:0 18px;align-items:center}
 #steps h3{margin:0;align-self:end}
@@ -604,16 +605,6 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <b>Ø 92 mm</b><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Tot Ø 250 mm</span>
 <b>120 stuks</b><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 100–1.000 stuks</span></div>
 </div></div></section>
-<section class="wrap space split faq"><div><h2>Veelgestelde vragen</h2><p>Over de Nederlandse Maak Unie en de pilot.</p><a class="link" href="#over">Meer over NMU <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div>
-<details><summary>Wat kost het gebruik van NMU?</summary><p>NMU is kosteloos tijdens de pilot voor opdrachtgevers en fabrikanten. Alle functies zijn inbegrepen. Ook bij gunning betaal je niets aan NMU. De fabrikant factureert het maakwerk rechtstreeks.</p></details>
-<details><summary>Hoe bereik ik nieuwe opdrachtgevers?</summary><p>Vul online je technieken, materialen en seriegroottes in. Bij een passende aanvraag komt je profiel automatisch in beeld bij de inkoper. Als die je uitnodigt, beslis je zelf of je een offerte uitbrengt. Het aantal uitnodigingen hangt af van de vraag.</p></details>
-<details><summary>Wie kan mijn bedrijfsprofiel zien?</summary><p>Alleen inkopers met een passende aanvraag zien wat je kunt maken. Je bedrijfsnaam en contactgegevens blijven verborgen tijdens de selectie en het vergelijken van offertes. Pas als de inkoper jouw offerte kiest, wisselen jullie contactgegevens uit.</p></details>
-<details><summary>Kan NMU mijn tekening al automatisch uitlezen?</summary><p>In de pilot vul je zelf het materiaal, de bewerking en het aantal in. Voor een volgende versie willen we AI gebruiken om onderdelen, materialen en aantallen uit technische tekeningen te halen. Je krijgt dan een voorlopige stuklijst die je zelf kunt controleren en aanvullen.</p></details>
-<details><summary>Wie krijgt mijn tekening te zien?</summary><p>Alleen de fabrikanten die jij binnen NMU uitnodigt, maximaal vijf per aanvraag. Je kunt eerst om een geheimhoudingsverklaring (NDA) vragen. In deze pilot blijven alle bestanden op je apparaat.</p></details>
-<details><summary>Hoeveel offertes kan ik verwachten?</summary><p>Je kiest maximaal vijf passende partijen. Het aantal reacties hangt af van je specificaties en de beschikbare capaciteit. Elke fabrikant beslist zelf of hij een offerte uitbrengt. Er is geen vast aantal offertes.</p></details>
-<details><summary>Wie is verantwoordelijk voor de productie?</summary><p>De fabrikant berekent de prijs, produceert en factureert zelf. Je maakt samen afspraken over kwaliteit en levering. NMU verzorgt de digitale koppeling. De klantenservice helpt alleen bij technische problemen met het platform.</p></details>
-<details><summary>Kan mijn bedrijf ook beide rollen hebben?</summary><p>Ja. Je kunt zelf werk uitbesteden en als fabrikant reageren op aanvragen die bij je machines passen.</p></details>
-</div></section>
 </section>
 <section data-page="opdrachtgevers" hidden>
 <div class="tint"><div class="wrap space split">
@@ -730,8 +721,35 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <section data-page="over" hidden>
 <div class="tint"><div class="wrap space split"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">NMU is een digitaal platform voor maakwerk in Nederland. Opdrachtgevers plaatsen één aanvraag. Fabrikanten bereiken nieuwe klanten via hun technische profiel. De pilot start met CNC-frezen en draaien.</p><div class="buttons"><a class="btn accent" href="#offerte">Offerte aanvragen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
 <div class="panel"><div class="row"><strong>Zo werkt de automatische selectie</strong><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div><ul class="lines"><li><b>Online bedrijfsprofiel</b>Fabrikanten vullen zelf hun KVK-nummer in en geven aan wat ze in Nederland produceren.</li><li><b>Een aanvraag als startpunt</b>NMU vergelijkt de aanvraag met de technische profielen. De inkoper ziet maximaal vijf voorstellen, zonder bedrijfsnamen of contactgegevens.</li><li><b>Offertes via Mijn NMU</b>De inkoper kiest wie een uitnodiging krijgt. Fabrikanten bepalen zelf of ze reageren. De inkoper vergelijkt de offertes en kiest een fabrikant.</li></ul></div></div></div>
-<div class="wrap space split roles"><div><h2>Jij houdt de regie over je tekening.</h2><p>Kies maximaal vijf ontvangers. Geef aan of je eerst een geheimhoudingsverklaring wilt. Bespreek ook wie je bestanden mag gebruiken, voor welk doel en wanneer ze worden verwijderd.</p><a class="btn outline" href="#offerte">Probeer een aanvraag <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-<div><h3>Wat gebeurt er in de pilot?</h3><p>Bestanden blijven op je apparaat. Een concept vermeldt alleen de bestandsnamen. Je keuze voor een NDA wordt in het concept opgenomen. Je sluit hier geen overeenkomst en er gaat geen uitnodiging uit.</p><h3>Wie voert de order uit?</h3><p>De fabrikant die je kiest, verzorgt de productie en facturatie. Je spreekt samen de levertijd, kwaliteitscontrole en afhandeling van afwijkingen af.</p><h3>Waarmee helpt de klantenservice?</h3><p>Alleen met technische problemen op het platform, zoals een bestand dat niet opent. Vragen over de opdracht, offertes en productie bespreken opdrachtgever en fabrikant onderling.</p><a class="link" href="#pilot">Meer over de pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+<section class="wrap space faq" id="vragen" aria-labelledby="faqTitle" tabindex="-1">
+<div class="row heading"><h2 id="faqTitle">Veelgestelde vragen</h2>
+<div class="switch" role="group" aria-label="Kies een onderwerp">
+<button aria-pressed="true" aria-controls="faqPilot">Pilot</button>
+<button aria-pressed="false" aria-controls="faqBuyer">Uitbesteden</button>
+<button aria-pressed="false" aria-controls="faqMaker">Werk vinden</button>
+</div></div>
+<div id="faqPilot">
+<details><summary>Wat kan ik testen tijdens de pilot?</summary><p>Je kunt een aanvraag of bedrijfsprofiel opstellen en als concept downloaden. In Mijn NMU vergelijk je fictieve offertes. Je gegevens en bestanden blijven op je apparaat. Er worden geen aanvragen, aanmeldingen of orders verstuurd.</p></details>
+<details><summary>Is deelname gratis?</summary><p>Ja. Tijdens de pilot zijn alle functies gratis voor opdrachtgevers en fabrikanten. Ook als je een offerte kiest, betaal je niets aan NMU.</p></details>
+<details><summary>Kan ik werk uitbesteden én opdrachten aannemen?</summary><p>Ja. Je kunt zelf een aanvraag plaatsen en als fabrikant reageren op werk dat bij je machines past.</p></details>
+<details><summary>Waarmee helpt de klantenservice?</summary><p>De klantenservice helpt bij technische problemen met het platform, bijvoorbeeld als een bestand niet opent. Vragen over de opdracht en de levering bespreken opdrachtgever en fabrikant rechtstreeks met elkaar.</p></details>
+<a class="link" href="#pilot">Meer over de pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div id="faqBuyer" hidden>
+<details><summary>Wie mag mijn tekening bekijken?</summary><p>Je kiest zelf maximaal vijf fabrikanten. Je kunt eerst om een geheimhoudingsverklaring vragen. Spreek af wie de tekening mag gebruiken en wanneer deze wordt verwijderd. In de pilot blijft het bestand op je apparaat.</p></details>
+<details><summary>Leest NMU mijn tekening automatisch uit?</summary><p>In de pilot vul je de specificaties zelf in. Voor een volgende versie willen we AI gebruiken om onderdelen, materialen en aantallen uit je tekening te halen. Je kunt de voorlopige stuklijst dan controleren en aanvullen.</p></details>
+<details><summary>Hoeveel offertes kan ik verwachten?</summary><p>Je kunt maximaal vijf fabrikanten uitnodigen. Iedere fabrikant beslist zelf of de opdracht past en of er ruimte is in de planning. Het aantal offertes kan dus verschillen.</p></details>
+<details><summary>Wie regelt de productie en levering?</summary><p>De gekozen fabrikant maakt de onderdelen en factureert rechtstreeks aan jou. Samen maken jullie afspraken over de leverdatum, kwaliteitscontrole en eventuele afwijkingen.</p></details>
+<a class="link" href="#offerte">Aanvraag maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div id="faqMaker" hidden>
+<details><summary>Hoe vinden nieuwe opdrachtgevers mijn bedrijf?</summary><p>Vul je bewerkingen, materialen en seriegroottes in. Bij een passende aanvraag kan NMU je profiel automatisch aan de inkoper voorstellen. Die kiest wie een uitnodiging krijgt.</p></details>
+<details><summary>Wanneer ziet een inkoper mijn bedrijfsnaam?</summary><p>Een inkoper met een passende aanvraag ziet eerst wat je kunt maken. Je bedrijfsnaam en contactgegevens blijven verborgen tot de inkoper jouw offerte kiest.</p></details>
+<details><summary>Moet ik op elke aanvraag reageren?</summary><p>Nee. Je kiest zelf wanneer je een offerte uitbrengt. Heb je tijdelijk geen ruimte? Kies dan bij ‘Ruimte voor extra werk’ voor ‘Nu niet’ om je profiel te pauzeren.</p></details>
+<details><summary>Hoe kan ik vrije machine-uren aanbieden?</summary><p>Met NMU Slots geef je aan voor welke bewerking je ruimte hebt, in welke week en voor hoeveel uur. Je bepaalt zelf of je korting geeft.</p></details>
+<a class="link" href="#aansluiten">Gratis profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+</section>
 </section>
 <section data-page="pilot" hidden>
 <div class="wrap space"><div class="eyebrow"><span class="bars"></span>De NMU-pilot</div><h1>Volledig kosteloos meedoen</h1><p class="lead">Alle functies van NMU zijn tijdens de pilot gratis voor opdrachtgevers én fabrikanten. Ook als je via NMU een opdracht vindt of uitbesteedt, betaal je niets aan NMU.</p>
@@ -742,7 +760,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div><a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a><p>Nederlandse Maak Unie</p></div>
 <div><b>Opdrachtgevers</b><a href="#opdrachtgevers">Productie uitbesteden</a><a href="#offerte">Offerte aanvragen</a></div>
 <div><b>Fabrikanten</b><a href="#fabrikanten">Nieuwe klanten bereiken</a><a href="#aansluiten">Aansluiten als fabrikant</a></div>
-<div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#slots">NMU Slots</a><a href="#mijn-nmu">Mijn NMU</a><a href="#over">Over NMU</a><a href="#pilot">Gratis pilot</a></div></div>
+<div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#slots">NMU Slots</a><a href="#mijn-nmu">Mijn NMU</a><a href="#over">Over NMU</a><a href="#vragen">Veelgestelde vragen</a><a href="#pilot">Gratis pilot</a></div></div>
 <div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span>Pilot · Er worden geen gegevens verzonden.</span></div></div></footer>
 <noscript>Schakel JavaScript in om de formulieren en de andere pagina’s van NMU te gebruiken.</noscript>
 <script>'use strict';
@@ -917,7 +935,15 @@ function slot(){
 }
 $$('.calculator input,.calculator select').forEach(e=>e.oninput=slot);slot();
 /* Pilot */
-const titles={over:'Over NMU',pilot:'Gratis pilot',home:document.title,hoe:'Hoe het werkt',opdrachtgevers:'Maakwerk uitbesteden',fabrikanten:'Aanvragen voor fabrikanten',slots:'NMU Slots · Vrije capaciteit','mijn-nmu':'Mijn NMU · Pilot',offerte:'Offerte aanvragen',aansluiten:'Aansluiten als fabrikant'};
+const topics=$$('.faq .switch button');
+for(const topic of topics)topic.onclick=()=>{
+ for(const button of topics){
+  const active=button===topic;
+  button.setAttribute('aria-pressed',String(active));
+  document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+ }
+};
+const titles={vragen:'Veelgestelde vragen · Over NMU',over:'Over NMU',pilot:'Gratis pilot',home:document.title,hoe:'Hoe het werkt',opdrachtgevers:'Maakwerk uitbesteden',fabrikanten:'Aanvragen voor fabrikanten',slots:'NMU Slots · Vrije capaciteit','mijn-nmu':'Mijn NMU · Pilot',offerte:'Offerte aanvragen',aansluiten:'Aansluiten als fabrikant'};
 const menu=$('#menu'),burger=$('#burger');
 function toggle(open){
  menu.classList.toggle('visible',open);
@@ -931,13 +957,14 @@ document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(fa
 function route(focus=true){
  closeChoice();syncChoices();
  const hash=location.hash.slice(1),name=hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
- const page=key==='hoe'?'home':key;toggle(false);
+ const page=key==='hoe'?'home':key==='vragen'?'over':key;toggle(false);
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!==page);
- $$('header a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $$('header a').forEach(a=>a.hash==='#'+(key==='vragen'?'over':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=key==='home'?titles.home:titles[key]+' | Nederlandse Maak Unie';
- const target=key==='hoe'?$('#hoe'):$('main');
+ const section=key==='hoe'||key==='vragen';
+ const target=section?document.getElementById(key):$('main');
  if(focus)target.focus({preventScroll:true});
- if(key==='hoe')target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
+ if(section)target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
