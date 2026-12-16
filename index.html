@@ -829,7 +829,17 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div><b>Opdrachtgevers</b><a href="#opdrachtgevers">Productie uitbesteden</a><a href="#offerte">Offerte aanvragen</a></div>
 <div><b>Fabrikanten</b><a href="#fabrikanten">Nieuwe klanten bereiken</a><a href="#aansluiten">Aansluiten als fabrikant</a></div>
 <div><b>Platform</b><a href="#hoe">Hoe het werkt</a><a href="#flex">NMU Flex</a><a href="mijn-nmu.html">Mijn NMU</a><a href="#over">Over NMU</a><a href="#vragen">Veelgestelde vragen</a><a href="#pilot">Gratis pilot</a></div></div>
-<div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span>Pilot · Er worden geen gegevens verzonden.</span></div></div></footer>
+<!-- gids:start --><style>.guide{margin:24px 0;border-top:1px solid #ffffff36;padding:16px 0}.guide summary{color:white;cursor:pointer;background:transparent}.guide div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding-top:16px}.guide a{color:#dedbf6;font-size:15px}</style><details class="guide"><summary>Maakwerk en capaciteit per onderwerp</summary><div><a href="cnc-frezen.html">CNC-frezen uitbesteden</a><a href="cnc-draaien.html">CNC-draaien uitbesteden</a><a href="lasersnijden.html">Lasersnijden uitbesteden</a><a href="plaatbewerking.html">Plaatbewerking uitbesteden</a><a href="kleine-series.html">Kleine series laten produceren</a><a href="spoedproductie.html">Spoedproductie in Nederland</a><a href="machinecapaciteit.html">Vrije machinecapaciteit benutten</a><a href="opdrachtgevers-vinden.html">Nieuwe opdrachtgevers vinden als maakbedrijf</a></div></details><script>
+window.addEventListener('load',()=>{
+const topic=new URLSearchParams(location.search).get('bewerking');
+if(location.hash==='#offerte' && topic && /^[0-5]$/.test(topic)){
+ const tech=document.querySelector('#tech');
+ if(+topic<4)tech.value=['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'][+topic];
+ tech.dispatchEvent(new Event('change',{bubbles:true}));
+ if(+topic===5)document.querySelector('#delivery input').checked=true;
+}
+})
+</script><!-- gids:end --><div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span>Pilot · Er worden geen gegevens verzonden.</span></div></div></footer>
 <noscript>Schakel JavaScript in om de formulieren en de andere pagina’s van NMU te gebruiken.</noscript>
 <script>'use strict';
 (()=>{
