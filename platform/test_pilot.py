@@ -134,3 +134,13 @@ class Pilot(unittest.TestCase):
     self.assertEqual(self.c.post('/api/logout',headers={'origin':'https://example.invalid'},json={}).status_code,403)
     server.attempts['testclient'].extend([core.now()]*25)
     self.api(self.a,'login',429,**data)
+
+class RegisterCheck(unittest.TestCase):
+ def test_lookup_without_network(self):
+    import httpx,register_check
+    def reply(req):
+        self.assertEqual(req.headers['apikey'],'fake')
+        return httpx.Response(200,json={'naam':'Test','kvkNummer':'12345678'})
+    with httpx.Client(transport=httpx.MockTransport(reply)) as client:
+        self.assertEqual(register_check.compare('12345678','TEST','fake',client),'match')
+        self.assertEqual(register_check.compare('12345678','Anders','fake',client),'mismatch')
