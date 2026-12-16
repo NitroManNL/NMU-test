@@ -2,6 +2,15 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Website en klantteksten · 16 december 2026
+
+- De homepage verwijst rechtstreeks naar [voorbeeldoffertes](https://nitromannl.github.io/NMU-test/#mijn-nmu). Deze voorbeelden staan los van een zelfgemaakte aanvraag. De vier pilotbewerkingen zijn CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.
+- Opdrachtgevers vergelijken de totaalprijs en leverdatum. Fabrikanten zien hoe ze via één profiel ook bij nieuwe inkopers in beeld kunnen komen. Een passend profiel garandeert geen uitnodiging. Deelname aan de pilot is voor beide partijen gratis. Bij NMU Flex kiest de fabrikant zelf of er korting geldt.
+- In de openbare formulieren blijft de invoer in het tabblad. Het tekstbestand bevat de bestandsnamen van bijlagen. [Mijn NMU](https://nitromannl.github.io/NMU-test/mijn-nmu.html) gebruikt fictieve gegevens. Vanuit het voorbeeldformulier kun je doorklikken naar de website om zelf een concept te maken. Automatisch uitlezen van tekeningen en voorstellen van een stuklijst blijven toekomstplannen.
+- Bijgewerkt in de bronpagina, de acht onderwerppagina’s en het dashboard. De besloten server kiest via gemarkeerde tekstblokken de uitleg over opslag en accountacties. Bij wijzigingen aan deze blokken ook server.py en test_website.py controleren. Bouw de openbare bestanden met `python build_pages.py` vanuit platform.
+- Controle met `python -m unittest -v` geeft 29 geslaagde tests, inclusief drie controles op publiek en besloten gebruik. JavaScript en links gecontroleerd. De openbare routes, voorbeeldselectie, beide formulieren tot de downloadstap en rollen in Mijn NMU zijn met WebKit getest op 360 en 1440 pixels. Er zijn geen echte aanvragen verstuurd. De volgende technische stap blijft de proef met Docker en PostgreSQL.
+- Vorige versies van de [broncode](https://github.com/NitroManNL/NMU-test/tree/fcd5b32b2d3609a2a3755702265663d06080be42) en de [publieke website](https://github.com/NitroManNL/NMU-test/tree/ae68de97bfe238852ab537ad25c0514773eed949).
+
 ## Actueel · pilot 004 · 16 december 2026
 
 **Hervatten bij de Docker- en PostgreSQL-proef** met `python staging.py` op een geschikte testhost. De huidige werkruimte bevat geen Docker, PostgreSQL of psycopg. Er is geen externe omgeving uitgerold. Lees eerst de [beheerinstructies](BEHEER.md) voor de sleutelbestanden en de overgang van een bestaande pilotdatabase.

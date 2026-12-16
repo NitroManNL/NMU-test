@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse,HTMLResponse
 from contextlib import asynccontextmanager
 from collections import deque
 import backup,delivery
-import asyncio,json,sys,uvicorn,logging
+import asyncio,json,sys,uvicorn,logging,re
 from contextlib import suppress
 
 ORIGIN=os.getenv('NMU_ORIGIN','http://127.0.0.1:8123')
@@ -55,13 +55,27 @@ def home():
     s=f.read_text()
     for before,after in [('#mijn-nmu','/app'),('#offerte','/app#nieuw'),('#aansluiten','/app#registreren')]:
         s=s.replace('href="'+before+'"','href="'+after+'"')
-    # Zet de publieksknoppen naar de applicatie, met de gekozen techniek en planning.
-    s=s.replace('Alleen in dit tabblad. Je aanbod wordt niet gepubliceerd.', 'Bekijk en bevestig het aanbod in je eigen planning.').replace('~plus~ Aanbod bewaren','~plus~ Naar mijn planning')
-    s=s.replace('Aanbod bewaren</button>', 'Naar mijn planning</button>')
-    s=s.replace('Pilot · Er worden geen gegevens verzonden.', 'Besloten pilot · Gebruik uitsluitend fictieve gegevens.')
-    s=s.replace('In de pilot blijft het bestand op je apparaat.', 'Binnen de besloten pilot worden testbestanden opgeslagen op de pilotserver.')
-    s=s.replace('Je kunt een aanvraag of bedrijfsprofiel opstellen en als concept downloaden. In Mijn NMU vergelijk je fictieve offertes. Je gegevens en bestanden blijven op je apparaat. Er worden geen aanvragen, aanmeldingen of orders verstuurd.', 'Maak een account, plaats een testaanvraag en vergelijk offertes. De pilot bewaart je gegevens en bijlagen op de server. Gebruik alleen fictieve gegevens.')
-    s=s.replace('Tijdens deze pilot worden aanvragen en aanmeldingen nog niet verzonden.', 'Test de hele route met fictieve gegevens in Mijn NMU.')
+    # De openbare site werkt zonder opslag. Gebruik vaste tekstsleutels voor de besloten pilot.
+    pilot_copy={
+        'drawing': 'Tekening toevoegen',
+        'hero': 'Besloten pilot · Gebruik alleen fictieve gegevens en testbestanden.',
+        'sample': '<a href="/app#aanvragen">Bekijk je aanvragen →</a>',
+        'other': '<a class="link" href="#vragen">Welke bewerkingen doen mee? →</a>',
+        'compare': 'Bekijk je aanvragen',
+        'save': 'Naar mijn planning',
+        'capacity': 'Controleer je aanbod en bevestig het in je planning.',
+        'flexcompare': 'Bekijk je aanvragen',
+        'test': 'Maak een testaccount aan, nodig fabrikanten uit en vergelijk offertes. De pilot bewaart je gegevens en bijlagen op de server. Gebruik alleen fictieve gegevens.',
+        'storage': 'Bewaar je concept in Mijn NMU om later verder te gaan. Alleen leden van je bedrijf met de juiste toegang kunnen je concept bekijken.',
+        'roles': 'Ja. Je kunt als bedrijf werk uitbesteden en je eigen machines en bewerkingen toevoegen om ook uitnodigingen te ontvangen.',
+        'privacy': 'De pilot bewaart testbestanden op de server. Jij kiest wie je uitnodigt. Vraag je om geheimhouding, dan moet de fabrikant die eerst bevestigen om de bestanden te bekijken. Gebruik alleen fictieve bestanden.',
+        'offers': 'Je kunt maximaal vijf fabrikanten uitnodigen. Iedere fabrikant beslist zelf of hij een offerte uitbrengt. Het aantal reacties kan dus verschillen.',
+        'buyer': 'Maak een testaanvraag, nodig fabrikanten uit en vergelijk offertes.',
+        'maker': 'Maak je profiel en bekijk uitnodigingen voor werk dat bij je bedrijf past.',
+        'pilot': 'Gebruik fictieve gegevens. Je testaanvragen en bijlagen worden op de pilotserver bewaard.',
+        'footer': 'Besloten pilot · Gebruik alleen fictieve gegevens.',
+    }
+    s=re.sub(r'<!--pilot:([a-z]+)-->.*?<!--/pilot-->',lambda m:pilot_copy[m[1]],s,flags=re.S)
     bridge="""<script>
     const pilotRoutes={'#offerte':'nieuw','#aansluiten':'registreren','#mijn-nmu':'overzicht'};
     function goToAccount(){
@@ -76,7 +90,7 @@ def home():
       if(!a)return;
       if(a.id==='saveFlex'){
         e.preventDefault();e.stopImmediatePropagation();
-        const q=new URLSearchParams({tech:document.getElementById('activeTech').textContent,
+        const q=new URLSearchParams({tech:document.getElementById('activeTech').dataset.tech,
           hours:document.getElementById('hours').value,discount:document.getElementById('discount').value,
           offset:document.getElementById('flexWeek').selectedIndex,pieces:document.getElementById('pieces').value});
         location.href='/app?'+q+'#flex';return
@@ -86,7 +100,7 @@ def home():
         const q=new URLSearchParams();
         if(a.dataset.tech)q.set('tech',['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'][+a.dataset.tech]||'');
         if(a.dataset.mode){
-          q.set('tech',document.getElementById('activeTech').textContent);
+          q.set('tech',document.getElementById('activeTech').dataset.tech);
           q.set('plan',['Express','Standard','Flex'][+a.dataset.mode]);
         }
         location.href='/app?'+q+'#nieuw';
