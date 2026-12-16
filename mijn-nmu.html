@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mijn NMU</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;color:#191927;background:#f6f7fb;font:15px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.055em;line-height:1.15}h2{font-size:21px;letter-spacing:-.04em}h3{font-size:17px}p,small{color:#626377}small{font-size:13px}a{color:#4b29ce;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}button,.btn{font:600 14px/1.4 inherit;font-family:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #d5d7e4;padding:11px 15px;border-radius:9px;background:white;color:#292938;cursor:pointer;min-height:42px}button:hover,.btn:hover{border-color:#5936e7;color:#4624c2;text-decoration:none}.primary,.primary:hover{color:white;background:#5836e5;border-color:#5836e5}.primary:hover{background:#4120c3}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #ad9df6;outline-offset:2px}.brand{display:flex;align-items:center;gap:7px;color:#141420;font-size:30px;font-weight:800;letter-spacing:-.07em}.brand svg{width:35px;fill:#5a35e8}.brand:hover{text-decoration:none}.rail{width:238px;position:fixed;inset:0 auto 0 0;border-right:1px solid #e1e3ee;background:white;padding:28px 18px;overflow:auto;display:flex;flex-direction:column;gap:24px}.rail .brand{margin-left:10px}.rail nav{display:grid;gap:5px}.rail nav a{padding:10px 12px;border-radius:8px;color:#565769;font-weight:500;display:flex;gap:13px;align-items:center}.rail nav a:hover,.rail nav a.on{background:#f0edff;color:#4b26d7;text-decoration:none}.rail nav a.on{font-weight:700}.rail svg:not(.logo){width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rail footer{margin-top:auto;padding:15px 10px 0;border-top:1px solid #eee;overflow-wrap:anywhere}.rail footer small{display:block;margin:4px 0 12px}.page{margin-left:238px;padding:32px clamp(22px,4vw,66px) 90px}.inner{max-width:1180px;margin:auto}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.bar{margin-bottom:38px}.bar small,.eyebrow{font-size:12px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:#524091}.bar a:not(.btn){color:#464660}.card,.stat{background:white;border-radius:16px;border:1px solid #e1e3ef;padding:clamp(16px,2.2vw,30px);margin-top:20px;overflow-wrap:anywhere}.card>:last-child{margin-bottom:0}.stats,.cols,.fields{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:26px 0}.stat{margin:0;padding:20px}.stat strong{font-size:clamp(22px,2vw,31px);display:block;letter-spacing:-.045em;margin-top:8px;overflow-wrap:anywhere}.stat:first-child{background:#5633db;color:white;border-color:#5733df}.stat:first-child small{color:white}.line{padding:16px 0;border-top:1px solid #ebecf2;overflow-wrap:anywhere}.line small,.line a{display:block}.tag{display:inline-flex;font-size:12px;line-height:1.4;padding:6px 10px;border-radius:8px;background:#eeebff;color:#4b28ba;font-weight:650}.ok{background:#dcf7ee;color:#12654d}.hint{background:#f2efff;padding:14px 16px;border-radius:10px;color:#4c358d;margin:15px 0}.empty{padding:20px 0;color:#626377;max-width:60ch}.fields{margin:16px 0}label{display:block;font-weight:600;font-size:14px}input,textarea,select{width:100%;margin-top:6px;min-height:44px;background:white;padding:10px;border:1px solid #bdc0cf;border-radius:8px;color:inherit;font:400 16px/1.4 system-ui}textarea{min-height:80px}input[type=checkbox]{width:18px;min-height:18px;height:18px;accent-color:#5a35e8;margin:0;flex:none}.tick{display:flex;align-items:center;gap:9px;font-weight:500}.wide{grid-column:1/-1}.fields+.row,form>button{margin-top:14px}fieldset{border:1px solid #dcdfea;border-radius:12px;margin:20px 0;padding:16px}legend{font-weight:700;padding:0 8px}summary{cursor:pointer;font-weight:650;padding:12px 0}details{margin-top:12px;border-top:1px solid #eee}.gate{max-width:510px;margin:6vh auto;padding:16px}.gate .card{padding:32px}.gate .brand{justify-content:center}.gate .fields{grid-template-columns:1fr}.gate button{width:100%;margin:12px 0 18px}.gate h1{font-size:32px}.gate .hint{font-size:14px}#toast{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);background:#201c38;color:white;border-radius:12px;box-shadow:0 4px 16px #211a4d28;padding:16px 22px;width:max-content;max-width:92vw}#toast.err{background:#93243d}.money{color:#4f2dc7;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.msg{padding:12px;background:#f6f6fb;border-radius:8px;margin:8px 0}.mine{background:#efebff}.compact{max-width:780px}.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.calendar div{padding:12px;border-radius:10px;background:#f5f6fa}.calendar .filled{background:#ebe7ff;color:#4727bf}.calendar small{display:block}.calendar b{font-size:20px}form[data-action=message]{display:flex;align-items:end;gap:10px}form[data-action=message] label{flex:1}
+@media(max-width:930px){.rail{width:100%;position:static;padding:13px 5%;gap:10px;display:grid;grid-template-columns:auto 1fr}.rail nav{grid-column:1/-1;display:flex;overflow:auto}.rail nav a{white-space:nowrap;flex:none}.rail footer{grid-column:2;grid-row:1;text-align:right;padding:0;border:0}.rail footer small,.rail footer b{display:none}.page{margin:0;padding:20px 5% 72px}.bar{margin-bottom:25px}.cols{grid-template-columns:1fr;gap:0}}
+@media(max-width:610px){.fields{grid-template-columns:1fr}.stats,.calendar{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:20px}.gate .card{padding:21px}.bar small{display:none}.bar{gap:6px}.row{gap:9px}.page{padding-inline:4%}.rail nav a{font-size:14px;padding:9px}.rail nav a svg{display:none}fieldset{padding:10px}.bar .btn{font-size:13px;padding:9px}.page .card{padding:15px}.line{font-size:14px}}
+
+/* Pilot 002 */
+:root{--accent:#5331da;--muted:#62677d;--rule:#e6e8f1;--teal:#08765d}
+body{background:#f6f7fb;color:#171924;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+h1{font-size:clamp(29px,3vw,38px);margin-bottom:8px}
+h2{font-size:20px;letter-spacing:-.04em}
+a,button,input{transition:background .15s,border-color .15s}
+button,.btn{font-size:14px;line-height:1.35}
+.page{padding:24px clamp(18px,3vw,52px) 90px}
+.rail{padding-top:20px;background:#fff}
+.rail nav a.on{box-shadow:inset 3px 0 var(--accent)}
+.bar{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:26px}
+.eyebrow,.bar small{font-size:11px;letter-spacing:.13em}
+.card,.stat{box-shadow:0 3px 7px #17164b03;border-radius:14px}
+.card{padding:clamp(17px,2vw,27px)}
+.stat{padding:17px 16px}
+.stat small{display:block;font-weight:550;line-height:1.35}
+.stat strong{font-variant-numeric:tabular-nums;font-size:clamp(20px,1.8vw,28px)}
+.stat:first-child{background:linear-gradient(120deg,#4b28cd,#7150f8)}
+.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0}
+.stats:has(>.stat:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats:has(>.stat:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.card .stats{margin-bottom:20px}
+.card .stat strong{font-size:clamp(18px,1.6vw,23px)}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 8px;flex-wrap:wrap}
+.sectionTitle h2{margin:0}
+.line{padding:14px 0}
+.line small{margin-top:5px}
+.line a{font-size:15px}
+.empty{font-size:14px}
+.nested{margin:0}
+.subheading{border-top:1px solid var(--rule);padding-top:16px;display:flex;gap:12px;font-weight:650;align-items:baseline}
+.subheading small{font-weight:400}
+.warning{padding:14px;border-radius:9px;background:#fff2d6;color:#80520e}
+summary{color:#4425b8}
+details[open]>summary{margin-bottom:8px}
+form+button,details+button{margin-top:10px}
+.trend{display:grid;grid-template-columns:repeat(6,1fr);margin:38px 0 18px;font-size:12px}
+.bucket{text-align:center}
+.bucket>div{height:124px;display:flex;align-items:end;justify-content:center;gap:4%;border-block:1px solid var(--rule);background:repeating-linear-gradient(0deg,transparent 0 29px,#edefF5 29px 30px)}
+.bucket i{position:relative;width:min(22%,24px);border-radius:4px 4px 0 0}
+.bucket b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px}
+.bucket small{display:block;margin-top:8px;font-size:12px}
+.sent{background:#a99af7}.bids{background:#5837d9}.orders,.granted{background:#09866b}
+.legend,.legend span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legend{gap:10px 18px;color:#50566b;font-size:12px;margin-bottom:16px}
+.legend i{width:9px;height:9px;border-radius:3px}
+.scroll{overflow:auto;max-width:100%;margin:16px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left}
+td,th{border-bottom:1px solid var(--rule);padding:12px}
+th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--rule);z-index:1;min-width:145px;max-width:220px}
+thead th,thead td{background:#f7f7fc}
+.weeks{border-spacing:5px}
+.weeks th,.weeks td{border:none;padding:0;text-align:center}
+.weeks th:first-child{text-align:left;padding-right:10px}
+.weeks th small{display:block;font-weight:400}
+.weeks button{width:100%;min-width:96px;height:63px;flex-direction:column;border:1px solid transparent;background:#f4f5fa;color:#70748a}
+.weeks button:disabled{opacity:1}
+.weeks button:hover{border-color:var(--accent)}
+.weeks .free{background:#dcf6ec;color:#066047}
+.weeks .full{background:#ece8ff;color:#4d2cca}
+.weeks .off{background:#edeff5}
+.weeks small{font-size:11px;color:inherit}
+.comparison td{min-width:185px}
+.comparison .tag{margin-block:2px;white-space:nowrap}
+.comparison .money{white-space:nowrap}
+.historyPlot{display:grid;gap:12px;margin:14px 0}
+.historyPlot>div{display:grid;grid-template-columns:minmax(155px,1fr) 2fr 95px;align-items:center;gap:12px}
+.historyPlot b{text-align:right;font-size:14px}
+.track{height:12px;background:#f0f1f8;border-radius:5px;overflow:hidden}
+.track div{height:100%;background:#7459ed;border-radius:5px}
+.track .granted{background:var(--teal)}
+.progress{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+.progress li{position:relative;border-top:4px solid #e5e6f0;padding-top:12px;color:#696e82}
+.progress li.reached{color:var(--teal);border-color:#09866b}
+.progress small{display:block}
+.msg{max-width:84%;width:fit-content;padding:12px 16px;border-radius:13px 13px 13px 2px}
+.msg.mine{margin-left:auto;border-radius:13px 13px 2px 13px}
+[data-thread]{margin:20px 0}
+[id^=thread-]{scroll-margin-top:16px}
+@media(min-width:931px) and (max-width:1150px){.rail{width:204px;padding:18px 12px}.page{margin-left:204px;padding-inline:20px}}
+@media(max-width:1150px){.stats{grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px}.stat{padding:13px}.stat strong{font-size:20px}}
+@media(max-width:930px){.page{margin:0}.rail{padding:14px 4% 2px}.rail nav a.on{box-shadow:inset 0 -2px var(--accent)}.cols{gap:0}.bar{margin-bottom:20px;padding-bottom:14px}}
+@media(max-width:610px){
+ .stats,.stats:has(>.stat:nth-child(7):last-child),.stats:has(>.stat:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+ .stat{padding:14px}.page{padding:12px 4% 70px}
+ .card{margin-top:14px}
+ .progress{grid-template-columns:1fr 1fr}
+ .historyPlot>div{grid-template-columns:1fr 85px;gap:4px}
+ .historyPlot small{grid-column:1/-1}
+ .legend,.bucket small{font-size:11px}
+ th:first-child{min-width:102px;max-width:108px;padding-inline:4px}
+ .comparison td{min-width:155px}
+ .comparison .money{font-size:17px}
+ .weeks button{min-width:83px}
+ .weeks th:first-child{min-width:96px}
+ .line .row:empty{display:none}
+}
+.pilot{display:grid;gap:6px}.pilot .row a{padding:5px 9px;border-radius:8px;font-size:13px}.pilot .chosen{background:#5030de;color:white}.bar{flex-wrap:wrap}</style></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
+const $=q=>document.querySelector(q), root=$('#root');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=c=>Number(c/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),date=t=>new Date(t*1000).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
+const route=()=>location.hash.slice(1)||'overzicht';
+let jump='',prefill=Object.fromEntries(new URLSearchParams(location.search)),S,noticeTimer,pending='',sort='total';
+const toast=(text,error=false)=>{clearTimeout(noticeTimer);let t=$('#toast');t.hidden=false;t.textContent=text;t.className=error?'err':'';noticeTimer=setTimeout(()=>t.hidden=true,5500)};
+
+const examples=[{"user":{"id":"97fd0ff7f1dd144ce2940d95","email":"inkoop@example.invalid","name":"Robin","company":"bb8c42f5fabbdb1b4c8015aa","role":"owner","active":1,"verified":1,"accepted":1797414854},"twofactor":false,"company":{"id":"bb8c42f5fabbdb1b4c8015aa","name":"Polder Engineering","kvk":"00000000","active":1,"verified":0,"available":1,"certs":"","created":1797414854},"tech":["CNC frezen","CNC draaien","Lasersnijden","Plaatbewerking"],"metals":["Staal","Rvs","Aluminium","Messing","Koper","Kunststof","Titanium"],"today":"2026-12-16","machines":[],"calendar":[],"team":[{"name":"Robin","email":"inkoop@example.invalid","role":"owner","active":1,"id":"97fd0ff7f1dd144ce2940d95","verified":1}],"notices":[{"subject":"Offerte ontvangen","body":"Bekijk de prijs en leverdatum in Mijn NMU.","seen":0,"target":"8eb8f3a64cb6847627de9901","created":1797414855},{"subject":"Offerte ontvangen","body":"Bekijk de prijs en leverdatum in Mijn NMU.","seen":0,"target":"8eb8f3a64cb6847627de9901","created":1797414855},{"subject":"Opdracht bevestigd","body":"De contactgegevens staan klaar.","seen":0,"target":"b9b745632074753b07a30e9a","created":1797414855},{"subject":"Offerte ontvangen","body":"Bekijk de prijs en leverdatum in Mijn NMU.","seen":0,"target":"b9b745632074753b07a30e9a","created":1797414855},{"subject":"Offerte ontvangen","body":"Bekijk de prijs en leverdatum in Mijn NMU.","seen":0,"target":"b9b745632074753b07a30e9a","created":1797414855}],"requests":[{"id":"6ecdb0c060ff6ad21b0c6dbd","title":"Lagerhuis","deadline":"2026-12-31","planning":"Flex","nda":0,"cert":"","state":"draft","created":1797414855,"own":true,"parts":[{"id":"3697747d044c0e1242c82031","request":"6ecdb0c060ff6ad21b0c6dbd","item":"Lagerhuis","revision":"B","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"cb8a8b83998ad2756ff86dfa","request":"6ecdb0c060ff6ad21b0c6dbd","alias":"A","sent":null,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[]},{"id":"8ebcf36f6d69402afeb48e87","request":"6ecdb0c060ff6ad21b0c6dbd","alias":"B","sent":null,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":true,"won":false,"messages":[]}],"order":null},{"id":"b9b745632074753b07a30e9a","title":"Flensbus","deadline":"2026-12-31","planning":"Flex","nda":0,"cert":"","state":"awarded","created":1797414855,"own":true,"parts":[{"id":"a5e378cebb8f851adc1bb388","request":"b9b745632074753b07a30e9a","item":"Flensbus","revision":"B","tech":"CNC draaien","material":"Staal","qty":100,"x":180,"y":100,"z":1,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"e0824731915f85ce20778cb2","request":"b9b745632074753b07a30e9a","alias":"A","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":true,"won":true,"messages":[],"bid":{"id":"c760c463ed34960f81bc87f3","invitation":"e0824731915f85ce20778cb2","delivery":"2026-12-31","valid":"2026-12-21","setup":10000,"shipping":2000,"discount":1000,"saving":13200,"total":118800,"conditions":"","created":1797414855,"version":1,"hours":6,"units":{"a5e378cebb8f851adc1bb388":1200},"week":"2026-12-21","history":[],"usable":true,"saved":false}},{"id":"abd63590f5834ec208c4cf33","request":"b9b745632074753b07a30e9a","alias":"B","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[],"bid":{"id":"58c9f14ebc13f58198137b50","invitation":"abd63590f5834ec208c4cf33","delivery":"2026-12-31","valid":"2026-12-21","setup":10000,"shipping":2000,"discount":1000,"saving":11200,"total":100800,"conditions":"","created":1797414855,"version":1,"hours":6,"units":{"a5e378cebb8f851adc1bb388":1000},"week":"2026-12-21","history":[],"usable":true,"saved":false}}],"order":{"id":"bce521d065864804b4966075","request":"b9b745632074753b07a30e9a","bid":"c760c463ed34960f81bc87f3","created":1797414855,"state":"confirmed","delivered":null,"rating":null,"review":null,"timeline":[{"state":"confirmed","created":1797414855}]},"contact":{"name":"Draaipunt Metaal","kvk":"00000002","email":"metaal@example.invalid"}},{"id":"8eb8f3a64cb6847627de9901","title":"Montageplaat","deadline":"2026-12-31","planning":"Flex","nda":0,"cert":"","state":"open","created":1797414855,"own":true,"parts":[{"id":"2a4ceea68ee17ef93ecaea30","request":"8eb8f3a64cb6847627de9901","item":"Montageplaat","revision":"B","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"acf3c55e3da190da932d1a84","request":"8eb8f3a64cb6847627de9901","alias":"A","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":true,"won":false,"messages":[],"bid":{"id":"9beca745e83e94e4176758ae","invitation":"acf3c55e3da190da932d1a84","delivery":"2026-12-31","valid":"2026-12-21","setup":10000,"shipping":2000,"discount":1000,"saving":13200,"total":118800,"conditions":"","created":1797414855,"version":1,"hours":6,"units":{"2a4ceea68ee17ef93ecaea30":1200},"week":"2026-12-21","history":[],"usable":true,"saved":false}},{"id":"880c4845fca1f5435991cfa0","request":"8eb8f3a64cb6847627de9901","alias":"B","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[],"bid":{"id":"91022c193a926075155ceb11","invitation":"880c4845fca1f5435991cfa0","delivery":"2026-12-31","valid":"2026-12-21","setup":10000,"shipping":2000,"discount":1000,"saving":11200,"total":100800,"conditions":"","created":1797414855,"version":1,"hours":6,"units":{"2a4ceea68ee17ef93ecaea30":1000},"week":"2026-12-21","history":[],"usable":true,"saved":false}}],"order":null},{"id":"30e01fb20cf51cdbeeac969b","title":"Gezette beugel","deadline":"2026-12-31","planning":"Flex","nda":1,"cert":"","state":"open","created":1797414855,"own":true,"parts":[{"id":"827bf8d967a4161dc3d0aa1a","request":"30e01fb20cf51cdbeeac969b","item":"Gezette beugel","revision":"B","tech":"Plaatbewerking","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"43ce5999a908abd983a643d8","request":"30e01fb20cf51cdbeeac969b","alias":"A","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[]},{"id":"d27c218c6f31afbc62f7a933","request":"30e01fb20cf51cdbeeac969b","alias":"B","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":true,"won":false,"messages":[]}],"order":null},{"id":"8ccbfc168410992de54510bf","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1797069255,"own":true,"parts":[{"id":"7b59ab4c800d6a6160796d54","request":"8ccbfc168410992de54510bf","item":"Montageplaat","revision":"B","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"b49801b8e7c1019faf650076","request":"8ccbfc168410992de54510bf","alias":"A","sent":1797069255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"cdcc6942af3939b63536f887","invitation":"b49801b8e7c1019faf650076","delivery":"2026-12-14","valid":"2026-12-14","setup":0,"shipping":0,"discount":0,"saving":0,"total":123600,"conditions":"","created":1797083655,"version":1,"hours":0,"units":{"7b59ab4c800d6a6160796d54":1236},"history":[],"usable":false,"saved":false}},{"id":"48a642513ae4ac6324b24c31","request":"8ccbfc168410992de54510bf","alias":"B","sent":1797069255,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"6c2adc57064e6295b17e4e66","invitation":"48a642513ae4ac6324b24c31","delivery":"2026-12-14","valid":"2026-12-14","setup":0,"shipping":0,"discount":0,"saving":0,"total":128100,"conditions":"","created":1797087255,"version":1,"hours":0,"units":{"7b59ab4c800d6a6160796d54":1281},"history":[],"usable":false,"saved":false}}],"order":{"id":"76bdac4253d9d6856d94dba2","request":"8ccbfc168410992de54510bf","bid":"cdcc6942af3939b63536f887","created":1797112455,"state":"done","delivered":1797242055,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1797112455},{"state":"production","created":1797155655},{"state":"shipped","created":1797238455},{"state":"done","created":1797242055}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"24a521990fb282d38c0cf199","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796896455,"own":true,"parts":[{"id":"6be35e6cf8014d6721853029","request":"24a521990fb282d38c0cf199","item":"Lagerhuis","revision":"B","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"545ef4af73741be85c895b50","request":"24a521990fb282d38c0cf199","alias":"A","sent":1796896455,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"9606f03528748c174fcaa569","invitation":"545ef4af73741be85c895b50","delivery":"2026-12-12","valid":"2026-12-12","setup":0,"shipping":0,"discount":0,"saving":0,"total":118900,"conditions":"","created":1796910855,"version":1,"hours":0,"units":{"6be35e6cf8014d6721853029":1189},"history":[],"usable":false,"saved":false}},{"id":"0a2c400b38e22bbacfc2e20c","request":"24a521990fb282d38c0cf199","alias":"B","sent":1796896455,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"f86240edb0cf9317f43d69c7","invitation":"0a2c400b38e22bbacfc2e20c","delivery":"2026-12-12","valid":"2026-12-12","setup":0,"shipping":0,"discount":0,"saving":0,"total":123400,"conditions":"","created":1796914455,"version":1,"hours":0,"units":{"6be35e6cf8014d6721853029":1234},"history":[],"usable":false,"saved":false}}],"order":{"id":"5762bb244744cc54aa0f3cc2","request":"24a521990fb282d38c0cf199","bid":"9606f03528748c174fcaa569","created":1796939655,"state":"done","delivered":1797069255,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1796939655},{"state":"production","created":1796982855},{"state":"shipped","created":1797065655},{"state":"done","created":1797069255}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"0875f0f46abc815612d2f8a4","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796723655,"own":true,"parts":[{"id":"5fe1e310eae33a1c6191d0ce","request":"0875f0f46abc815612d2f8a4","item":"Montageplaat","revision":"B","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"dafc59e2081bef558e3c5c8d","request":"0875f0f46abc815612d2f8a4","alias":"A","sent":1796723655,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":false,"messages":[],"bid":{"id":"b4cf748789a47ac9586416ab","invitation":"dafc59e2081bef558e3c5c8d","delivery":"2026-12-10","valid":"2026-12-10","setup":0,"shipping":0,"discount":0,"saving":0,"total":114200,"conditions":"","created":1796738055,"version":1,"hours":0,"units":{"5fe1e310eae33a1c6191d0ce":1142},"history":[],"usable":false,"saved":false}},{"id":"b8fdc1066194dfbe3cee9262","request":"0875f0f46abc815612d2f8a4","alias":"B","sent":1796723655,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":true,"messages":[],"bid":{"id":"521a3c077457732f5b7d0779","invitation":"b8fdc1066194dfbe3cee9262","delivery":"2026-12-10","valid":"2026-12-10","setup":0,"shipping":0,"discount":0,"saving":0,"total":118700,"conditions":"","created":1796741655,"version":1,"hours":0,"units":{"5fe1e310eae33a1c6191d0ce":1187},"history":[],"usable":false,"saved":false}}],"order":{"id":"3070ae2ebd6682ceaed3d73a","request":"0875f0f46abc815612d2f8a4","bid":"521a3c077457732f5b7d0779","created":1796766855,"state":"done","delivered":1796896455,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1796766855},{"state":"production","created":1796810055},{"state":"shipped","created":1796892855},{"state":"done","created":1796896455}]},"contact":{"name":"Draaipunt Metaal","kvk":"00000002","email":"metaal@example.invalid"}},{"id":"73d4f4640c46969f1c1555f5","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796637255,"own":true,"parts":[{"id":"8dc5a4494ae5ecc01a3fbd28","request":"73d4f4640c46969f1c1555f5","item":"Lagerhuis","revision":"A","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"febf5eb414c242dad2487fdc","request":"73d4f4640c46969f1c1555f5","alias":"A","sent":1796637255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"446b48273cf2993488ffb285","invitation":"febf5eb414c242dad2487fdc","delivery":"2026-12-09","valid":"2026-12-09","setup":0,"shipping":0,"discount":0,"saving":0,"total":133500,"conditions":"","created":1796651655,"version":1,"hours":0,"units":{"8dc5a4494ae5ecc01a3fbd28":1335},"history":[],"usable":false,"saved":false}},{"id":"2355c57c32e6bf2612ed9ff7","request":"73d4f4640c46969f1c1555f5","alias":"B","sent":1796637255,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"e92babe911076a43479bc4b8","invitation":"2355c57c32e6bf2612ed9ff7","delivery":"2026-12-09","valid":"2026-12-09","setup":0,"shipping":0,"discount":0,"saving":0,"total":138000,"conditions":"","created":1796655255,"version":1,"hours":0,"units":{"8dc5a4494ae5ecc01a3fbd28":1380},"history":[],"usable":false,"saved":false}}],"order":{"id":"f3c2c65799965076f293065e","request":"73d4f4640c46969f1c1555f5","bid":"446b48273cf2993488ffb285","created":1796680455,"state":"done","delivered":1796810055,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1796680455},{"state":"production","created":1796723655},{"state":"shipped","created":1796806455},{"state":"done","created":1796810055}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"d22447e952ebea9cb4d704c7","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796205255,"own":true,"parts":[{"id":"f8ca5706517047e97358b6e3","request":"d22447e952ebea9cb4d704c7","item":"Montageplaat","revision":"A","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"3525dd29f153699a57e11e7f","request":"d22447e952ebea9cb4d704c7","alias":"A","sent":1796205255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"696ce4d75f432c2ea2833d32","invitation":"3525dd29f153699a57e11e7f","delivery":"2026-12-04","valid":"2026-12-04","setup":0,"shipping":0,"discount":0,"saving":0,"total":128800,"conditions":"","created":1796219655,"version":1,"hours":0,"units":{"f8ca5706517047e97358b6e3":1288},"history":[],"usable":false,"saved":false}},{"id":"7323e118dbc9f100289ac7d9","request":"d22447e952ebea9cb4d704c7","alias":"B","sent":1796205255,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"09ea5b90e81ce8220467ae71","invitation":"7323e118dbc9f100289ac7d9","delivery":"2026-12-04","valid":"2026-12-04","setup":0,"shipping":0,"discount":0,"saving":0,"total":133300,"conditions":"","created":1796223255,"version":1,"hours":0,"units":{"f8ca5706517047e97358b6e3":1333},"history":[],"usable":false,"saved":false}}],"order":{"id":"534e2b9b520b8149bbd3c0b0","request":"d22447e952ebea9cb4d704c7","bid":"696ce4d75f432c2ea2833d32","created":1796248455,"state":"done","delivered":1796378055,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1796248455},{"state":"production","created":1796291655},{"state":"shipped","created":1796374455},{"state":"done","created":1796378055}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"46536a21afcab0c4e7a2879c","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1795946055,"own":true,"parts":[{"id":"980a14bffaeeddc8ec6307ec","request":"46536a21afcab0c4e7a2879c","item":"Lagerhuis","revision":"A","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"19adfd656ceb443209063c77","request":"46536a21afcab0c4e7a2879c","alias":"A","sent":1795946055,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":false,"messages":[],"bid":{"id":"20a4e731df24d8441e8afb6b","invitation":"19adfd656ceb443209063c77","delivery":"2026-12-01","valid":"2026-12-01","setup":0,"shipping":0,"discount":0,"saving":0,"total":124100,"conditions":"","created":1795960455,"version":1,"hours":0,"units":{"980a14bffaeeddc8ec6307ec":1241},"history":[],"usable":false,"saved":false}},{"id":"39a72cbb54e071cea72e834e","request":"46536a21afcab0c4e7a2879c","alias":"B","sent":1795946055,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":true,"messages":[],"bid":{"id":"d3ac1607030da6abe64f3ff8","invitation":"39a72cbb54e071cea72e834e","delivery":"2026-12-01","valid":"2026-12-01","setup":0,"shipping":0,"discount":0,"saving":0,"total":128600,"conditions":"","created":1795964055,"version":1,"hours":0,"units":{"980a14bffaeeddc8ec6307ec":1286},"history":[],"usable":false,"saved":false}}],"order":{"id":"7b98a9a4e2d09d2ebfcbd33c","request":"46536a21afcab0c4e7a2879c","bid":"d3ac1607030da6abe64f3ff8","created":1795989255,"state":"done","delivered":1796118855,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1795989255},{"state":"production","created":1796032455},{"state":"shipped","created":1796115255},{"state":"done","created":1796118855}]},"contact":{"name":"Draaipunt Metaal","kvk":"00000002","email":"metaal@example.invalid"}},{"id":"f98403fcbc4582a75f2737b5","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1795600455,"own":true,"parts":[{"id":"aaa6e5ea8bed4aeff6718f99","request":"f98403fcbc4582a75f2737b5","item":"Montageplaat","revision":"A","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"6821cce3193e10fdc33fb3b6","request":"f98403fcbc4582a75f2737b5","alias":"A","sent":1795600455,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"408d84d2023f0d39697b9405","invitation":"6821cce3193e10fdc33fb3b6","delivery":"2026-11-27","valid":"2026-11-27","setup":0,"shipping":0,"discount":0,"saving":0,"total":143400,"conditions":"","created":1795614855,"version":1,"hours":0,"units":{"aaa6e5ea8bed4aeff6718f99":1434},"history":[],"usable":false,"saved":false}},{"id":"49e4d8c4f1737ffe3ad1fd42","request":"f98403fcbc4582a75f2737b5","alias":"B","sent":1795600455,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"fa423bb65eecf1494c6e83d2","invitation":"49e4d8c4f1737ffe3ad1fd42","delivery":"2026-11-27","valid":"2026-11-27","setup":0,"shipping":0,"discount":0,"saving":0,"total":147900,"conditions":"","created":1795618455,"version":1,"hours":0,"units":{"aaa6e5ea8bed4aeff6718f99":1479},"history":[],"usable":false,"saved":false}}],"order":{"id":"2e5fd6d7ab7700c07d8e5c17","request":"f98403fcbc4582a75f2737b5","bid":"408d84d2023f0d39697b9405","created":1795643655,"state":"done","delivered":1795773255,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1795643655},{"state":"production","created":1795686855},{"state":"shipped","created":1795769655},{"state":"done","created":1795773255}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"b692d2fdc8eca7ff496b0e25","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1795427655,"own":true,"parts":[{"id":"d44a1d4c2dc0b70b993952e5","request":"b692d2fdc8eca7ff496b0e25","item":"Lagerhuis","revision":"A","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"136a6cce6e4936812ed47ea7","request":"b692d2fdc8eca7ff496b0e25","alias":"A","sent":1795427655,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"871942994208aaadb110c306","invitation":"136a6cce6e4936812ed47ea7","delivery":"2026-11-25","valid":"2026-11-25","setup":0,"shipping":0,"discount":0,"saving":0,"total":138700,"conditions":"","created":1795442055,"version":1,"hours":0,"units":{"d44a1d4c2dc0b70b993952e5":1387},"history":[],"usable":false,"saved":false}},{"id":"bc392c29b65053e198d4de39","request":"b692d2fdc8eca7ff496b0e25","alias":"B","sent":1795427655,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":false,"messages":[],"bid":{"id":"e5892e8fe46271b03a0b7fb9","invitation":"bc392c29b65053e198d4de39","delivery":"2026-11-25","valid":"2026-11-25","setup":0,"shipping":0,"discount":0,"saving":0,"total":143200,"conditions":"","created":1795445655,"version":1,"hours":0,"units":{"d44a1d4c2dc0b70b993952e5":1432},"history":[],"usable":false,"saved":false}}],"order":{"id":"59fa4046f1018c6fab0c5537","request":"b692d2fdc8eca7ff496b0e25","bid":"871942994208aaadb110c306","created":1795470855,"state":"done","delivered":1795600455,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1795470855},{"state":"production","created":1795514055},{"state":"shipped","created":1795596855},{"state":"done","created":1795600455}]},"contact":{"name":"Vonk Plaatwerk","kvk":"00000001","email":"fabriek@example.invalid"}},{"id":"ebfe4eba26a54fedc318775d","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1794995655,"own":true,"parts":[{"id":"905f26e5d8dc6c65617d1720","request":"ebfe4eba26a54fedc318775d","item":"Montageplaat","revision":"A","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"4f9496813df58bdc49ac1c64","request":"ebfe4eba26a54fedc318775d","alias":"A","sent":1794995655,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":false,"messages":[],"bid":{"id":"77cd816d88e3cda0f53c8abc","invitation":"4f9496813df58bdc49ac1c64","delivery":"2026-11-20","valid":"2026-11-20","setup":0,"shipping":0,"discount":0,"saving":0,"total":134000,"conditions":"","created":1795010055,"version":1,"hours":0,"units":{"905f26e5d8dc6c65617d1720":1340},"history":[],"usable":false,"saved":false}},{"id":"221e15fc81a1c9e5bb15420a","request":"ebfe4eba26a54fedc318775d","alias":"B","sent":1794995655,"accepted":null,"declined":0,"certs":"","performance":{"count":3,"ontime":67},"rating":4.3,"flex":false,"won":true,"messages":[],"bid":{"id":"e0cf10e7202e7f348f386f2b","invitation":"221e15fc81a1c9e5bb15420a","delivery":"2026-11-20","valid":"2026-11-20","setup":0,"shipping":0,"discount":0,"saving":0,"total":138500,"conditions":"","created":1795013655,"version":1,"hours":0,"units":{"905f26e5d8dc6c65617d1720":1385},"history":[],"usable":false,"saved":false}}],"order":{"id":"f63322f036be03553be43e4d","request":"ebfe4eba26a54fedc318775d","bid":"e0cf10e7202e7f348f386f2b","created":1795038855,"state":"done","delivered":1795254855,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1795038855},{"state":"production","created":1795082055},{"state":"shipped","created":1795251255},{"state":"done","created":1795254855}]},"contact":{"name":"Draaipunt Metaal","kvk":"00000002","email":"metaal@example.invalid"}}],"rules":{"CNC frezen":["axes","tol","rough","finish"],"CNC draaien":["bar","thread","tol","rough","finish"],"Lasersnijden":["quality","deburr","tol","finish"],"Plaatbewerking":["length","bends","radius","coat","tol"]},"fields":{"axes":["Assen","Max. assen","min",3,5],"tol":["Tolerantie ± (µm)","Kleinste tolerantie ± (µm)","max",1,10000],"rough":["Max. Ra (µm)","Min. Ra (µm)","max",0.01,100],"bar":["Staafdiameter (mm)","Max. staafdoorlaat (mm)","min",0.1,2000],"thread":["Schroefdraad","Ondersteunde schroefdraad","set","Metrisch","UNC","UNF","BSP"],"finish":["Nabehandeling","Nabehandelingen","set","Anodiseren","Stralen","Verzinken","Polijsten","Lak","Poedercoating"],"quality":["Snijkwaliteit","Snijkwaliteiten","set","Standaard","Fijn","Oxidevrij"],"deburr":["Ontbramen","Ontbramen","set","Vereist"],"length":["Kantlengte (mm)","Max. kantlengte (mm)","min",1,30000],"bends":["Aantal zettingen","Max. zettingen per deel","min",1,500],"radius":["Binnenradius (mm)","Min. binnenradius (mm)","max",0.01,2000],"coat":["Coating","Coatings","set","Poedercoating","Natlak","Verzinken"]},"commercial":{"matches":0,"invited":0,"quotes":0,"orders":0,"customers":0,"conversion":null,"value":0,"flex":0,"hours":0,"response":null,"trend":[{"day":"16/11","sent":0,"bids":0,"orders":0},{"day":"21/11","sent":0,"bids":0,"orders":0},{"day":"26/11","sent":0,"bids":0,"orders":0},{"day":"01/12","sent":0,"bids":0,"orders":0},{"day":"06/12","sent":0,"bids":0,"orders":0},{"day":"11/12","sent":0,"bids":0,"orders":0}]},"performance":{"completed":0,"score":null},"sales":{"invited":0,"quoted":0,"won":0}},{"user":{"id":"38ec04552557d292fe25bbc0","email":"fabriek@example.invalid","name":"Tessa","company":"ca20a6d43ed7641df5342646","role":"owner","active":1,"verified":1,"accepted":1797414854},"twofactor":false,"company":{"id":"ca20a6d43ed7641df5342646","name":"Vonk Plaatwerk","kvk":"00000001","active":1,"verified":0,"available":1,"certs":"","created":1797414854},"tech":["CNC frezen","CNC draaien","Lasersnijden","Plaatbewerking"],"metals":["Staal","Rvs","Aluminium","Messing","Koper","Kunststof","Titanium"],"today":"2026-12-16","machines":[{"id":"10aad8e9383c57edcdd1b47b","company":"ca20a6d43ed7641df5342646","name":"Freesbank","tech":"CNC frezen","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1000,"minimum":1,"maximum":500,"active":1,"attrs":{"axes":5.0,"tol":10.0,"rough":0.8,"finish":["Anodiseren"]}},{"id":"6e6241bcf39622033bd6e4df","company":"ca20a6d43ed7641df5342646","name":"Draaibank","tech":"CNC draaien","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1,"minimum":1,"maximum":500,"active":1,"attrs":{"bar":80.0,"thread":["Metrisch"]}},{"id":"2d373e62f2c969c43fb04580","company":"ca20a6d43ed7641df5342646","name":"Vlakbedlaser","tech":"Lasersnijden","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1000,"minimum":1,"maximum":500,"active":1,"attrs":{"deburr":["Vereist"],"quality":["Fijn","Standaard"]}},{"id":"df64b91fc631136a6c6f0214","company":"ca20a6d43ed7641df5342646","name":"Kantbank","tech":"Plaatbewerking","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1000,"minimum":1,"maximum":500,"active":1,"attrs":{"length":2500.0,"radius":1.0,"bends":8.0,"coat":["Poedercoating"]}}],"calendar":[{"id":"b367722287740cd5ef20b7f0","machine":"10aad8e9383c57edcdd1b47b","week":"2026-12-21","hours":16,"discount":1000,"state":"open","name":"Freesbank","remaining":16},{"id":"e82adddd2f0b773e6d932cbe","machine":"2d373e62f2c969c43fb04580","week":"2026-12-21","hours":20,"discount":1000,"state":"open","name":"Vlakbedlaser","remaining":20},{"id":"236ad288e5277c807e6a2103","machine":"6e6241bcf39622033bd6e4df","week":"2026-12-21","hours":18,"discount":1000,"state":"open","name":"Draaibank","remaining":18},{"id":"64b7f608f19722766d88df44","machine":"df64b91fc631136a6c6f0214","week":"2026-12-21","hours":22,"discount":1000,"state":"open","name":"Kantbank","remaining":22},{"id":"d07af320f715ca459a886ac6","machine":"10aad8e9383c57edcdd1b47b","week":"2026-12-28","hours":16,"discount":1000,"state":"open","name":"Freesbank","remaining":16},{"id":"9a58eb4b053e23f81c6c692e","machine":"2d373e62f2c969c43fb04580","week":"2026-12-28","hours":20,"discount":1000,"state":"open","name":"Vlakbedlaser","remaining":20},{"id":"0cc50bf4745a98b32f55864e","machine":"6e6241bcf39622033bd6e4df","week":"2026-12-28","hours":18,"discount":1000,"state":"open","name":"Draaibank","remaining":18},{"id":"7f9580cb5d4847b745dbce6d","machine":"df64b91fc631136a6c6f0214","week":"2026-12-28","hours":22,"discount":1000,"state":"open","name":"Kantbank","remaining":22},{"id":"3bbf9dde4bbd94478107536b","machine":"2d373e62f2c969c43fb04580","week":"2027-01-04","hours":20,"discount":1000,"state":"open","name":"Vlakbedlaser","remaining":20},{"id":"ae44d339b9bc637190b112d5","machine":"6e6241bcf39622033bd6e4df","week":"2027-01-04","hours":18,"discount":1000,"state":"open","name":"Draaibank","remaining":18},{"id":"8407955bab9bdcfdb3497a60","machine":"df64b91fc631136a6c6f0214","week":"2027-01-04","hours":22,"discount":1000,"state":"open","name":"Kantbank","remaining":22},{"id":"cbec43beb7c1e81d24f6864b","machine":"2d373e62f2c969c43fb04580","week":"2027-01-11","hours":20,"discount":1000,"state":"open","name":"Vlakbedlaser","remaining":20},{"id":"2d9fd0143151b2c00808316c","machine":"df64b91fc631136a6c6f0214","week":"2027-01-11","hours":22,"discount":1000,"state":"open","name":"Kantbank","remaining":22},{"id":"00c99d3d85e8fe45b63c4613","machine":"df64b91fc631136a6c6f0214","week":"2027-01-18","hours":22,"discount":1000,"state":"open","name":"Kantbank","remaining":22}],"team":[{"name":"Tessa","email":"fabriek@example.invalid","role":"owner","active":1,"id":"38ec04552557d292fe25bbc0","verified":1}],"notices":[{"subject":"Nieuwe aanvraag","body":"Bekijk je uitnodiging en de gewenste leverdatum.","seen":0,"target":"30e01fb20cf51cdbeeac969b","created":1797414855},{"subject":"Nieuwe aanvraag","body":"Bekijk je uitnodiging en de gewenste leverdatum.","seen":0,"target":"8eb8f3a64cb6847627de9901","created":1797414855},{"subject":"Aanvraag afgerond","body":"De inkoper heeft een andere fabrikant gekozen.","seen":0,"target":"b9b745632074753b07a30e9a","created":1797414855},{"subject":"Nieuwe aanvraag","body":"Bekijk je uitnodiging en de gewenste leverdatum.","seen":0,"target":"b9b745632074753b07a30e9a","created":1797414855}],"requests":[{"id":"30e01fb20cf51cdbeeac969b","title":"Vertrouwelijke aanvraag","deadline":"2026-12-31","planning":"Flex","nda":1,"cert":"","state":"open","created":1797414855,"own":false,"parts":[{"tech":"Plaatbewerking","qty":100,"material":"Staal"}],"offers":[{"id":"43ce5999a908abd983a643d8","request":"30e01fb20cf51cdbeeac969b","alias":"A","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[]}],"order":null},{"id":"8eb8f3a64cb6847627de9901","title":"Montageplaat","deadline":"2026-12-31","planning":"Flex","nda":0,"cert":"","state":"open","created":1797414855,"own":false,"parts":[{"id":"2a4ceea68ee17ef93ecaea30","request":"8eb8f3a64cb6847627de9901","item":"Montageplaat","revision":"B","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"880c4845fca1f5435991cfa0","request":"8eb8f3a64cb6847627de9901","alias":"B","sent":1797414855,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":true,"won":false,"messages":[],"bid":{"id":"91022c193a926075155ceb11","invitation":"880c4845fca1f5435991cfa0","delivery":"2026-12-31","valid":"2026-12-21","setup":10000,"shipping":2000,"discount":1000,"saving":11200,"total":100800,"conditions":"","created":1797414855,"version":1,"hours":6,"units":{"2a4ceea68ee17ef93ecaea30":1000},"week":"2026-12-21","history":[],"capacity":"e82adddd2f0b773e6d932cbe","usable":true,"saved":false}}],"order":null,"options":[{"id":"2d373e62f2c969c43fb04580","company":"ca20a6d43ed7641df5342646","name":"Vlakbedlaser","tech":"Lasersnijden","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1000,"minimum":1,"maximum":500,"active":1,"flexid":"e82adddd2f0b773e6d932cbe","week":"2026-12-21","hours":20,"discount":1000},{"id":"2d373e62f2c969c43fb04580","company":"ca20a6d43ed7641df5342646","name":"Vlakbedlaser","tech":"Lasersnijden","materials":"Staal,Rvs,Aluminium,Messing","x":3000,"y":1500,"z":1000,"minimum":1,"maximum":500,"active":1,"flexid":"9a58eb4b053e23f81c6c692e","week":"2026-12-28","hours":20,"discount":1000}]},{"id":"8ccbfc168410992de54510bf","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1797069255,"own":false,"parts":[{"id":"7b59ab4c800d6a6160796d54","request":"8ccbfc168410992de54510bf","item":"Montageplaat","revision":"B","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"b49801b8e7c1019faf650076","request":"8ccbfc168410992de54510bf","alias":"A","sent":1797069255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"cdcc6942af3939b63536f887","invitation":"b49801b8e7c1019faf650076","delivery":"2026-12-14","valid":"2026-12-14","setup":0,"shipping":0,"discount":0,"saving":0,"total":123600,"conditions":"","created":1797083655,"version":1,"hours":0,"units":{"7b59ab4c800d6a6160796d54":1236},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"76bdac4253d9d6856d94dba2","request":"8ccbfc168410992de54510bf","bid":"cdcc6942af3939b63536f887","created":1797112455,"state":"done","delivered":1797242055,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1797112455},{"state":"production","created":1797155655},{"state":"shipped","created":1797238455},{"state":"done","created":1797242055}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}},{"id":"24a521990fb282d38c0cf199","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796896455,"own":false,"parts":[{"id":"6be35e6cf8014d6721853029","request":"24a521990fb282d38c0cf199","item":"Lagerhuis","revision":"B","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"545ef4af73741be85c895b50","request":"24a521990fb282d38c0cf199","alias":"A","sent":1796896455,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"9606f03528748c174fcaa569","invitation":"545ef4af73741be85c895b50","delivery":"2026-12-12","valid":"2026-12-12","setup":0,"shipping":0,"discount":0,"saving":0,"total":118900,"conditions":"","created":1796910855,"version":1,"hours":0,"units":{"6be35e6cf8014d6721853029":1189},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"5762bb244744cc54aa0f3cc2","request":"24a521990fb282d38c0cf199","bid":"9606f03528748c174fcaa569","created":1796939655,"state":"done","delivered":1797069255,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1796939655},{"state":"production","created":1796982855},{"state":"shipped","created":1797065655},{"state":"done","created":1797069255}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}},{"id":"73d4f4640c46969f1c1555f5","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796637255,"own":false,"parts":[{"id":"8dc5a4494ae5ecc01a3fbd28","request":"73d4f4640c46969f1c1555f5","item":"Lagerhuis","revision":"A","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"febf5eb414c242dad2487fdc","request":"73d4f4640c46969f1c1555f5","alias":"A","sent":1796637255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"446b48273cf2993488ffb285","invitation":"febf5eb414c242dad2487fdc","delivery":"2026-12-09","valid":"2026-12-09","setup":0,"shipping":0,"discount":0,"saving":0,"total":133500,"conditions":"","created":1796651655,"version":1,"hours":0,"units":{"8dc5a4494ae5ecc01a3fbd28":1335},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"f3c2c65799965076f293065e","request":"73d4f4640c46969f1c1555f5","bid":"446b48273cf2993488ffb285","created":1796680455,"state":"done","delivered":1796810055,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1796680455},{"state":"production","created":1796723655},{"state":"shipped","created":1796806455},{"state":"done","created":1796810055}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}},{"id":"d22447e952ebea9cb4d704c7","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1796205255,"own":false,"parts":[{"id":"f8ca5706517047e97358b6e3","request":"d22447e952ebea9cb4d704c7","item":"Montageplaat","revision":"A","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"3525dd29f153699a57e11e7f","request":"d22447e952ebea9cb4d704c7","alias":"A","sent":1796205255,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"696ce4d75f432c2ea2833d32","invitation":"3525dd29f153699a57e11e7f","delivery":"2026-12-04","valid":"2026-12-04","setup":0,"shipping":0,"discount":0,"saving":0,"total":128800,"conditions":"","created":1796219655,"version":1,"hours":0,"units":{"f8ca5706517047e97358b6e3":1288},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"534e2b9b520b8149bbd3c0b0","request":"d22447e952ebea9cb4d704c7","bid":"696ce4d75f432c2ea2833d32","created":1796248455,"state":"done","delivered":1796378055,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1796248455},{"state":"production","created":1796291655},{"state":"shipped","created":1796374455},{"state":"done","created":1796378055}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}},{"id":"f98403fcbc4582a75f2737b5","title":"Montageplaat","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1795600455,"own":false,"parts":[{"id":"aaa6e5ea8bed4aeff6718f99","request":"f98403fcbc4582a75f2737b5","item":"Montageplaat","revision":"A","tech":"Lasersnijden","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"6821cce3193e10fdc33fb3b6","request":"f98403fcbc4582a75f2737b5","alias":"A","sent":1795600455,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"408d84d2023f0d39697b9405","invitation":"6821cce3193e10fdc33fb3b6","delivery":"2026-11-27","valid":"2026-11-27","setup":0,"shipping":0,"discount":0,"saving":0,"total":143400,"conditions":"","created":1795614855,"version":1,"hours":0,"units":{"aaa6e5ea8bed4aeff6718f99":1434},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"2e5fd6d7ab7700c07d8e5c17","request":"f98403fcbc4582a75f2737b5","bid":"408d84d2023f0d39697b9405","created":1795643655,"state":"done","delivered":1795773255,"rating":4,"review":null,"timeline":[{"state":"confirmed","created":1795643655},{"state":"production","created":1795686855},{"state":"shipped","created":1795769655},{"state":"done","created":1795773255}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}},{"id":"b692d2fdc8eca7ff496b0e25","title":"Lagerhuis","deadline":"2026-12-31","planning":"Standard","nda":0,"cert":"","state":"awarded","created":1795427655,"own":false,"parts":[{"id":"d44a1d4c2dc0b70b993952e5","request":"b692d2fdc8eca7ff496b0e25","item":"Lagerhuis","revision":"A","tech":"CNC frezen","material":"Staal","qty":100,"x":180,"y":100,"z":200,"specs":"","position":0,"attrs":{},"files":[]}],"offers":[{"id":"136a6cce6e4936812ed47ea7","request":"b692d2fdc8eca7ff496b0e25","alias":"A","sent":1795427655,"accepted":null,"declined":0,"certs":"","performance":{"count":6,"ontime":100},"rating":4.5,"flex":false,"won":true,"messages":[],"bid":{"id":"871942994208aaadb110c306","invitation":"136a6cce6e4936812ed47ea7","delivery":"2026-11-25","valid":"2026-11-25","setup":0,"shipping":0,"discount":0,"saving":0,"total":138700,"conditions":"","created":1795442055,"version":1,"hours":0,"units":{"d44a1d4c2dc0b70b993952e5":1387},"history":[],"capacity":null,"usable":false,"saved":false}}],"order":{"id":"59fa4046f1018c6fab0c5537","request":"b692d2fdc8eca7ff496b0e25","bid":"871942994208aaadb110c306","created":1795470855,"state":"done","delivered":1795600455,"rating":5,"review":null,"timeline":[{"state":"confirmed","created":1795470855},{"state":"production","created":1795514055},{"state":"shipped","created":1795596855},{"state":"done","created":1795600455}]},"options":[],"contact":{"name":"Polder Engineering","kvk":"00000000","email":"inkoop@example.invalid"}}],"rules":{"CNC frezen":["axes","tol","rough","finish"],"CNC draaien":["bar","thread","tol","rough","finish"],"Lasersnijden":["quality","deburr","tol","finish"],"Plaatbewerking":["length","bends","radius","coat","tol"]},"fields":{"axes":["Assen","Max. assen","min",3,5],"tol":["Tolerantie ± (µm)","Kleinste tolerantie ± (µm)","max",1,10000],"rough":["Max. Ra (µm)","Min. Ra (µm)","max",0.01,100],"bar":["Staafdiameter (mm)","Max. staafdoorlaat (mm)","min",0.1,2000],"thread":["Schroefdraad","Ondersteunde schroefdraad","set","Metrisch","UNC","UNF","BSP"],"finish":["Nabehandeling","Nabehandelingen","set","Anodiseren","Stralen","Verzinken","Polijsten","Lak","Poedercoating"],"quality":["Snijkwaliteit","Snijkwaliteiten","set","Standaard","Fijn","Oxidevrij"],"deburr":["Ontbramen","Ontbramen","set","Vereist"],"length":["Kantlengte (mm)","Max. kantlengte (mm)","min",1,30000],"bends":["Aantal zettingen","Max. zettingen per deel","min",1,500],"radius":["Binnenradius (mm)","Min. binnenradius (mm)","max",0.01,2000],"coat":["Coating","Coatings","set","Poedercoating","Natlak","Verzinken"]},"commercial":{"matches":13,"invited":12,"quotes":11,"orders":6,"customers":1,"conversion":55,"value":786900,"flex":0,"hours":0,"response":3.3,"trend":[{"day":"16/11","sent":1,"bids":1,"orders":0},{"day":"21/11","sent":2,"bids":2,"orders":2},{"day":"26/11","sent":1,"bids":1,"orders":0},{"day":"01/12","sent":1,"bids":1,"orders":1},{"day":"06/12","sent":3,"bids":3,"orders":2},{"day":"11/12","sent":1,"bids":1,"orders":1}]},"performance":{"completed":6,"score":4.5},"sales":{"invited":12,"quoted":11,"won":6}}];
+const maker=location.search.includes('fabrikant');
+const pilotMessage='In deze openbare pilot kun je rondkijken. Er wordt niets opgeslagen of verzonden.';
+async function api(action){if(action==='state')return examples[+maker];throw Error(pilotMessage)}
+const logo='<a class="brand" href="./"><svg class="logo" viewBox="0 0 42 38"><path d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a>';
+const link=(to,text,cls='')=>`<a href="#${to}" class="${cls}">${esc(text)}</a>`;
+const btn=(action,id,text,confirm='')=>`<button type="button" data-do="${action}" data-id="${id}" data-ask="${esc(confirm)}">${esc(text)}</button>`;
+const input=(label,name,type='text',value='',props='required')=>`<label>${label}<input type="${type}" name="${name}" value="${esc(value)}" ${props}></label>`;
+const num=(label,key,value='',min=1,max=1000000,step=1)=>input(label,key,'number',value,`min="${min}" max="${max}" step="${step}" required`);
+const amount=(label,key,value=0)=>num(label+' (€)',key,value,0,1000000,'0.01');
+const tick=(label,key,value='on',on=false)=>`<label class="tick"><input name="${key}" type="checkbox" value="${esc(value)}" ${on?'checked':''}>${esc(label)}</label>`;
+const select=(label,key,opts,sel)=>`<label>${label}<select name="${key}">${opts.map(v=>{const [k,t]=Array.isArray(v)?v:[v,v];return `<option value="${esc(k)}" ${k===sel?'selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
+const form=(a,html,submit,id='')=>`<form data-action="${a}" data-id="${id}"><div class="fields">${html}</div><button class="primary">${submit}</button></form>`;
+const card=(title,body)=>`<section class="card">${title?'<h2>'+esc(title)+'</h2>':''}${body}</section>`;
+const line=(a,b='')=>`<div class="line row spread"><div>${a}</div><div class="row">${b}</div></div>`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const tag=(t,good=false)=>`<span class="tag ${good?'ok':''}">${esc(t)}</span>`;
+const stats=list=>'<div class="stats">'+list.map(([k,v])=>`<div class="stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')+'</div>';
+const head=(title,sub='')=>`<h1>${esc(title)}</h1><p>${esc(sub)}</p>`;
+const money=c=>'<span class="money">'+eur(c)+'</span>';
+const terms=tick('Ik gebruik uitsluitend testgegevens en ga akkoord met deze lokale pilot.','terms');
+function gate(){
+ const [page,token]=route().split('/'), email=input('Zakelijk e-mailadres','email','email'),pw=input('Wachtwoord · minimaal 12 tekens','password','password','','minlength="12" maxlength="128" required');
+ let content;
+ if(token&&['invite','verify','reset'].includes(page)){
+   content=head('Account activeren')+form('activate',(page==='verify'?'':pw)+(page==='invite'?terms:''),'Bevestigen')
+ }else if(page==='registreren')content=head('Bedrijf aanmelden','Eén profiel om werk uit te besteden én aan te nemen.')+form('register',input('Bedrijfsnaam','business')+input('KVK-nummer','kvk','text','','pattern="[0-9]{8}" required')+input('Jouw naam','name')+email+pw+terms,'Account maken')+link('login','Al geregistreerd? Inloggen');
+ else if(page==='herstel')content=head('Toegang herstellen')+form('forgot',email,'Nieuwe link aanvragen')+link('login','Terug naar inloggen');
+ else content=head('Mijn NMU','Log in om je aanvragen, offertes en planning te beheren.')+form('login',email+pw+input('2FA-code indien ingesteld','code','text','','inputmode="numeric" maxlength="6"'),'Inloggen')+'<div class="row spread">'+link('registreren','Bedrijf aanmelden')+link('herstel','Wachtwoord vergeten?')+'</div>';
+ root.innerHTML='<div class="gate">'+logo+card('',content)+'<p class="hint">Lokale pilot · Gebruik fictieve gegevens. Activatielinks staan in de testpostbus van de ontwikkelaar.</p></div>'
+}
+const menu=[
+ ['overzicht','Overzicht','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+ ['aanvragen','Uitbesteden','M4 3h16v18H4z M8 8h8M8 12h8M8 16h4'],
+ ['werk','Werk vinden','M3 7h18v13H3z M8 7V4h8v3 M3 12h18M10 12v2h4v-2'],
+ ['orders','Opdrachten','M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 5 9-5M12 12v9'],
+ ['bibliotheek','Onderdelen','M2 5h8l2 3h10v12H2z'],
+ ['machines','Machinepark','M3 20V4h4v8l7-4v4l7-4v12z M8 16h1M14 16h1'],
+ ['flex','NMU Flex','M4 5h16v16H4z M4 10h16 M8 3v4M16 3v4'],
+ ['berichten','Berichten','M3 4h18v13H9l-6 4z M7 9h10M7 13h6'],
+ ['bedrijf','Bedrijf en team','M4 21V3h12v18M16 9h5v12H2 M8 7h4M8 11h4M8 15h4']
+];
+const status={draft:'Concept',open:'Open',closed:'Gesloten',awarded:'Gegund',confirmed:'Bevestigd',production:'In productie',shipped:'Verzonden',done:'Ontvangen',booked:'Geboekt'};
+const seller=r=>!r.own, own=r=>r.own, ordered=r=>r.order;
+const won=r=>r.offers.find(i=>i.won)?.bid;
+const total=(list,fn)=>list.reduce((v,r)=>v+fn(r),0);
+function rows(rs){
+ return rs.map(r=>line(link(r.id,r.title)+'<small>'+esc(unique(r.parts.map(p=>p.tech)).join(' · '))+' · '+esc(r.deadline)+'</small>',tag(status[r.order?.state||r.state],!!r.order)+ (r.order?money(won(r).total):tag(r.offers.filter(i=>i.bid).length+' offertes')))).join('')||empty('Hier verschijnen je aanvragen zodra je aan de slag gaat.')
+}
+function overview(page){
+ const all=S.requests,buys=all.filter(own),jobs=all.filter(seller),orders=all.filter(ordered),income=total(jobs.filter(ordered),r=>won(r).total);
+ if(page==='aanvragen')return head('Uitbesteden','Kies een aanvraag om fabrikanten uit te nodigen en offertes te vergelijken.')+card('Mijn aanvragen',rows(buys))+card('Bewaarde offertes',buys.flatMap(r=>r.offers.filter(i=>i.bid?.saved).map(i=>line(link(r.id,r.title+' · Fabrikant '+i.alias),money(i.bid.total)))).join('')||empty('Bewaar een offerte bij het vergelijken.'));
+ if(page==='werk')return head('Werk vinden','Je ontvangt uitnodigingen voor bewerkingen die bij je machines passen.')+performance(S.commercial)+card('Uitnodigingen en offertes',rows(jobs))+link('machines','Machinepark beheren →','btn');
+ if(page==='orders')return head('Opdrachten','Volg productie, verzending en ontvangst.')+card('Uitbesteed',rows(orders.filter(own)))+card('Aangenomen',rows(orders.filter(seller)));
+ return head('Welkom, '+S.user.name.split(' ')[0],S.company.name+' · '+new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))+stats([['Open aanvragen',buys.filter(r=>r.state==='open').length],['Uitnodigingen',jobs.filter(r=>!r.offers[0].bid).length],['Opdrachten',orders.length],['Werk aangenomen',eur(income)],['Flex-korting ontvangen',eur(total(orders.filter(own),r=>won(r).saving))]])+
+ chartHome()+'<div class="cols">'+card('Werk uitbesteden',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'))+card('Werk vinden',S.machines.length?rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'):empty('Voeg een machine toe om in beeld te komen bij passende aanvragen.')+link('machines','Machine toevoegen →'))+'</div>'+card('Recente berichten',notices(4))
+}
+function notices(max=100){return S.notices.slice(0,max).map(n=>line(link(n.target||'overzicht',n.subject)+'<small>'+esc(n.body)+'</small>',(n.seen?'':tag('Nieuw'))+esc(date(n.created)))).join('')||empty('Je hebt nog geen meldingen.')}
+const dayLabel=d=>d?d.slice(0,10).split('-').reverse().join('-'):'–';
+const workDate=t=>new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
+const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+const unique=values=>[...new Set(values)];
+function trend(data){
+ const series=[['sent','Uitnodigingen'],['bids','Offertes'],['orders','Opdrachten']];
+ const peak=Math.max(1,...data.flatMap(d=>series.map(([k])=>d[k])));
+ return '<div class="trend">'+data.map(d=>'<div class="bucket"><div>'+series.map(([k,n])=>'<i class="'+k+'" style="height:'+Math.max(1,d[k]*100/peak)+'%" title="'+n+' '+d[k]+'"><b>'+(d[k]||'')+'</b></i>').join('')+'</div><small>'+esc(d.day)+'</small></div>').join('')+'</div><div class="legend">'+series.map(([k,n])=>'<span><i class="'+k+'"></i>'+n+'</span>').join('')+'</div>'
+}
+function performance(d,adminView=false){
+ const h=adminView?'Handel op NMU':'Resultaten als fabrikant';
+ return '<div class="sectionTitle"><h2>'+h+'</h2>'+tag('Afgelopen 30 dagen')+'</div>'+
+ stats([['Passende aanvragen',d.matches],['Uitnodigingen',d.invited],['Offertes',d.quotes],['Gewonnen',d.orders],['Conversie',d.conversion==null?'–':d.conversion+'%'],[adminView?'Nieuwe klantrelaties':'Nieuwe klanten',d.customers],['Orderwaarde',eur(d.value)],['Via NMU Flex',eur(d.flex)],['Geboekte Flex-uren',d.hours+' uur'],['Reactietijd',d.response==null?'–':d.response+' uur']])+
+ card('Activiteit per vijf dagen',trend(d.trend)+'<details><summary>Hoe berekenen we dit?</summary><p>Een match telt één keer per aanvraag en fabrikant. Conversie is het aandeel gewonnen offertes van de afgelopen 30 dagen. Reactietijd loopt van uitnodiging tot laatste offerte. Orderwaarde en Flex-uren tellen vanaf gunning, ook als het werk nog niet is uitgevoerd. Een nieuwe relatie is een eerste gunning tussen twee bedrijven.</p></details>')
+}
+function chartHome(){
+ const d=S.commercial,actions=[];
+ for(const r of S.requests){
+  const i=r.offers[0],o=r.order;
+  let t='';
+  if(o){
+   if(r.own&&o.state==='shipped')t='Bevestig ontvangst';
+   if(r.own&&o.state==='done'&&!o.rating)t='Beoordeel levering';
+   if(!r.own&&['confirmed','production'].includes(o.state))t='Werk de status bij'
+  }else if(r.own&&r.state==='draft')t=r.offers.length?'Kies fabrikanten':'Wacht op een match';
+  else if(r.own&&r.state==='open'&&r.offers.some(x=>x.bid?.usable))t='Vergelijk offertes';
+  else if(!r.own&&r.state==='open'&&!i.bid)t='Bekijk uitnodiging';
+  if(t)actions.push(line(link(r.id,r.title)+'<small>'+esc(t)+'</small>',tag(shortDate(r.deadline))))
+ }
+ return '<div class="cols wideChart">'+card('Eerstvolgende stappen',actions.slice(0,5).join('')||empty('Je bent bij. Nieuwe acties verschijnen hier.'))+card('Verkoop in 30 dagen',trend(d.trend)+link('werk','Bekijk commerciële resultaten →'))+'</div>'
+}
+function specFields(t,p={},machine=false){
+ const index=S.tech.indexOf(t),data=t===p.tech?p:{},attrs=data.attrs||{};
+ const labels=[['X','Y','Z'],['Diameter','Lengte'],['Plaatlengte','Plaatbreedte','Plaatdikte'],['Plaatlengte','Plaatbreedte','Plaatdikte']][index];
+ const sizes=labels.map((n,i)=>num((machine?'Max. ':'')+n+' (mm)','xyz'[i],i===2?(data.z?data.z/100:''):data['xy'[i]],i===2?0.01:1,i===2?10000:100000,i===2?0.01:1)).join('');
+ const specific=S.rules[t].map(k=>{
+  const [a,b,type,...opts]=S.fields[k],name='attr_'+k,label=machine?b:a;
+  if(type==='set')return machine?'<div class="wide"><b>'+b+'</b><div class="row">'+opts.map(v=>tick(v==='Vereist'?'Ja':v,name,v,(attrs[k]||[]).includes(v))).join('')+'</div></div>':select(label,name,[['','Geen eis'],...opts],attrs[k]);
+  return input(label,name,'number',attrs[k]??'','min="'+opts[0]+'" max="'+opts[1]+'" step="'+(['bends','axes'].includes(k)?1:0.001)+'"')
+ }).join('');
+ return sizes+'<div class="wide subheading">Technische kenmerken <small>Optioneel</small></div>'+specific
+}
+function dims(p={},machine=false){
+ const t=p.tech||(S.tech.includes(prefill.tech)?prefill.tech:S.tech[0]);
+ return select('Bewerking','tech',S.tech,t)+'<div class="fields nested wide" data-spec>'+specFields(t,p,machine)+'</div>'
+}
+function attrData(set,machine){
+ let attrs={};
+ for(const e of set.querySelectorAll('[name^=attr_]')){
+   if(!e.value||e.type==='checkbox'&&!e.checked)continue;
+   const k=e.name.slice(5);
+   if(e.type==='checkbox')(attrs[k]??=[]).push(e.value);else attrs[k]=e.value
+ }
+ return attrs
+}
+function specText(p,machine=false){
+ return Object.entries(p.attrs||{}).map(([k,v])=>esc(S.fields[k][machine?1:0])+' '+esc(Array.isArray(v)?v.join(', '):v)).join(' · ')
+}
+function part(p={}){
+ const reuse=(p.files||[]).map((f,i)=>tick('Bestaand bestand '+(i+1)+' (.'+f.ext+') opnieuw gebruiken','reuse',f.id)).join('');
+ return '<fieldset class="part"><legend>Onderdeel</legend><div class="fields">'+input('Artikel of omschrijving','item','text',p.item)+input('Revisie','revision','text',p.revision||'A')+num('Aantal','qty',p.qty||1)+select('Materiaal','material',S.metals,p.material)+dims(p)+input('Legering en extra eisen','specs','text',p.specs,'maxlength="1200"')+input('Tekening of 3D-bestand','files','file','','multiple accept=".pdf,.step,.stp,.dxf,.dwg,.xlsx,.csv"')+'<small class="wide">STEP, DXF, DWG, PDF, CSV of XLSX · 10 MB per bestand. Controleer ook het titelblok en de metadata.</small>'+reuse+'<div class="wide warning" hidden></div></div><button type="button" data-remove>Regel verwijderen</button></fieldset>'
+}
+function machineForm(m={}){
+ return form(m.id?'updateMachine':'machine',input('Interne machinenaam','name','text',m.name)+dims(m,true)+num('Min. serie','minimum',m.minimum||1)+num('Max. serie','maximum',m.maximum||500)+'<div class="wide row">'+S.metals.map(v=>tick(v,'materials',v,m.materials?.split(',').includes(v))).join('')+'</div>','Machine opslaan',m.id)
+}
+function machines(){
+ return head('Machinepark','Per bewerking geef je het bereik en de materialen op. Bij een specifieke eis moet je machine aantoonbaar passen.')+
+ card('Mijn machines',S.machines.map(m=>line('<b>'+esc(m.name)+'</b> · '+esc(m.tech)+'<small>'+esc(m.materials.split(',').join(', '))+' · '+size(m)+' · '+m.minimum+'–'+m.maximum+' stuks</small><small>'+specText(m,true)+'</small>',owner()?btn('retire',m.id,'Archiveren','Vrije uren op deze machine sluiten. Doorgaan?'):'')+(owner()?'<details><summary>Machine bewerken</summary>'+machineForm(m)+'</details>':'')).join('')||empty('Nog geen machines toegevoegd.'))+(owner()?card('Machine toevoegen',machineForm()):'')
+}
+const size=p=>(p.tech==='CNC draaien'?'Ø '+p.x+' × '+p.y:p.x+' × '+p.y+' × '+p.z/100)+' mm';
+const owner=()=>S.user.role==='owner';
+function calendar(){
+ let first=new Date(S.today);first.setUTCDate(first.getUTCDate()+(8-first.getUTCDay())%7);
+ const weeks=Array.from({length:12},(_,i)=>new Date(+first+i*604800000).toISOString().slice(0,10));
+ const machine=S.machines.find(m=>m.tech===prefill.tech)||S.machines[0];
+ const title='Kies een cel om vrije uren te plannen of de week aan te passen. Je kunt op hetzelfde moment meerdere offertes indienen. Pas bij gunning worden de afgesproken uren geboekt.';
+ const grid=S.machines.map(m=>'<tr><th>'+esc(m.name)+'<small>'+esc(m.tech)+'</small></th>'+weeks.map(w=>{
+   const f=S.calendar.find(x=>x.week===w&&x.machine===m.id),open=f?.state==='open';
+   const cls=open?'free':f?.state==='booked'?'full':f?'off':'';
+   const txt=open?f.remaining+' u':f?status[f.state]:'＋';
+   return '<td><button class="'+cls+'" data-week="'+w+'" data-machine="'+m.id+'" aria-label="'+esc(m.name)+' '+w+' '+txt+'" '+(owner()?'':'disabled')+'>'+txt+(open?'<small>'+f.discount/100+'% korting</small>':'')+'</button></td>'
+ }).join('')+'</tr>').join('');
+ const table='<div class="scroll"><table class="weeks"><thead><tr><th>Machine</th>'+weeks.map(w=>'<th>'+shortDate(w)+'</th>').join('')+'</tr></thead><tbody>'+grid+'</tbody></table></div>';
+ const current=S.calendar.filter(f=>f.week>=S.today);
+ const planned=current.map(f=>'<details id="week-'+f.id+'"><summary>'+esc(f.name)+' · '+dayLabel(f.week)+' · '+(f.hours-f.remaining)+' / '+f.hours+' uur geboekt · '+status[f.state]+'</summary>'+
+ (owner()?form('editFlex',num('Totaal uren','hours',f.hours,Math.max(1,f.hours-f.remaining),168)+num('Korting op nieuwe offertes (%)','discount',f.discount/100,0,30,0.01),'Aanpassen',f.id)+(f.state==='booked'?'':btn('toggleFlex',f.id,f.state==='open'?'Sluiten':'Heropenen')):'')+'</details>').join('');
+ return head('NMU Flex','Vul vrije uren met opdrachten die flexibel gepland kunnen worden.')+stats([['Vrije uren',total(current.filter(f=>f.state==='open'),f=>f.remaining)],['Geboekte uren',total(current,f=>f.hours-f.remaining)],['Flex-orderwaarde · 30 dagen',eur(S.commercial.flex)]])+
+ (S.machines.length?card('Planning per machine','<p>'+title+'</p>'+table):card('',link('machines','Voeg eerst een machine toe →')))+
+ (owner()&&machine?card('Vrije uren aanbieden',form('capacity',select('Machine','machine',S.machines.map(m=>[m.id,m.name+' · '+m.tech]),machine.id)+select('Productieweek vanaf','week',weeks.map(w=>[w,dayLabel(w)]),weeks[Number(prefill.offset)])+num('Uren per week','hours',prefill.hours||16,1,168)+num('Aantal opeenvolgende weken','repeat',1,1,12)+num('Korting op de order (%)','discount',prefill.discount||10,0,30,0.01)+'<div id="price" class="wide hint"></div>','Aanbod bewaren')):'')+
+ card('Aangeboden weken',planned||empty('Nog geen uren gepland.'))
+}
+function priceChart(points){
+ if(!points.length)return empty('Nog geen offertes voor dit onderdeel.');
+ const max=Math.max(...points.map(x=>x.value),1);
+ return '<div class="historyPlot">'+points.map(x=>'<div><small>'+workDate(x.created)+' · '+esc(x.rev)+' · '+x.qty+' st.</small><div class="track"><div style="width:'+x.value*100/max+'%" class="'+(x.won?'granted':'')+'"></div></div><b>'+eur(x.value)+'</b></div>').join('')+'</div><small>Groen geeft de gekozen offerte aan. Bedragen per stuk, vóór instellen, transport en korting.</small>'
+}
+function library(){
+ const groups=new Map();
+ for(const r of S.requests.filter(own))for(const p of r.parts){
+  const k=JSON.stringify([p.item.trim().toLowerCase(),p.tech,p.material]);
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push({r,p})
+ }
+ const list=[...groups.values()].map(g=>{
+  const p=g[0].p,points=[];
+  const revisions=g.map(({r,p})=>{
+   for(const i of r.offers)if(i.bid)points.push({value:i.bid.units[p.id],created:i.bid.created,won:i.won,rev:p.revision,qty:p.qty});
+   const files=p.files.map((f,n)=>'<a href="/api/file/'+f.id+'">Bestand '+(n+1)+' · '+f.ext.toUpperCase()+'</a>').join('');
+   return line('<b>Revisie '+esc(p.revision)+'</b> · '+p.qty+' stuks · '+workDate(r.created)+'<small>'+size(p)+' · '+esc(p.specs)+'</small>'+(r.contact?'<small>Fabrikant '+esc(r.contact.name)+'</small>':'')+files,link(r.id,'Aanvraag')+'<button data-repeat="'+p.id+'">Opnieuw aanvragen</button>')
+  }).join('');
+  return '<section class="card libraryItem" data-tech="'+esc(p.tech)+'"><div class="row spread"><h2>'+esc(p.item)+'</h2>'+tag(p.tech+' · '+p.material)+'</div>'+revisions+'<h3>Prijsontwikkeling</h3>'+priceChart(points.sort((a,b)=>a.created-b.created))+'</section>'
+ }).join('');
+ return head('Onderdelen en prijzen','Zoek op artikel, materiaal, revisie of eerdere fabrikant. Prijsverloop per artikelnaam, bewerking en materiaal.')+
+ '<div class="fields">'+input('Zoeken','search','search','','placeholder="Bijv. montageplaat"')+select('Bewerking','filter',[['','Alle bewerkingen'],...S.tech])+'</div><p id="noItems" '+(list?'hidden':'')+'>Geen onderdelen gevonden.</p>'+list
+}
+function progress(o){
+ const flow=['confirmed','production','shipped','done'];
+ return '<ol class="progress">'+flow.map((v,k)=>{
+   const stamp=o.timeline.find(e=>e.state===v)?.created||(v==='confirmed'?o.created:v==='done'?o.delivered:null);
+   return '<li class="'+(k<=flow.indexOf(o.state)?'reached':'')+'"><b>'+status[v]+'</b><small>'+(stamp?date(stamp):'')+'</small></li>'
+ }).join('')+'</ol>'
+}
+function inviteList(r){
+ const options=r.offers.filter(i=>!i.sent),n=5-r.offers.filter(i=>i.sent).length;
+ if(!n)return '';
+ return card(r.state==='draft'?'Wie wil je uitnodigen?':'Andere passende fabrikanten',
+ '<p>Je kiest zelf maximaal '+n+' ontvangers. NMU zoekt elk kwartier naar aanvullende matches.</p>'+
+ (options.length?form('send',options.map(i=>tick('Fabrikant '+i.alias+(i.flex?' · NMU Flex':'')+(i.rating?' · '+i.rating+'/5':'')+(i.certs?' · '+i.certs:''),'invites',i.id)).join(''),'Geselecteerde fabrikanten uitnodigen',r.id):empty('Geen nieuwe match. Controleer je specificaties of wacht op een melding.'))+
+ '<div class="row">'+btn('match',r.id,'Opnieuw zoeken')+(r.state==='draft'?btn('cancel',r.id,'Concept sluiten','Concept sluiten?'):'')+'</div>')
+}
+const reliability=i=>i.performance.ontime==null?'Nog geen levering':i.performance.ontime+'% ('+i.performance.count+')';
+function comparison(r,offers){
+ const list=offers.filter(i=>i.bid);
+ if(!list.length)return empty('Hier vergelijk je straks de ingediende offertes.');
+ const valid=list.filter(i=>i.bid.usable);
+ const winner=(i,fn)=>valid.length>1&&i.bid.usable&&fn(i)!=null&&valid.every(j=>i===j||fn(j)==null||fn(i)<fn(j));
+ const tableRow=(label,fn)=>'<tr><th>'+esc(label)+'</th>'+list.map(i=>'<td>'+fn(i,i.bid)+'</td>').join('')+'</tr>';
+ return '<div class="scroll"><table class="comparison"><thead>'+tableRow('Exclusief btw',i=>'<b>Fabrikant '+i.alias+'</b>')+'</thead><tbody>'+
+ tableRow('Kenmerken',i=>[
+ !i.bid.usable?tag('Niet beschikbaar'):'',
+ winner(i,x=>x.bid.total)?tag('Laagste prijs',true):'',
+ winner(i,x=>x.bid.delivery)?tag('Snelste levering',true):'',
+ winner(i,x=>x.performance.ontime==null?null:-x.performance.ontime)?tag('Meest op tijd',true):'',
+ i.bid.saving&&winner(i,x=>-x.bid.saving)?tag('Grootste Flex-korting',true):''].join(' '))+
+ r.parts.map(p=>tableRow(p.item+' · per stuk',(i,b)=>eur(b.units[p.id]))).join('')+
+ tableRow('Instellen',(i,b)=>eur(b.setup))+tableRow('Transport',(i,b)=>eur(b.shipping))+
+ tableRow('Flex-korting',(i,b)=>eur(b.saving)+' · '+b.discount/100+'%')+tableRow('Totaal',(i,b)=>money(b.total))+
+ tableRow('Levering',(i,b)=>dayLabel(b.delivery))+tableRow('Op tijd',reliability)+tableRow('Beoordeling',i=>i.rating?i.rating+'/5':'Geen score')+
+ tableRow('Certificaten',i=>esc(i.certs||'Niet opgegeven'))+tableRow('Geldig t/m',(i,b)=>dayLabel(b.valid))+
+ tableRow('Details',i=>'<button type="button" data-jump="'+i.id+'">Bekijk offerte</button>')+'</tbody></table></div><small>Op tijd is het aandeel uiterlijk op de leverdatum bevestigde ontvangsten. Tussen haakjes staat het aantal. Een Flex-korting geldt ten opzichte van de eigen orderprijs van de fabrikant.</small>'
+}
+function quotation(r,i){
+ const b=i.bid,options=r.options||[],cap=options.find(x=>x.flexid===b?.capacity);
+ const content=r.parts.map(p=>amount('Stukprijs '+esc(p.item),p.id,b?b.units[p.id]/100:'')).join('')+amount('Instelkosten','setup',(b?.setup||0)/100)+amount('Transport','shipping',(b?.shipping||0)/100)+input('Leverdatum','delivery','date',b?.delivery||r.deadline,'required min="'+S.today+'" max="'+r.deadline+'"')+input('Geldig t/m','valid','date',b?.valid>=S.today?b.valid:S.today,'required min="'+S.today+'"')+
+ (r.planning==='Flex'?select('Productieweek','capacity',[['','Zonder NMU Flex'],...options.map(x=>[x.flexid,shortDate(x.week)+' · '+x.name+' · '+x.hours+' u · '+x.discount/100+'%'])],cap?.flexid)+
+ '<label id="hourField" '+(cap?'':'hidden')+'>Benodigde machine-uren<input name="hours" type="number" min="1" max="'+(cap?.hours||168)+'" value="'+(cap?Math.min(b.hours,cap.hours):1)+'" '+(cap?'required':'disabled')+'></label>':'')+
+ input('Voorwaarden','conditions','text',b?.conditions||'','maxlength="800"')+'<input type="hidden" name="version" value="'+(b?.version||0)+'"><div id="price" class="wide hint"></div>';
+ const f=form('bid',content,b?'Nieuwe versie indienen':'Offerte indienen',i.id);
+ return b?'<details><summary>Offerte aanpassen</summary>'+f+'</details>':f+btn('decline',i.id,'Afwijzen','Uitnodiging afwijzen?')
+}
+const messageList=i=>i.messages.map(m=>'<div class="msg '+(m.own?'mine':'')+'"><small>'+(m.own?'Jouw bedrijf':'Andere partij')+' · '+date(m.created)+'</small><div>'+esc(m.body)+'</div></div>').join('');
+function thread(r,i){
+ const can=(r.state==='open'||i.won)&&!i.declined&&(!r.nda||i.accepted);
+ return '<div data-thread="'+i.id+'">'+messageList(i)+'</div>'+(can?'<form data-action="message" data-id="'+i.id+'">'+input(i.won?'Bericht':'Bericht · geen contactgegevens','body','text','','maxlength="1500" required')+'<button>Sturen</button></form>':'')
+}
+function inbox(){
+ const items=S.requests.flatMap(r=>r.offers.filter(i=>i.messages.length).map(i=>({r,i,last:i.messages.at(-1)}))).sort((a,b)=>b.last.created-a.last.created);
+ return head('Berichten','Gesprekken per aanvraag. Tijdens de selectie blijven bedrijfsgegevens verborgen.')+
+ card('Gesprekken',items.map(({r,i,last})=>line('<b>'+esc(r.title)+' · '+(r.own?'Fabrikant '+i.alias:'Opdrachtgever')+'</b><small>'+esc(last.body.slice(0,100))+'</small>',date(last.created)+'<button data-open="'+r.id+'" data-thread-id="'+i.id+'">Openen</button>')).join('')||empty('Start een gesprek vanuit een aanvraag.'))+card('Meldingen',btn('seen','','Alles als gelezen markeren')+notices())
+}
+function create(){
+ const p=S.requests.filter(own).flatMap(r=>r.parts).find(p=>p.id===pending);pending='';
+ return head('Nieuwe aanvraag','Deel geen bedrijfsgegevens in omschrijvingen, bestanden of metadata.')+card('',`<form data-action="new"><div class="fields">${input('Projectnaam','title','text',p?.item)+input('Uiterste leverdatum','deadline','date','','required min="'+S.today+'"')+select('Planning','planning',[['Standard','Standard'],['Flex','NMU Flex'],['Express','Express']],prefill.plan)+input('Vereist certificaat (optioneel)','cert','text','','')+tick('Eerst geheimhouding laten bevestigen','nda')}</div>
+ <p class="hint">Geef voor plaatwerk lengte, breedte en plaatdikte op. Bij draaien tellen alleen diameter en lengte mee. Vul alleen harde eisen in. Een machine zonder het gevraagde kenmerk valt buiten de selectie.</p>
+ <div id="parts">${part(p)}</div><div class="row spread"><button type="button" data-add>+ Onderdeel</button><button class="primary">Opslaan en fabrikanten zoeken →</button></div></form>`)
+}
+function detail(r){
+ const id=r.id,open=r.state==='open',supplier=!r.own,locked=supplier&&r.nda&&!r.offers[0].accepted;
+ let html=head(r.title,(r.own?'Uitbesteden':'Werk vinden')+' · '+r.deadline+' · NMU '+r.planning)+tag(status[r.order?.state||r.state],!!r.order);
+ if(r.cert)html+=' '+tag('Vereist · '+r.cert);
+ if(r.nda)html+=' '+tag('Geheimhouding');
+ if(r.order){
+ const o=r.order,c=r.contact;
+ html+=card('Opdracht · '+status[o.state],progress(o)+line(esc(c.name)+' · KVK '+esc(c.kvk)+'<small>'+esc(c.email)+'</small>',money(won(r).total))+
+ (supplier&&['confirmed','production'].includes(o.state)?btn('advance',o.id,o.state==='confirmed'?'Productie starten':'Verzending bevestigen'):r.own&&o.state==='shipped'?btn('advance',o.id,'Ontvangst bevestigen'):o.rating?tag(o.rating+'/5')+' '+esc(o.review):r.own&&o.state==='done'?form('review',num('Beoordeling','rating',5,1,5)+input('Toelichting','review','text','',''),'Beoordelen',o.id):''))
+ }
+ html+=card('Onderdelen',r.parts.map(p=>line((locked?'':('<b>'+esc(p.item)+' · '+esc(p.revision)+'</b><br>'))+esc(p.tech)+' · '+esc(p.material)+' · '+p.qty+' stuks'+(locked?'':'<small>'+size(p)+' · '+esc(p.specs)+'</small><small>'+specText(p)+'</small>'),(p.files||[]).map((f,n)=>'<a href="/api/file/'+f.id+'">Tekening '+(n+1)+' · '+f.ext.toUpperCase()+'</a>').join(''))).join(''));
+ if(locked)return html+card('Geheimhouding','<p>Ik gebruik deze gegevens alleen voor deze aanvraag en deel ze niet met derden. Deze pilotbevestiging is bedoeld voor fictieve gegevens.</p>'+btn('nda',r.offers[0].id,'Akkoord en openen','Geheimhouding bevestigen namens je bedrijf?')+' '+btn('decline',r.offers[0].id,'Afwijzen'));
+ if(r.state==='draft')return html+inviteList(r)+line(link('nieuw','Andere aanvraag maken'));
+ const offers=r.offers.filter(i=>i.sent).sort((a,b)=>a.bid&&b.bid?(a.bid[sort]>b.bid[sort]?1:-1):Number(!!b.bid)-Number(!!a.bid));
+ if(r.own&&open)html+=card('Offertes vergelijken', '<div class="row spread">'+select('Sorteren op','sort',[['total','Laagste totaalprijs'],['delivery','Vroegste levering']],sort)+btn('cancel',id,'Aanvraag sluiten','Alle uitnodigingen intrekken?')+'</div>'+comparison(r,offers));
+ for(const i of offers){
+  let body=tag(i.declined?'Afgewezen':i.won?'Gegund':i.bid?'Offerte ontvangen':r.nda&&!i.accepted?'Wacht op geheimhouding':'Uitgenodigd',!!i.won);
+  if(i.accepted)body+=' '+tag('Geheimhouding bevestigd');
+  if(i.rating)body+=' '+tag(i.rating+'/5');
+  if(i.bid){
+   const b=i.bid;if(r.own)body+=' '+btn('bookmark',b.id,b.saved?'★ Bewaard':'☆ Offerte bewaren');
+   body+=stats([['Totaal excl. btw',eur(b.total)],['Levering',b.delivery],['Geldig t/m',b.valid]])+r.parts.map(p=>line(esc(p.item)+' · '+p.qty+' × '+eur(b.units[p.id]),eur(p.qty*b.units[p.id]))).join('')+line('Instellen en transport',eur(b.setup)+' + '+eur(b.shipping))+line('NMU Flex · '+b.discount/100+'% korting',eur(b.saving))+'<p>'+esc(b.conditions)+'</p>';
+   if(b.hours)body+=line('Geboekte of voorgestelde productie',b.hours+' uur · '+dayLabel(b.week));
+   if(b.history.length)body+='<details><summary>Vorige versies ('+b.history.length+')</summary>'+b.history.map(v=>line('Versie '+v.version+' · '+date(v.created),eur(v.total)+' · '+dayLabel(v.delivery))).join('')+'</details>';
+   if(open&&r.own)body+=!b.usable?tag('Niet beschikbaar · vraag een nieuwe offerte'):btn('award',i.id,'Offerte kiezen','Versie '+b.version+' gunnen voor '+eur(b.total)+' en contactgegevens uitwisselen?');
+  }
+  if(open&&supplier)body+=quotation(r,i);
+  body+=thread(r,i);
+  html+='<div id="thread-'+i.id+'">'+card(r.own?'Fabrikant '+i.alias:'Mijn offerte',body)+'</div>'
+ }
+ if(open&&r.own)html+=inviteList(r);
+ return html
+}
+function company(){
+ const c=S.company,key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
+ return head(c.name,'KVK '+c.kvk+' · '+({'0':'KVK-controle open','1':'Naam en nummer komen overeen','-1':'Controleer bedrijfsnaam en KVK-nummer'}[c.verified]))+
+ (owner()?card('Bedrijfsprofiel',form('profile',input('Bedrijfsnaam','name','text',c.name)+input('Certificaten, gescheiden door komma’s','certs','text',c.certs,'')+tick('Beschikbaar voor nieuwe aanvragen','available','on',c.available),'Opslaan'))+
+ card('Medewerkers',S.team.map(m=>line(esc(m.name)+'<small>'+esc(m.email)+'</small>',m.role==='owner'?tag('Eigenaar'):btn('toggleUser',m.id,m.active?'Blokkeren':'Herstellen'))).join('')+form('team',input('Naam','name')+input('E-mail','email','email'),'Medewerker uitnodigen')):'')+
+ card('Tweestapsverificatie',(S.twofactor?'Voer je huidige code in om uit te schakelen.':'<p>Voeg deze sleutel handmatig toe aan je authenticator-app (tijdgebonden).</p><code>'+key+'</code>')+form('otp',input('Zescijferige code','code')+'<input type="hidden" name="key" value="'+(S.twofactor?'':key)+'">',S.twofactor?'Uitschakelen':'Inschakelen'))+btn('logout','','Uitloggen')
+}
+function admin(){
+ const a=S.admin;
+ return head('Platformbeheer','Alleen voor beheerders')+stats(['Bedrijven','Aanvragen','Offertes','Orders'].map((k,i)=>[k,a.counts[i]]).concat([['Orderwaarde',eur(a.volume)],['Zonder match',a.unmatched],['E-mailwachtrij',a.queue]]))+
+ performance(a.commercial,true)+card('Bedrijven',a.companies.map(c=>line(esc(c.name)+' · '+c.kvk,c.id===S.company.id?'':btn('toggleCompany',c.id,c.active?'Blokkeren':'Herstellen','Toegang wijzigen?'))).join(''))+card('Activiteiten',a.events.map(e=>line(esc(e.action),date(e.created))).join(''))
+}
+function render(){
+ if(!S){gate();return}
+ let p=route(),r=S.requests.find(v=>v.id===p);
+ const screens={nieuw:create,bedrijf:company,machines,flex:calendar,bibliotheek:library,berichten:inbox};
+ if(S.admin)screens.beheer=admin;
+ const active=r?r.own?'aanvragen':'werk':p;
+ const nav=menu.map(([k,t,d])=>`<a href="#${k}" class="${active===k?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('');
+ const screen=r?detail(r):Object.hasOwn(screens,p)?screens[p]():overview(p);
+ root.innerHTML=`<aside class="rail">${logo}<nav>${nav}${S.admin?link('beheer','Platformbeheer'):''}</nav><footer><b>${esc(S.company.name)}</b><small>${esc(S.user.email)}</small><a href="./">Naar NMU</a></footer></aside>
+ <div class="page"><div class="inner"><div class="row spread bar"><div class="pilot"><strong>Pilot · fictieve gegevens</strong><small>Alleen bekijken. Wijzigingen worden niet opgeslagen of verzonden.</small><div class="row"><a class="${maker?'':'chosen'}" href="?inkoper#overzicht">Inkoper</a><a class="${maker?'chosen':''}" href="?fabrikant#werk">Fabrikant</a><a href="./#mijn-nmu">Offertevoorbeeld</a></div></div><div class="row">${link('berichten','Meldingen ('+S.notices.filter(n=>!n.seen).length+')')}${link('nieuw','+ Nieuwe aanvraag','btn primary')}</div></div>${screen}</div></div>`;
+ $('.rail nav a.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ document.title=($('h1')?.textContent||'Overzicht')+' · Mijn NMU';
+ root.querySelectorAll('input[type=file],input[type=password],input[type=email]').forEach(x=>x.disabled=true);
+ root.querySelectorAll('a[href^="/api/"]').forEach(x=>{x.removeAttribute('href');x.textContent+=' (voorbeeld)'});
+ calculate()
+}
+function calculate(){
+ let pr=$('#price');if(!pr)return;
+ const f=pr.closest('form'),d=Object.fromEntries(new FormData(f)),r=S.requests.find(x=>x.id===route());
+ let pct=Number(d.discount),gross=100000;
+ if(f.dataset.action==='bid'){
+  pct=(r.options.find(x=>x.flexid===d.capacity)?.discount||0)/100;
+  gross=cents(d.shipping)+cents(d.setup)+total(r.parts,p=>p.qty*cents(d[p.id]))
+ }
+ let saving=Math.round(gross*Math.round(pct*100)/10000);
+ pr.textContent=(r?'Orderprijs ':'Rekenvoorbeeld ')+eur(gross)+' · Korting '+eur(saving)+' · Totaal '+eur(gross-saving)+' excl. btw'
+}
+const cents=n=>Math.round(Number(n)*100);
+async function files(f){
+ let arr=[];
+ for(const file of f.files){
+  if(file.size>10485760)throw Error('Maximaal 10 MB per bestand.');
+  const url=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)});
+  arr.push({ext:file.name.split('.').pop().toLowerCase(),data:url.split(',')[1]})
+ }
+ return arr
+}
+function dimensions(d){d.z=d.tech==='CNC draaien'?1:cents(d.z);return d}
+async function submit(f){
+ const a=f.dataset.action,fd=new FormData(f),d=Object.fromEntries(fd);
+ d.id=f.dataset.id;
+ if(a==='activate')[d.purpose,d.token]=route().split('/');
+ for(const k of ['terms','available','nda'])if(k in d)d[k]=true;
+ if(['machine','updateMachine'].includes(a)){d.attrs=attrData(f,true);d.materials=fd.getAll('materials');dimensions(d)}
+ if(a==='new'){
+   if([...f.querySelectorAll('[type=file]')].flatMap(x=>[...x.files]).reduce((n,x)=>n+x.size,0)>20971520)throw Error('Maximaal 20 MB samen.');
+   d.parts=[];
+   for(const set of f.querySelectorAll('.part')){
+    const item=Object.fromEntries([...set.querySelectorAll('input,select')].map(e=>[e.name,e.value]));
+    item.attrs=attrData(set,false);
+    item.reuse=[...set.querySelectorAll('input[name=reuse]:checked')].map(e=>e.value);
+    item.files=await files(set.querySelector('[type=file]'));
+    d.parts.push(dimensions(item))
+   }
+   for(const k of Object.keys(d.parts[0]))delete d[k]
+ }
+ if(['capacity','editFlex'].includes(a))d.discount=cents(d.discount);
+ if(a==='send')d.invites=fd.getAll('invites');
+ if(a==='bid'){
+  d.version=Number(d.version);const r=S.requests.find(x=>x.id===route());d.units={};
+  for(const p of r.parts)d.units[p.id]=cents(d[p.id]);
+  d.shipping=cents(d.shipping);d.setup=cents(d.setup)
+ }
+ await act(a,d)
+}
+async function act(a,d){
+ const result=await api(a,d);
+ if(['new','capacity'].includes(a))prefill={};
+ if(['logout','activate','register','forgot'].includes(a)){
+  S=null;history.replaceState(null,'','/app#login');render();if(result.message)toast(result.message);return
+ }
+ S=await api('state');
+ if(a==='message')jump=d.id;
+ let next=a==='new'?result.id:a==='decline'?'werk':a==='login'&&!['nieuw','flex'].includes(route())?'overzicht':route();
+ history.replaceState(null,'',(['new','capacity'].includes(a)?'/app':'')+'#'+next);render();reveal();toast(a==='login'?'Ingelogd':'Opgeslagen');
+ if(['new','login','send','award'].includes(a))window.scrollTo(0,0)
+}
+async function run(b,fn){if(b)b.disabled=true;try{await fn()}catch(err){toast(err.message,true)}finally{if(b)b.disabled=false}}
+root.onsubmit=e=>{e.preventDefault();toast(pilotMessage)};
+function reveal(){
+ if(jump){document.getElementById('thread-'+jump)?.scrollIntoView({block:'start'});jump=''}
+}
+function filterParts(){
+ const q=$('[name=search]').value.toLowerCase(),t=$('[name=filter]').value;
+ let count=0;
+ for(const box of root.querySelectorAll('.libraryItem')){
+  box.hidden=!!((t&&box.dataset.tech!==t)||!box.textContent.toLowerCase().includes(q));
+  if(!box.hidden)count++
+ }
+ $('#noItems').hidden=count>0;
+}
+root.oninput=e=>{if(e.target.name==='search')filterParts();calculate()};
+root.onchange=e=>{
+ const x=e.target,f=x.form;
+ if(x.name==='sort'){sort=x.value;render()}
+ if(x.name==='filter')filterParts();
+ if(x.name==='tech'){
+  const group=x.closest('.part')||f;
+  group.querySelector('[data-spec]').innerHTML=specFields(x.value,{},!x.closest('.part'))
+ }
+ if(x.name==='capacity'){
+  const selected=S.requests.find(r=>r.id===route()).options.find(o=>o.flexid===x.value);
+  const a=f.elements.hours;
+  $('#hourField').hidden=a.disabled=!selected;
+  if(selected){a.max=selected.hours;a.required=true;a.value=Math.min(Number(a.value)||1,selected.hours)}
+  calculate()
+ }
+ if(x.name==='files'){
+   const warn=x.closest('.part').querySelector('.warning');
+   const name=S.company.name.toLowerCase();
+   warn.hidden=![...x.files].some(file=>file.name.toLowerCase().includes(name)||/@|www[.]|[.]nl\b|[.]com\b/i.test(file.name));
+   warn.textContent='Mogelijk herkenbare bedrijfsgegevens in de bestandsnaam. Controleer ook het bestand zelf. NMU gebruikt een neutrale downloadnaam.'
+ }
+};
+root.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do){toast(pilotMessage);return}
+ if(b.dataset.do==='award'){b.dataset.version=S.requests.find(r=>r.id===route()).offers.find(i=>i.id===b.dataset.id).bid.version}
+ if(b.dataset.do&&(!b.dataset.ask||confirm(b.dataset.ask)))run(b,()=>act(b.dataset.do,{id:b.dataset.id,version:Number(b.dataset.version||1)}));
+ if(b.hasAttribute('data-add'))$('#parts').insertAdjacentHTML('beforeend',part());
+ if(b.hasAttribute('data-remove')&&$('#parts').children.length>1)b.closest('fieldset').remove();
+ if(b.dataset.jump){jump=b.dataset.jump;reveal()}
+ if(b.dataset.open){jump=b.dataset.threadId;location.hash=b.dataset.open}
+ if(b.dataset.week){
+   const f=S.calendar.find(x=>x.machine===b.dataset.machine&&x.week===b.dataset.week);
+   if(f){const box=$('#week-'+f.id);box.open=true;box.scrollIntoView({block:'center'})}
+   else{const form=$('form[data-action=capacity]');form.elements.machine.value=b.dataset.machine;form.elements.week.value=b.dataset.week;form.elements.hours.focus();form.scrollIntoView({block:'center'})}
+ }
+ if(b.dataset.repeat){pending=b.dataset.repeat;location.hash='nieuw'}
+};
+async function load(){
+ try{S=await api('state')}catch(err){S=null;if(!err.message.includes('Log opnieuw'))toast(err.message,true)}
+ render();window.scrollTo(0,0);reveal()
+}
+window.onhashchange=load;load();</script></body></html>
