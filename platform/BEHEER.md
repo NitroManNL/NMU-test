@@ -48,3 +48,13 @@ Gebruik vanuit platform op de branch platform-pilot de opdracht `python build_pa
 Controleer de bron op uitsluitend fictieve gegevens, afwezigheid van tokens en afwezigheid van API-verzoeken. De drie rollen zitten samen in de openbare HTML. Hun onderlinge afscherming is daar alleen visueel. Gebruikers kunnen lokaal een STL of CSV bekijken. Gebruik nooit echte klantbestanden in de oefenomgeving.
 
 De besloten server verwerkt bij het starten en iedere vijftien minuten ook optionele weekoverzichten en meldingen over passende capaciteit. Weekoverzichten worden per bedrijf per ISO-week voorbereid en geven een momentopname plus handelscijfers over dertig dagen. Een externe verzender is niet geactiveerd. Behandel technische vragen in Platformbeheer. De downloadteller is uitsluitend een indicatie voor controle.
+
+## Tijdelijke PostgreSQL-proef na Pilot 003
+
+Voer vanuit platform op een eigen testhost met Python 3.12 en Docker Compose met ondersteuning voor inline configs de opdracht `python staging.py` uit. Gebruik een lokale Docker-engine. De eerste build haalt containerimages en Python-pakketten op. Er is geen externe account- of mailkoppeling nodig.
+
+- Elke uitvoering krijgt een eigen projectnaam, tijdelijke sleutels en een PostgreSQL 16-database in geheugen. De applicatie gebruikt een afzonderlijke rol zonder superuserrechten. De database heeft geen gepubliceerde poort.
+- De tests van test_pilot.py krijgen elk een nieuw schema. De applicatie start alleen na succesvolle tests. De HTTP-proef controleert de pagina, toegang zonder sessie en het weigeren van een schrijfactie zonder geldige origin.
+- Met `python staging.py --serve` blijft de sessie daarna tijdelijk beschikbaar via [Mijn NMU](http://127.0.0.1:8123/app) op de Docker-host. Gebruik alleen fictieve gegevens. Registreer een testbedrijf en typ `post` in de terminal voor de activatielink. Deel deze uitvoer niet. Er gaat geen externe e-mail uit.
+- Typ `stop` of gebruik Ctrl+C. Bij normaal afsluiten verwijdert de runner alleen de containers, netwerken en volumes van het unieke testproject. Na een harde onderbreking kun je de afgedrukte projectnaam opzoeken met `docker compose ls -a`. De tijdelijke database verdwijnt ook bij het stoppen van de databasecontainer. Gebruik deze omgeving dus nooit als permanente opslag.
+- De lokale configuratietests simuleren een mislukte testrun. De containerbuild en echte PostgreSQL-proef moeten nog op een Docker-host worden bevestigd.
