@@ -15,13 +15,14 @@ def seed():
         monday=today()+timedelta(days=7-today().weekday())
         deadline=(monday+timedelta(days=10)).isoformat()
         for u in users[1:3]:
+            s.sql('INSERT INTO workshops VALUES(?,?,?,?,?,?)',u['company'],'Hengelo' if u==users[1] else 'Breda',1,4 if u==users[1] else 8,1,1)
             for n,t in enumerate(TECH):
                 machine=change(s,u,'machine',dict(tech=t,materials=METALS[:4],x=3000,y=1500,z=1000,minimum=1,maximum=500,attrs=[{'axes':5,'tol':10,'rough':0.8,'finish':['Anodiseren']},{'bar':80,'thread':['Metrisch']},{'deburr':['Vereist'],'quality':['Fijn','Standaard']},{'length':2500,'radius':1,'bends':8,'coat':['Poedercoating']}][n],name=['Freesbank','Draaibank','Vlakbedlaser','Kantbank'][n]))
                 change(s,u,'capacity',dict(machine=machine,week=monday.isoformat(),hours=16+n*2,repeat=n+2,discount=1000))
         for n,t in enumerate(TECH):
             title=['Lagerhuis','Flensbus','Montageplaat','Gezette beugel'][n]
-            part=dict(item=title,tech=t,material='Staal',qty=100,x=180,y=100,z=200,revision='B')
-            rid=change(s,users[0],'new',dict(title=title,planning='Flex',deadline=deadline,parts=[part],nda=n==3))
+            part=dict(article='NM-20'+str(n),item=title,tech=t,material='Staal',qty=100,x=180,y=100,z=200,revision='B')
+            rid=change(s,users[0],'new',dict(title=title,folder='Machinebouw' if n<2 else 'Frames',planning='Flex',deadline=deadline,parts=[part],nda=n==3))
             if n==0:continue
             i=s.many('SELECT * FROM invitations WHERE request=?',rid)
             change(s,users[0],'send',dict(id=rid,invites=[v['id'] for v in i]))
@@ -30,8 +31,9 @@ def seed():
             for u in users[1:3]:
                 inv=next(v for v in i if v['supplier']==u['company'])
                 cap=flex_for(s,u['company'],s.get('requests',rid),parts_for(s,{'id':rid}))[0]
-                change(s,u,'bid',dict(id=inv['id'],units={p['id']:1000 if u==users[1] else 1200},setup=10000,shipping=2000,delivery=deadline,valid=monday.isoformat(),capacity=cap['flexid'],hours=6))
+                change(s,u,'bid',dict(id=inv['id'],extras={p['id']:dict(tiers={'10':1650,'50':1320,'100':1000,'500':870} if u==users[1] else {'10':1700,'50':1400,'100':1200,'500':850},alternative='Aluminium' if u==users[1] else '')},units={p['id']:1000 if u==users[1] else 1200},setup=10000,shipping=2000,delivery=deadline,valid=monday.isoformat(),capacity=cap['flexid'],hours=6))
             if n==1:change(s,users[0],'award',dict(id=i[0]['id']))
+        change(s,users[1],'support',dict(topic='Bestanden',body='Welke bestanden kan ik in de 3D-weergave bekijken?'))
         # Historische oefenorders vullen prijs- en activiteitengrafieken vanuit dezelfde tabellen.
         for n,age in enumerate([28,23,21,17,14,9,8,6,4]):
             created=now()-age*86400
