@@ -18,7 +18,7 @@ Activeer op Windows met `.venv\Scripts\Activate.ps1`. Laat sample.py weg voor ee
 - [Applicatie](http://127.0.0.1:8123/app). Voor een nieuw bedrijf moet de testgebruiker de lokale activatielink openen.
 - `python server.py mail` toont de lokale wachtrij inclusief persoonlijke links. Deel de uitvoer niet. De geldigheidsduur van activatie en herstel is 30 minuten.
 - `python server.py admin adres@example.invalid` wijzigt de rol van een bestaand geverifieerd testaccount. Reserveer een apart bedrijf voor deze rol. Gebruik bij voorkeur het meegeleverde beheeraccount.
-- `python server.py reminders` verwerkt uitnodigingen na 24 uur, offertes die morgen verlopen, naderende leveringen en verstreken Flex-weken. Het programma moet periodiek worden aangeroepen.
+- `python server.py reminders` verwerkt uitnodigingen na 24 uur, offertes die morgen verlopen, naderende leveringen en verstreken Flex-weken. De server voert dit onderhoud automatisch uit bij het opstarten en daarna elke vijftien minuten. De opdracht is ook bruikbaar voor een extra controle. De verwerking actualiseert suggesties en sluit verlopen aanvragen. De taak verstuurt geen externe e-mail.
 - `python backup.py /pad/buiten/repo/kopie.sqlite` maakt een nieuwe lokale kopie met integriteitscontrole. Voor een herstelproef kopieer je die naar een lege aparte NMU_DATA-map als pilot.sqlite. Start de server tegen deze map en vergelijk aantallen, downloads en openstaande orders. Versleutel back-ups en beperk toegang.
 
 ## Externe diensten voorbereiden
