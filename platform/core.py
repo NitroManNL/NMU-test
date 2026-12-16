@@ -39,7 +39,7 @@ def mailaddress(d):
 
 class Store:
     def __init__(self,conn,pg): self.conn,self.pg=conn,pg
-    def sql(self,q,*values): return self.conn.execute(q.replace('?','%s') if self.pg else q,values)
+    def sql(self,q,*values): return self.conn.execute(q.replace('%','%%').replace('?','%s') if self.pg else q,values)
     def many(self,q,*values): return [dict(r) for r in self.sql(q,*values)]
     def one(self,q,*values):
         r=self.sql(q,*values).fetchone()
