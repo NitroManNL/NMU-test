@@ -1,0 +1,38 @@
+# Mijn NMU · ontwikkelversie
+
+De applicatie staat in de branch **platform-pilot**. Gebruik uitsluitend verzonnen gegevens. De publieke GitHub Pages-site op main is zelfstandig en gebruikt deze database niet.
+
+[Voortgang, beslissingen en open werk](VOORTGANG.md) · [Draaiboek voor koppelingen en beheer](BEHEER.md)
+
+## Snel proberen
+
+Installeer Python 3.12 met venv en pip. Download de [hele branch](https://github.com/NitroManNL/NMU-test/archive/refs/heads/platform-pilot.zip), pak deze uit en open een terminal in de submap `platform`.
+
+- Windows gebruikt `py -3.12 start.py`
+- macOS en Linux gebruiken `python3.12 start.py`
+
+Het script installeert de afhankelijkheden in .venv, maakt een nieuwe oefendatabase en opent [Mijn NMU](http://127.0.0.1:8123/app). De terminal toont vier e-mailadressen en willekeurige wachtwoorden. Bewaar die alleen lokaal. Iedere start maakt een nieuwe map local/test-… aan. Stop met Ctrl+C. Gebruik voor dezelfde database de instructies in BEHEER.md.
+
+## Eerste rondgang
+
+1. Open met het inkoopaccount de aanvraag Montageplaat. Bekijk de twee offertes, bewaar er één en vergelijk prijs en datum.
+2. Open in een apart browserprofiel het fabrieksaccount. Bevestig de geheimhouding bij Gezette beugel. Stuur de inkoper een bericht en vul een offerte in. Bij Flex mag de geldigheidsdatum niet later zijn dan de start van de productieweek.
+3. Vernieuw de pagina van de inkoper, kies een offerte en controleer de contactgegevens. Start als fabrikant de productie en bevestig verzending. Bevestig als inkoper de ontvangst en geef een beoordeling.
+4. Bekijk onder Onderdelen de prijzen per revisie en maak een herhaalaanvraag. Bestanden moeten opnieuw worden toegevoegd.
+5. Meld aan als beheerder om totalen, blokkeringen en activiteit te bekijken. De beheerder krijgt via het dashboard geen toegang tot tekeningen en offertes van andere bedrijven.
+
+Verschillende tabs van dezelfde browser delen de inlogcookie. Gebruik verschillende browserprofielen of log tussendoor uit. Meldingen vernieuwen bij navigeren of herladen.
+
+## Opbouw
+
+| Bestand | Verantwoordelijkheid |
+| --- | --- |
+| core.py | Database, accounts, sessies, wachtwoorden, TOTP en postbus |
+| schema.sql | Relationeel schema met bedrijf, aanvraag, onderdelen, offertes, orders en auditlog |
+| market.py | Autorisatie, matching, Flex, offertes, berichten en orderstatus |
+| server.py | FastAPI, publieke site, applicatie, bestandsdownloads en onderhoudscommando's |
+| app.html, app.css, app.js | Nederlandstalige gebruikersomgeving zonder externe scripts |
+| sample.py, test_pilot.py | Fictieve pilot en geïsoleerde integratietests |
+| backup.py | Lokale SQLite-kopie met integriteitscontrole |
+
+Voer in een geactiveerde virtuele omgeving `python -m unittest -v` uit vanuit platform. Gebruik geen ingestelde NMU_DATABASE_URL voor deze tests.
