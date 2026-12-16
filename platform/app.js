@@ -127,7 +127,7 @@ function detail(r){
 }
 function company(){
  const c=S.company,key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
- return head(c.name,'KVK '+c.kvk+' · KVK-controle nog niet gekoppeld')+
+ return head(c.name,'KVK '+c.kvk+' · '+({'0':'KVK-controle open','1':'Naam en nummer komen overeen','-1':'Controleer bedrijfsnaam en KVK-nummer'}[c.verified]))+
  (owner()?card('Bedrijfsprofiel',form('profile',input('Bedrijfsnaam','name','text',c.name)+input('Certificaten, gescheiden door komma’s','certs','text',c.certs,'')+tick('Beschikbaar voor nieuwe aanvragen','available','on',c.available),'Opslaan'))+
  card('Medewerkers',S.team.map(m=>line(esc(m.name)+'<small>'+esc(m.email)+'</small>',m.role==='owner'?tag('Eigenaar'):btn('toggleUser',m.id,m.active?'Blokkeren':'Herstellen'))).join('')+form('team',input('Naam','name')+input('E-mail','email','email'),'Medewerker uitnodigen')):'')+
  card('Tweestapsverificatie',(S.twofactor?'Voer je huidige code in om uit te schakelen.':'<p>Voeg deze sleutel handmatig toe aan je authenticator-app (tijdgebonden).</p><code>'+key+'</code>')+form('otp',input('Zescijferige code','code')+'<input type="hidden" name="key" value="'+(S.twofactor?'':key)+'">',S.twofactor?'Uitschakelen':'Inschakelen'))+btn('logout','','Uitloggen')
