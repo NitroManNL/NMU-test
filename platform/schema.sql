@@ -72,3 +72,8 @@ CREATE INDEX IF NOT EXISTS request_owner ON requests(buyer);
 CREATE INDEX IF NOT EXISTS notice_owner ON notifications(person,created);
 CREATE INDEX IF NOT EXISTS thread ON messages(invitation,created);
 CREATE INDEX IF NOT EXISTS part_request ON parts(request);
+
+CREATE TABLE IF NOT EXISTS bookmarks(
+ company TEXT NOT NULL REFERENCES companies, bid TEXT NOT NULL REFERENCES bids,
+ PRIMARY KEY(company,bid)
+);
