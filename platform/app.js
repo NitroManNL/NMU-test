@@ -56,13 +56,132 @@ const total=(list,fn)=>list.reduce((v,r)=>v+fn(r),0);
 function rows(rs){
  return rs.map(r=>line(link(r.id,r.title)+'<small>'+esc(unique(r.parts.map(p=>p.tech)).join(' · '))+' · '+esc(r.deadline)+'</small>',tag(status[r.order?.state||r.state],!!r.order)+ (r.order?money(won(r).total):tag(r.offers.filter(i=>i.bid).length+' offertes')))).join('')||empty('Hier verschijnen je aanvragen zodra je aan de slag gaat.')
 }
+const disclosure=(label,inside,open=false)=>'<details '+(open?'open':'')+'><summary>'+esc(label)+'</summary>'+inside+'</details>';
+const ratio=n=>n==null?'Nog geen gegevens':n+'%';
+function setupSteps(){
+ const c=S.company,w=S.workshop;
+ const steps=[
+ ['Bedrijfsgegevens',c.name&&c.kvk,'bedrijf'],
+ ['Productielocatie en doorlooptijd',w.town&&w.lead,'bedrijf'],
+ ['Machinepark',S.machines.length,'machines'],
+ ['Materiaal en technische kenmerken',S.machines.some(m=>m.materials&&Object.keys(m.attrs).length),'machines'],
+ ['Certificaten, indien van toepassing',c.certs,'bedrijf'],
+ ['Vrije uren aanbieden, optioneel',S.calendar.some(f=>f.state==='open'&&f.week>=S.today),'flex'],
+ ['Beschikbaar voor aanvragen',c.available&&S.machines.length,'bedrijf']
+ ];
+ const pct=Math.round(100*steps.filter(x=>x[1]).length/steps.length);
+ return card('Aan de slag als fabrikant','<div class="row"><progress value="'+pct+'" max="100"></progress><b>'+pct+'% ingevuld</b></div><p>Ook optionele gegevens tellen mee. Je kunt zonder certificaat of Flex-aanbod werken.</p>'+disclosure('Bekijk de zeven stappen',steps.map(([t,ok,k],j)=>line((j+1)+'. '+t,ok?tag('Ingevuld',true):link(k,'Invullen →'))).join(''),!S.machines.length))
+}
+function qualityInfo(q){
+ return line('Beantwoord',ratio(q.answered)+' · '+q.sample+' uitnodigingen')+line('Eerste reactie',q.response==null?'Nog geen gegevens':q.response+' uur')+line('Ingetrokken offertes',q.withdrawn)+'<small>Antwoorden zijn offertes of afwijzingen. Open uitnodigingen tellen na 48 uur mee. Deze cijfers beïnvloeden de matchscore niet.</small>'
+}
+function helpDesk(items,admin=false){
+ return card(admin?'Open technische vragen':'Technische ondersteuning',items.map(t=>disclosure(t.topic+' · '+date(t.created)+(t.answer?' · beantwoord':''),'<p>'+esc(t.body)+'</p>'+(admin?form('resolve',input('Antwoord','answer'),'Antwoorden en sluiten',t.id):esc(t.answer||'In behandeling')))).join('')+(admin?(items.length?'':'Geen open vragen.'):'<p>Voor technische problemen. Laat wachtwoorden en klantgegevens weg.</p>'+form('support',select('Onderwerp','topic',['Bestanden','Technische storing','Toegang','Anders'])+input('Wat gaat er mis?','body'),'Vraag versturen')))
+}
+function adminMetrics(a){
+ const m=a.metrics;
+ return card('Aandacht nodig',line('Technische vragen',String(a.support.length))+line('Geen offerte na 48 uur',m.stale)+line('Leverdatum voorbij zonder ontvangst',m.late)+line('E-mails ouder dan 24 uur in wachtrij',m.backlog)+line('Bedrijven met ≥ 30 downloads in één uur',m.signals.length)+m.signals.map(x=>line(esc(a.companies.find(c=>c.id===x.company)?.name),x.n+' downloads · controleer activiteit')).join('')+'<small>Een signaal is geen bewijs van misbruik. Een account wordt nooit automatisch geblokkeerd.</small>')+
+ stats([['Actieve fabrikanten',m.active],['Onvolledige productieprofielen',m.incomplete],['Geblokkeerd',m.blocked],['Gesloten voorbij deadline',m.expired],['Terugkerende inkopers',m.repeat],['Gemiddelde order',a.counts[3]?eur(a.volume/a.counts[3]):'–']])+helpDesk(a.support,true)
+}
+function matchLabel(i){
+ const m=i.match;
+ return m.score+'% match · '+(m.speed?m.lead+' dagen doorlooptijd':'leverdatum te bevestigen')+(m.domestic?' · NL verklaard':'')+(m.preference==='preferred'?' · voorkeur':'')
+}
+function extrasForm(p,b){
+ const ex=b?.extras?.[p.id],tiers=ex?.tiers||{};
+ return '<div class="wide">'+disclosure('Staffels en materiaal · '+p.item,'<p>Indicaties exclusief instellen, transport en korting. Alleen de aangevraagde hoeveelheid en materiaalsoort gelden bij gunning.</p><div class="fields">'+[10,50,100,500].map(q=>input('Per stuk bij '+q+' stuks (€)','tier_'+p.id+'_'+q,'number',tiers[q]?tiers[q]/100:'','step="0.01" min="0.01"')).join('')+select('Materiaalvoorstel','alt_'+p.id,[['','Geen alternatief'],...S.metals.filter(x=>x!==p.material)],ex?.alternative)+'</div>')+'</div>'
+}
+function priceBreaks(r,b){
+ return r.parts.map(p=>{
+  const x=b.extras?.[p.id];
+  if(!x)return '';
+  return Object.entries(x.tiers).map(([q,v])=>line(esc(p.item)+' · '+q+' stuks',eur(v)+' / st.')).join('')+(x.alternative?line('Materiaalvoorstel · '+esc(p.item),esc(x.alternative)):'')
+ }).join('')
+}
+function printQuote(r,i){
+ const b=i.bid,doc=document.createElement('article');
+ doc.id='quotePrint';
+ doc.innerHTML='<header><b>NMU &nbsp; / &nbsp; OFFERTE</b><p>'+esc(r.title)+' · versie '+b.version+' · '+date(b.created)+'</p></header><h2>Fabrikant '+esc(i.alias)+'</h2><p>Geldig t/m '+b.valid+' · levering '+b.delivery+'</p>'+
+ r.parts.map(p=>line(esc(p.item)+' · rev. '+esc(p.revision)+' · '+esc(p.material)+' · '+size(p)+'<small>'+p.qty+' × '+eur(b.units[p.id])+'</small>',eur(p.qty*b.units[p.id]))).join('')+
+ line('Instellen',eur(b.setup))+line('Transport',eur(b.shipping))+line('Flex-korting',eur(b.saving))+line('<b>Totaal excl. btw</b>',money(b.total))+'<p>'+esc(b.conditions)+'</p>'+(priceBreaks(r,b)?'<h3>Indicaties buiten de offerte</h3>'+priceBreaks(r,b):'')+'<p>Pilot · uitsluitend voorbeeldgegevens</p>';
+ document.querySelector('#quotePrint')?.remove();document.body.append(doc);window.onafterprint=()=>doc.remove();window.print()
+}
+function viewer(){
+ return disclosure('3D-model bekijken · STL','<p>Kies een lokaal STL-bestand of probeer het voorbeeld. Het model blijft in deze browser. Sleep om te draaien.</p><div class="row"><input aria-label="STL-model" id="stl" type="file" accept=".stl"><button type="button" data-model>Voorbeeld laden</button></div><canvas hidden id="model" width="800" height="460"></canvas><div id="modelTools" hidden>'+input('Zoom','zoom','range',100,'min="40" max="200"')+'<small id="modelStatus"></small></div>')
+}
+function triangles(buffer){
+ const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0,points=[];
+ if(n&&84+50*n===buffer.byteLength){
+  if(n>50000)throw Error('Gebruik een STL met maximaal 50.000 driehoeken.');
+  for(let i=0;i<n;i++)for(let j=0;j<3;j++)points.push([0,4,8].map(k=>view.getFloat32(96+50*i+12*j+k,true)))
+ }else{
+  const text=new TextDecoder().decode(buffer);
+  for(const v of text.matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){
+   points.push(v.slice(1).map(Number));if(points.length>150000)throw Error('Te veel driehoeken.')
+  }
+ }
+ if(!points.length||points.length%3||points.some(p=>p.some(v=>!Number.isFinite(v)||Math.abs(v)>1e12)))throw Error('Geen geldig STL-model.');
+ return points
+}
+function showModel(points){
+ const el=$('#model'),ctx=el.getContext('2d');
+ const min=[Infinity,Infinity,Infinity],max=min.map(v=>-v);
+ for(const p of points)p.forEach((v,j)=>{min[j]=Math.min(v,min[j]);max[j]=Math.max(v,max[j])});
+ const spans=max.map((v,j)=>v-min[j]),scale=340/Math.max(...spans);
+ if(!Number.isFinite(scale))throw Error('Geen volume gevonden.');
+ const mesh=points.map(p=>p.map((v,j)=>(v-min[j]-spans[j]/2)*scale));
+ let a=.6,b=.86,zoom=1,frame;
+ el.hidden=$('#modelTools').hidden=false;
+ $('#modelStatus').textContent=points.length/3+' driehoeken · '+spans.map(v=>+v.toFixed(2)).join(' × ')+' modeleenheden';
+ function draw(){
+  const X=Math.cos(a),Y=Math.sin(a),U=Math.cos(b),V=Math.sin(b);
+  const pts=mesh.map(([x,y,z])=>[(x*X-y*Y)*zoom+400,230-((x*Y+y*X)*U+z*V)*zoom,z*U-(x*Y+y*X)*V]);
+  const faces=[];
+  for(let j=0;j<pts.length;j+=3){
+   const [p,q,r]=[pts[j],pts[j+1],pts[j+2]],u=q.map((v,k)=>v-p[k]),v=r.map((w,k)=>w-p[k]);
+   const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+   faces.push([p[2]+q[2]+r[2],p,q,r,Math.abs((nx*.28+ny*.6+nz*.72)/(Math.hypot(nx,ny,nz)||1))])
+  }
+  ctx.clearRect(0,0,800,460);
+  for(const [,p,q,r,light] of faces.sort((u,v)=>u[0]-v[0])){
+   ctx.fillStyle=ctx.strokeStyle='hsl(249,60%,'+(34+light*40)+'%)';
+   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.closePath();ctx.fill();ctx.stroke()
+  }
+ }
+ function update(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+ const slider=$('[name=zoom]');slider.value=100;slider.oninput=()=>{zoom=slider.value/100;update()};
+ el.onpointerdown=e=>el.setPointerCapture(e.pointerId);
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)){a+=e.movementX*.01;b+=e.movementY*.01;update()}};
+ draw()
+}
+function ring(){
+ const result=[],v=(i,r,z)=>[r*Math.cos(i*Math.PI/32),r*Math.sin(i*Math.PI/32),z];
+ for(let i=0;i<64;i++){
+  const loop=j=>[v(j,40,0),v(j,40,8),v(j,24,8),v(j,24,24),v(j,14,24),v(j,14,0)];
+  const p=loop(i),q=loop(i+1);
+  for(let k=0;k<6;k++){let l=(k+1)%6;result.push(p[k],q[k],p[l],p[l],q[k],q[l])}
+ }
+ showModel(result)
+}
+async function loadList(file){
+ if(!file||file.size>100000)throw Error('Kies een CSV van maximaal 100 kB.');
+ const [header,...lines]=(await file.text()).trim().split(/\r?\n/);
+ if(header.trim()!=='artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z'||!lines.length||lines.length>30)throw Error('Controleer de kolomkop en gebruik 1–30 regels.');
+ const rows=lines.map((l,i)=>{
+  const [article,item,revision,n,tech,material,x,y,z,...extra]=l.split(';').map(v=>v.trim());
+  if(extra.length||!item||!revision||!S.tech.includes(tech)||!S.metals.includes(material)||![+x,+y,+n].every(v=>Number.isSafeInteger(v)&&v>0)||!(Number(z)>0&&Number.isFinite(+z)))throw Error('Controleer regel '+(i+2)+'.');
+  return part({article,item,revision,qty:+n,tech,material,x:+x,y:+y,z:cents(z),attrs:{}})
+ });
+ if(confirm('Huidige onderdeelregels vervangen door '+rows.length+' CSV-regels?'))$('#parts').innerHTML=rows.join('')
+}
+
 function overview(page){
  const all=S.requests,buys=all.filter(own),jobs=all.filter(seller),orders=all.filter(ordered),income=total(jobs.filter(ordered),r=>won(r).total);
  if(page==='aanvragen')return head('Uitbesteden','Kies een aanvraag om fabrikanten uit te nodigen en offertes te vergelijken.')+card('Mijn aanvragen',rows(buys))+card('Bewaarde offertes',buys.flatMap(r=>r.offers.filter(i=>i.bid?.saved).map(i=>line(link(r.id,r.title+' · Fabrikant '+i.alias),money(i.bid.total)))).join('')||empty('Bewaar een offerte bij het vergelijken.'));
- if(page==='werk')return head('Werk vinden','Je ontvangt uitnodigingen voor bewerkingen die bij je machines passen.')+performance(S.commercial)+card('Uitnodigingen en offertes',rows(jobs))+link('machines','Machinepark beheren →','btn');
+ if(page==='werk')return head('Werk vinden','Je ontvangt uitnodigingen voor bewerkingen die bij je machines passen.')+performance(S.commercial)+card('Reacties en kwaliteit',qualityInfo(S.quality))+card('Uitnodigingen en offertes',rows(jobs))+link('machines','Machinepark beheren →','btn');
  if(page==='orders')return head('Opdrachten','Volg productie, verzending en ontvangst.')+card('Uitbesteed',rows(orders.filter(own)))+card('Aangenomen',rows(orders.filter(seller)));
  return head('Welkom, '+S.user.name.split(' ')[0],S.company.name+' · '+new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))+stats([['Open aanvragen',buys.filter(r=>r.state==='open').length],['Uitnodigingen',jobs.filter(r=>!r.offers[0].bid).length],['Opdrachten',orders.length],['Werk aangenomen',eur(income)],['Flex-korting ontvangen',eur(total(orders.filter(own),r=>won(r).saving))]])+
- chartHome()+'<div class="cols">'+card('Werk uitbesteden',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'))+card('Werk vinden',S.machines.length?rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'):empty('Voeg een machine toe om in beeld te komen bij passende aanvragen.')+link('machines','Machine toevoegen →'))+'</div>'+card('Recente berichten',notices(4))
+ (S.machines.length||!owner()?'':disclosure('Wil je ook produceren?',setupSteps()))+chartHome()+'<div class="cols">'+card('Werk uitbesteden',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'))+card('Werk vinden',S.machines.length?rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'):empty('Voeg een machine toe om in beeld te komen bij passende aanvragen.')+link('machines','Machine toevoegen →'))+'</div>'+card('Recente berichten',notices(4))
 }
 function notices(max=100){return S.notices.slice(0,max).map(n=>line(link(n.target||'overzicht',n.subject)+'<small>'+esc(n.body)+'</small>',(n.seen?'':tag('Nieuw'))+esc(date(n.created)))).join('')||empty('Je hebt nog geen meldingen.')}
 const dayLabel=d=>d?d.slice(0,10).split('-').reverse().join('-'):'–';
@@ -125,7 +244,7 @@ function specText(p,machine=false){
 }
 function part(p={}){
  const reuse=(p.files||[]).map((f,i)=>tick('Bestaand bestand '+(i+1)+' (.'+f.ext+') opnieuw gebruiken','reuse',f.id)).join('');
- return '<fieldset class="part"><legend>Onderdeel</legend><div class="fields">'+input('Artikel of omschrijving','item','text',p.item)+input('Revisie','revision','text',p.revision||'A')+num('Aantal','qty',p.qty||1)+select('Materiaal','material',S.metals,p.material)+dims(p)+input('Legering en extra eisen','specs','text',p.specs,'maxlength="1200"')+input('Tekening of 3D-bestand','files','file','','multiple accept=".pdf,.step,.stp,.dxf,.dwg,.xlsx,.csv"')+'<small class="wide">STEP, DXF, DWG, PDF, CSV of XLSX · 10 MB per bestand. Controleer ook het titelblok en de metadata.</small>'+reuse+'<div class="wide warning" hidden></div></div><button type="button" data-remove>Regel verwijderen</button></fieldset>'
+ return '<fieldset class="part"><legend>Onderdeel</legend><div class="fields">'+input('Eigen artikelnummer · privé','article','text',p.article,'maxlength=60')+input('Artikel of omschrijving','item','text',p.item)+input('Revisie','revision','text',p.revision||'A')+num('Aantal','qty',p.qty||1)+select('Materiaal','material',S.metals,p.material)+dims(p)+input('Legering en extra eisen','specs','text',p.specs,'maxlength="1200"')+input('Tekening of 3D-bestand','files','file','','multiple accept=".pdf,.step,.stp,.dxf,.dwg,.xlsx,.csv,.stl"')+'<small class="wide">STL, STEP, DXF, DWG, PDF, CSV of XLSX · 10 MB per bestand. Controleer ook het titelblok en de metadata.</small>'+reuse+'<div class="wide warning" hidden></div></div><button type="button" data-remove>Regel verwijderen</button></fieldset>'
 }
 function machineForm(m={}){
  return form(m.id?'updateMachine':'machine',input('Interne machinenaam','name','text',m.name)+dims(m,true)+num('Min. serie','minimum',m.minimum||1)+num('Max. serie','maximum',m.maximum||500)+'<div class="wide row">'+S.metals.map(v=>tick(v,'materials',v,m.materials?.split(',').includes(v))).join('')+'</div>','Machine opslaan',m.id)
@@ -143,7 +262,7 @@ function calendar(){
  const title='Kies een cel om vrije uren te plannen of de week aan te passen. Je kunt op hetzelfde moment meerdere offertes indienen. Pas bij gunning worden de afgesproken uren geboekt.';
  const grid=S.machines.map(m=>'<tr><th>'+esc(m.name)+'<small>'+esc(m.tech)+'</small></th>'+weeks.map(w=>{
    const f=S.calendar.find(x=>x.week===w&&x.machine===m.id),open=f?.state==='open';
-   const cls=open?'free':f?.state==='booked'?'full':f?'off':'';
+   const cls=open?(f.remaining<f.hours?'partial':'free'):f?.state==='booked'?'full':f?'off':'';
    const txt=open?f.remaining+' u':f?status[f.state]:'＋';
    return '<td><button class="'+cls+'" data-week="'+w+'" data-machine="'+m.id+'" aria-label="'+esc(m.name)+' '+w+' '+txt+'" '+(owner()?'':'disabled')+'>'+txt+(open?'<small>'+f.discount/100+'% korting</small>':'')+'</button></td>'
  }).join('')+'</tr>').join('');
@@ -152,7 +271,7 @@ function calendar(){
  const planned=current.map(f=>'<details id="week-'+f.id+'"><summary>'+esc(f.name)+' · '+dayLabel(f.week)+' · '+(f.hours-f.remaining)+' / '+f.hours+' uur geboekt · '+status[f.state]+'</summary>'+
  (owner()?form('editFlex',num('Totaal uren','hours',f.hours,Math.max(1,f.hours-f.remaining),168)+num('Korting op nieuwe offertes (%)','discount',f.discount/100,0,30,0.01),'Aanpassen',f.id)+(f.state==='booked'?'':btn('toggleFlex',f.id,f.state==='open'?'Sluiten':'Heropenen')):'')+'</details>').join('');
  return head('NMU Flex','Vul vrije uren met opdrachten die flexibel gepland kunnen worden.')+stats([['Vrije uren',total(current.filter(f=>f.state==='open'),f=>f.remaining)],['Geboekte uren',total(current,f=>f.hours-f.remaining)],['Flex-orderwaarde · 30 dagen',eur(S.commercial.flex)]])+
- (S.machines.length?card('Planning per machine','<p>'+title+'</p>'+table):card('',link('machines','Voeg eerst een machine toe →')))+
+ (S.machines.length?card('Planning per machine','<p>'+title+'</p><div class="key8"><span>Vrij</span><span>Deels geboekt</span><span>Vol</span><span>Gesloten</span></div>'+table):card('',link('machines','Voeg eerst een machine toe →')))+
  (owner()&&machine?card('Vrije uren aanbieden',form('capacity',select('Machine','machine',S.machines.map(m=>[m.id,m.name+' · '+m.tech]),machine.id)+select('Productieweek vanaf','week',weeks.map(w=>[w,dayLabel(w)]),weeks[Number(prefill.offset)])+num('Uren per week','hours',prefill.hours||16,1,168)+num('Aantal opeenvolgende weken','repeat',1,1,12)+num('Korting op de order (%)','discount',prefill.discount||10,0,30,0.01)+'<div id="price" class="wide hint"></div>','Aanbod bewaren')):'')+
  card('Aangeboden weken',planned||empty('Nog geen uren gepland.'))
 }
@@ -164,7 +283,7 @@ function priceChart(points){
 function library(){
  const groups=new Map();
  for(const r of S.requests.filter(own))for(const p of r.parts){
-  const k=JSON.stringify([p.item.trim().toLowerCase(),p.tech,p.material]);
+  const k=JSON.stringify([p.article||'',p.item.trim().toLowerCase(),p.tech,p.material,r.folder||'']);
   if(!groups.has(k))groups.set(k,[]);
   groups.get(k).push({r,p})
  }
@@ -173,12 +292,12 @@ function library(){
   const revisions=g.map(({r,p})=>{
    for(const i of r.offers)if(i.bid)points.push({value:i.bid.units[p.id],created:i.bid.created,won:i.won,rev:p.revision,qty:p.qty});
    const files=p.files.map((f,n)=>'<a href="/api/file/'+f.id+'">Bestand '+(n+1)+' · '+f.ext.toUpperCase()+'</a>').join('');
-   return line('<b>Revisie '+esc(p.revision)+'</b> · '+p.qty+' stuks · '+workDate(r.created)+'<small>'+size(p)+' · '+esc(p.specs)+'</small>'+(r.contact?'<small>Fabrikant '+esc(r.contact.name)+'</small>':'')+files,link(r.id,'Aanvraag')+'<button data-repeat="'+p.id+'">Opnieuw aanvragen</button>')
+   return line('<b>Revisie '+esc(p.revision)+'</b> · '+p.qty+' stuks · '+workDate(r.created)+'<small>'+size(p)+' · '+esc(p.specs)+'</small>'+(r.contact?'<small>Fabrikant '+esc(r.contact.name)+' · '+reliability(r.offers.find(x=>x.won))+' op tijd</small>':'')+files,link(r.id,'Aanvraag')+'<button data-repeat="'+p.id+'">Opnieuw aanvragen</button>')
   }).join('');
-  return '<section class="card libraryItem" data-tech="'+esc(p.tech)+'"><div class="row spread"><h2>'+esc(p.item)+'</h2>'+tag(p.tech+' · '+p.material)+'</div>'+revisions+'<h3>Prijsontwikkeling</h3>'+priceChart(points.sort((a,b)=>a.created-b.created))+'</section>'
+  return '<section class="card libraryItem" data-folder="'+esc(g[0].r.folder)+'" data-tech="'+esc(p.tech)+'"><div class="row spread"><h2>'+esc(p.item)+'</h2>'+tag([g[0].r.folder,p.article].filter(Boolean).join(' · ')||'Los onderdeel')+tag(p.tech+' · '+p.material)+'</div>'+revisions+'<h3>Prijsontwikkeling</h3>'+priceChart(points.sort((a,b)=>a.created-b.created))+'</section>'
  }).join('');
  return head('Onderdelen en prijzen','Zoek op artikel, materiaal, revisie of eerdere fabrikant. Prijsverloop per artikelnaam, bewerking en materiaal.')+
- '<div class="fields">'+input('Zoeken','search','search','','placeholder="Bijv. montageplaat"')+select('Bewerking','filter',[['','Alle bewerkingen'],...S.tech])+'</div><p id="noItems" '+(list?'hidden':'')+'>Geen onderdelen gevonden.</p>'+list
+ card('Technische tekening',viewer())+'<div class="fields">'+select('Projectmap','project',[['','Alle mappen'],...unique(S.requests.filter(own).map(r=>r.folder).filter(Boolean))])+input('Zoeken','search','search','','placeholder="Bijv. montageplaat"')+select('Bewerking','filter',[['','Alle bewerkingen'],...S.tech])+'</div><p id="noItems" '+(list?'hidden':'')+'>Geen onderdelen gevonden.</p>'+list
 }
 function progress(o){
  const flow=['confirmed','production','shipped','done'];
@@ -188,11 +307,11 @@ function progress(o){
  }).join('')+'</ol>'
 }
 function inviteList(r){
- const options=r.offers.filter(i=>!i.sent),n=5-r.offers.filter(i=>i.sent).length;
+ const options=r.offers.filter(i=>!i.sent).sort((a,b)=>b.match.score-a.match.score),n=5-r.offers.filter(i=>i.sent).length;
  if(!n)return '';
  return card(r.state==='draft'?'Wie wil je uitnodigen?':'Andere passende fabrikanten',
- '<p>Je kiest zelf maximaal '+n+' ontvangers. NMU zoekt elk kwartier naar aanvullende matches.</p>'+
- (options.length?form('send',options.map(i=>tick('Fabrikant '+i.alias+(i.flex?' · NMU Flex':'')+(i.rating?' · '+i.rating+'/5':'')+(i.certs?' · '+i.certs:''),'invites',i.id)).join(''),'Geselecteerde fabrikanten uitnodigen',r.id):empty('Geen nieuwe match. Controleer je specificaties of wacht op een melding.'))+
+ '<p>Je kiest zelf maximaal '+n+' ontvangers. NMU zoekt elk kwartier naar aanvullende matches.</p><small>Techniek en materiaal 70 punten · passende doorlooptijd +15 · vrije Flex-uren +10 · voorkeur +5. De fabrikant bevestigt de leverdatum.</small>'+
+ (options.length?form('send',options.map(i=>tick('Fabrikant '+i.alias+' · '+matchLabel(i)+(i.flex?' · NMU Flex':'')+(i.rating?' · '+i.rating+'/5':'')+(i.certs?' · '+i.certs:''),'invites',i.id)).join(''),'Geselecteerde fabrikanten uitnodigen',r.id):empty('Geen nieuwe match. Controleer je specificaties of wacht op een melding.'))+
  '<div class="row">'+btn('match',r.id,'Opnieuw zoeken')+(r.state==='draft'?btn('cancel',r.id,'Concept sluiten','Concept sluiten?'):'')+'</div>')
 }
 const reliability=i=>i.performance.ontime==null?'Nog geen levering':i.performance.ontime+'% ('+i.performance.count+')';
@@ -210,6 +329,9 @@ function comparison(r,offers){
  winner(i,x=>x.performance.ontime==null?null:-x.performance.ontime)?tag('Meest op tijd',true):'',
  i.bid.saving&&winner(i,x=>-x.bid.saving)?tag('Grootste Flex-korting',true):''].join(' '))+
  r.parts.map(p=>tableRow(p.item+' · per stuk',(i,b)=>eur(b.units[p.id]))).join('')+
+  r.parts.map(p=>[10,50,100,500].filter(n=>list.some(i=>i.bid.extras?.[p.id]?.tiers[n])).map(n=>tableRow(p.item+' · indicatie bij '+n+' st.',(i,b)=>b.extras?.[p.id]?.tiers[n]?eur(b.extras[p.id].tiers[n]):'–')).join('')).join('')+
+ tableRow('Alternatief · ter bespreking',(i,b)=>r.parts.map(p=>esc(b.extras?.[p.id]?.alternative||'–')).join(' / '))+
+ tableRow('Reacties',i=>ratio(i.quality.answered))+tableRow('Eerste reactie',i=>i.quality.response==null?'–':i.quality.response+' uur')+
  tableRow('Instellen',(i,b)=>eur(b.setup))+tableRow('Transport',(i,b)=>eur(b.shipping))+
  tableRow('Flex-korting',(i,b)=>eur(b.saving)+' · '+b.discount/100+'%')+tableRow('Totaal',(i,b)=>money(b.total))+
  tableRow('Levering',(i,b)=>dayLabel(b.delivery))+tableRow('Op tijd',reliability)+tableRow('Beoordeling',i=>i.rating?i.rating+'/5':'Geen score')+
@@ -218,8 +340,8 @@ function comparison(r,offers){
 }
 function quotation(r,i){
  const b=i.bid,options=r.options||[],cap=options.find(x=>x.flexid===b?.capacity);
- const content=r.parts.map(p=>amount('Stukprijs '+esc(p.item),p.id,b?b.units[p.id]/100:'')).join('')+amount('Instelkosten','setup',(b?.setup||0)/100)+amount('Transport','shipping',(b?.shipping||0)/100)+input('Leverdatum','delivery','date',b?.delivery||r.deadline,'required min="'+S.today+'" max="'+r.deadline+'"')+input('Geldig t/m','valid','date',b?.valid>=S.today?b.valid:S.today,'required min="'+S.today+'"')+
- (r.planning==='Flex'?select('Productieweek','capacity',[['','Zonder NMU Flex'],...options.map(x=>[x.flexid,shortDate(x.week)+' · '+x.name+' · '+x.hours+' u · '+x.discount/100+'%'])],cap?.flexid)+
+ const content=r.parts.map(p=>amount('Stukprijs '+esc(p.item),p.id,b?b.units[p.id]/100:'')+extrasForm(p,b)).join('')+amount('Instelkosten','setup',(b?.setup||0)/100)+amount('Transport','shipping',(b?.shipping||0)/100)+input('Leverdatum','delivery','date',b?.delivery||r.deadline,'required min="'+S.today+'" max="'+r.deadline+'"')+input('Geldig t/m','valid','date',b?.valid>=S.today?b.valid:S.today,'required min="'+S.today+'"')+
+ (options.length?select('Productieweek','capacity',[['','Zonder NMU Flex'],...options.map(x=>[x.flexid,shortDate(x.week)+' · '+x.name+' · '+x.hours+' u · '+x.discount/100+'%'])],cap?.flexid)+
  '<label id="hourField" '+(cap?'':'hidden')+'>Benodigde machine-uren<input name="hours" type="number" min="1" max="'+(cap?.hours||168)+'" value="'+(cap?Math.min(b.hours,cap.hours):1)+'" '+(cap?'required':'disabled')+'></label>':'')+
  input('Voorwaarden','conditions','text',b?.conditions||'','maxlength="800"')+'<input type="hidden" name="version" value="'+(b?.version||0)+'"><div id="price" class="wide hint"></div>';
  const f=form('bid',content,b?'Nieuwe versie indienen':'Offerte indienen',i.id);
@@ -237,19 +359,24 @@ function inbox(){
 }
 function create(){
  const p=S.requests.filter(own).flatMap(r=>r.parts).find(p=>p.id===pending);pending='';
- return head('Nieuwe aanvraag','Deel geen bedrijfsgegevens in omschrijvingen, bestanden of metadata.')+card('',`<form data-action="new"><div class="fields">${input('Projectnaam','title','text',p?.item)+input('Uiterste leverdatum','deadline','date','','required min="'+S.today+'"')+select('Planning','planning',[['Standard','Standard'],['Flex','NMU Flex'],['Express','Express']],prefill.plan)+input('Vereist certificaat (optioneel)','cert','text','','')+tick('Eerst geheimhouding laten bevestigen','nda')}</div>
+ return head('Nieuwe aanvraag','Deel geen bedrijfsgegevens in omschrijvingen, bestanden of metadata.')+card('',`<form data-action="new"><div class="fields">${input('Projectnaam','title','text',p?.item)+input('Projectmap · privé','folder','text',S.requests.find(r=>r.parts.includes(p))?.folder,'maxlength=80')+tick('Alleen productie in Nederland (eigen verklaring)','domestic')+input('Uiterste leverdatum','deadline','date','','required min="'+S.today+'"')+select('Planning','planning',[['Standard','Standard'],['Flex','NMU Flex'],['Express','Express']],prefill.plan)+input('Vereist certificaat (optioneel)','cert','text','','')+tick('Eerst geheimhouding laten bevestigen','nda')}</div>
  <p class="hint">Geef voor plaatwerk lengte, breedte en plaatdikte op. Bij draaien tellen alleen diameter en lengte mee. Vul alleen harde eisen in. Een machine zonder het gevraagde kenmerk valt buiten de selectie.</p>
- <div id="parts">${part(p)}</div><div class="row spread"><button type="button" data-add>+ Onderdeel</button><button class="primary">Opslaan en fabrikanten zoeken →</button></div></form>`)
+ <details><summary>Stuklijst uit CSV inlezen</summary><p>Maximaal 30 regels. Maten in mm met decimale punt. Gebruik bij draaien 1 voor z. Controleer iedere regel en voeg daarna tekeningen toe.</p><a download="nmu-stuklijst.csv" href="data:text/csv;charset=utf-8,artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z%0A10;Plaat;A;100;Lasersnijden;Staal;120;80;2.5">Voorbeeldbestand</a><input type="file" id="bom" accept=".csv" aria-label="CSV kiezen"></details><div id="parts">${part(p)}</div><div class="row spread"><button type="button" data-add>+ Onderdeel</button><button class="primary">Opslaan en fabrikanten zoeken →</button></div></form>`)
 }
 function detail(r){
  const id=r.id,open=r.state==='open',supplier=!r.own,locked=supplier&&r.nda&&!r.offers[0].accepted;
  let html=head(r.title,(r.own?'Uitbesteden':'Werk vinden')+' · '+r.deadline+' · NMU '+r.planning)+tag(status[r.order?.state||r.state],!!r.order);
+ if(r.domestic)html+=' '+tag('Productie in Nederland');
  if(r.cert)html+=' '+tag('Vereist · '+r.cert);
  if(r.nda)html+=' '+tag('Geheimhouding');
  if(r.order){
  const o=r.order,c=r.contact;
  html+=card('Opdracht · '+status[o.state],progress(o)+line(esc(c.name)+' · KVK '+esc(c.kvk)+'<small>'+esc(c.email)+'</small>',money(won(r).total))+
  (supplier&&['confirmed','production'].includes(o.state)?btn('advance',o.id,o.state==='confirmed'?'Productie starten':'Verzending bevestigen'):r.own&&o.state==='shipped'?btn('advance',o.id,'Ontvangst bevestigen'):o.rating?tag(o.rating+'/5')+' '+esc(o.review):r.own&&o.state==='done'?form('review',num('Beoordeling','rating',5,1,5)+input('Toelichting','review','text','',''),'Beoordelen',o.id):''))
+ }
+ if(r.order&&r.own&&owner()){
+   const winner=r.offers.find(i=>i.won);
+   html+=card('Toekomstige aanvragen',form('preference',select('Leveranciersvoorkeur','preference',[['normal','Geen voorkeur'],['preferred','Voorrang geven'],['exclude','Uitsluiten']],winner.match.preference),'Voorkeur opslaan',winner.id))
  }
  html+=card('Onderdelen',r.parts.map(p=>line((locked?'':('<b>'+esc(p.item)+' · '+esc(p.revision)+'</b><br>'))+esc(p.tech)+' · '+esc(p.material)+' · '+p.qty+' stuks'+(locked?'':'<small>'+size(p)+' · '+esc(p.specs)+'</small><small>'+specText(p)+'</small>'),(p.files||[]).map((f,n)=>'<a href="/api/file/'+f.id+'">Tekening '+(n+1)+' · '+f.ext.toUpperCase()+'</a>').join(''))).join(''));
  if(locked)return html+card('Geheimhouding','<p>Ik gebruik deze gegevens alleen voor deze aanvraag en deel ze niet met derden. Deze pilotbevestiging is bedoeld voor fictieve gegevens.</p>'+btn('nda',r.offers[0].id,'Akkoord en openen','Geheimhouding bevestigen namens je bedrijf?')+' '+btn('decline',r.offers[0].id,'Afwijzen'));
@@ -258,33 +385,38 @@ function detail(r){
  if(r.own&&open)html+=card('Offertes vergelijken', '<div class="row spread">'+select('Sorteren op','sort',[['total','Laagste totaalprijs'],['delivery','Vroegste levering']],sort)+btn('cancel',id,'Aanvraag sluiten','Alle uitnodigingen intrekken?')+'</div>'+comparison(r,offers));
  for(const i of offers){
   let body=tag(i.declined?'Afgewezen':i.won?'Gegund':i.bid?'Offerte ontvangen':r.nda&&!i.accepted?'Wacht op geheimhouding':'Uitgenodigd',!!i.won);
+  if(r.own)body+=disclosure(matchLabel(i),qualityInfo(i.quality));
+  if(i.overdue&&!i.bid)body+=tag('Geen offerte na 48 uur');
   if(i.accepted)body+=' '+tag('Geheimhouding bevestigd');
   if(i.rating)body+=' '+tag(i.rating+'/5');
   if(i.bid){
    const b=i.bid;if(r.own)body+=' '+btn('bookmark',b.id,b.saved?'★ Bewaard':'☆ Offerte bewaren');
    body+=stats([['Totaal excl. btw',eur(b.total)],['Levering',b.delivery],['Geldig t/m',b.valid]])+r.parts.map(p=>line(esc(p.item)+' · '+p.qty+' × '+eur(b.units[p.id]),eur(p.qty*b.units[p.id]))).join('')+line('Instellen en transport',eur(b.setup)+' + '+eur(b.shipping))+line('NMU Flex · '+b.discount/100+'% korting',eur(b.saving))+'<p>'+esc(b.conditions)+'</p>';
+   if(priceBreaks(r,b))body+=disclosure('Staffels en materiaalvoorstellen',priceBreaks(r,b)+'<p>Indicaties buiten de offerte. Vraag bij een wijziging een nieuwe offerte aan.</p>');
+   body+='<button type="button" data-print="'+i.id+'">Afdrukken / PDF</button>';
+   if(supplier&&open)body+=btn('withdraw',i.id,'Offerte intrekken','Offerte definitief intrekken?');
    if(b.hours)body+=line('Geboekte of voorgestelde productie',b.hours+' uur · '+dayLabel(b.week));
    if(b.history.length)body+='<details><summary>Vorige versies ('+b.history.length+')</summary>'+b.history.map(v=>line('Versie '+v.version+' · '+date(v.created),eur(v.total)+' · '+dayLabel(v.delivery))).join('')+'</details>';
-   if(open&&r.own)body+=!b.usable?tag('Niet beschikbaar · vraag een nieuwe offerte'):btn('award',i.id,'Offerte kiezen','Versie '+b.version+' gunnen voor '+eur(b.total)+' en contactgegevens uitwisselen?');
+   if(open&&r.own&&!i.declined)body+=!b.usable?tag('Niet beschikbaar · vraag een nieuwe offerte'):btn('award',i.id,'Offerte kiezen','Versie '+b.version+' gunnen voor '+eur(b.total)+' en contactgegevens uitwisselen?');
   }
   if(open&&supplier)body+=quotation(r,i);
-  body+=thread(r,i);
+  if(!i.declined)body+=thread(r,i);
   html+='<div id="thread-'+i.id+'">'+card(r.own?'Fabrikant '+i.alias:'Mijn offerte',body)+'</div>'
  }
  if(open&&r.own)html+=inviteList(r);
  return html
 }
 function company(){
- const c=S.company,key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
+ const c=S.company,w=S.workshop,key=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[v%32]).join('');
  return head(c.name,'KVK '+c.kvk+' · '+({'0':'KVK-controle open','1':'Naam en nummer komen overeen','-1':'Controleer bedrijfsnaam en KVK-nummer'}[c.verified]))+
- (owner()?card('Bedrijfsprofiel',form('profile',input('Bedrijfsnaam','name','text',c.name)+input('Certificaten, gescheiden door komma’s','certs','text',c.certs,'')+tick('Beschikbaar voor nieuwe aanvragen','available','on',c.available),'Opslaan'))+
+ (owner()?setupSteps()+card('Bedrijfsprofiel',form('profile',input('Bedrijfsnaam','name','text',c.name)+input('Productieplaats','town','text',w.town,'maxlength=80')+num('Gebruikelijke doorlooptijd in dagen · 0 indien onbekend','lead',w.lead,0,365)+tick('Ik verklaar dat de productie in Nederland plaatsvindt','domestic','on',w.domestic)+tick('Persoonlijk weekoverzicht','digestmail','on',w.digestmail)+tick('Meld nieuwe Flex-capaciteit voor mijn aanvragen','flexmail','on',w.flexmail)+input('Certificaten, gescheiden door komma’s','certs','text',c.certs,'')+tick('Beschikbaar voor nieuwe aanvragen','available','on',c.available),'Opslaan'))+
  card('Medewerkers',S.team.map(m=>line(esc(m.name)+'<small>'+esc(m.email)+'</small>',m.role==='owner'?tag('Eigenaar'):btn('toggleUser',m.id,m.active?'Blokkeren':'Herstellen'))).join('')+form('team',input('Naam','name')+input('E-mail','email','email'),'Medewerker uitnodigen')):'')+
- card('Tweestapsverificatie',(S.twofactor?'Voer je huidige code in om uit te schakelen.':'<p>Voeg deze sleutel handmatig toe aan je authenticator-app (tijdgebonden).</p><code>'+key+'</code>')+form('otp',input('Zescijferige code','code')+'<input type="hidden" name="key" value="'+(S.twofactor?'':key)+'">',S.twofactor?'Uitschakelen':'Inschakelen'))+btn('logout','','Uitloggen')
+ helpDesk(S.support)+card('Tweestapsverificatie',(S.twofactor?'Voer je huidige code in om uit te schakelen.':'<p>Voeg deze sleutel handmatig toe aan je authenticator-app (tijdgebonden).</p><code>'+key+'</code>')+form('otp',input('Zescijferige code','code')+'<input type="hidden" name="key" value="'+(S.twofactor?'':key)+'">',S.twofactor?'Uitschakelen':'Inschakelen'))+btn('logout','','Uitloggen')
 }
 function admin(){
  const a=S.admin;
  return head('Platformbeheer','Alleen voor beheerders')+stats(['Bedrijven','Aanvragen','Offertes','Orders'].map((k,i)=>[k,a.counts[i]]).concat([['Orderwaarde',eur(a.volume)],['Zonder match',a.unmatched],['E-mailwachtrij',a.queue]]))+
- performance(a.commercial,true)+card('Bedrijven',a.companies.map(c=>line(esc(c.name)+' · '+c.kvk,c.id===S.company.id?'':btn('toggleCompany',c.id,c.active?'Blokkeren':'Herstellen','Toegang wijzigen?'))).join(''))+card('Activiteiten',a.events.map(e=>line(esc(e.action),date(e.created))).join(''))
+ adminMetrics(a)+performance(a.commercial,true)+card('Bedrijven',a.companies.map(c=>line(esc(c.name)+' · '+c.kvk,c.id===S.company.id?'':btn('toggleCompany',c.id,c.active?'Blokkeren':'Herstellen','Toegang wijzigen?'))).join(''))+card('Activiteiten',a.events.map(e=>line(esc(e.action),date(e.created))).join(''))
 }
 function render(){
  if(!S||/^(verify|invite|reset)\//.test(route())){gate();return}
@@ -326,7 +458,7 @@ async function submit(f){
  const a=f.dataset.action,fd=new FormData(f),d=Object.fromEntries(fd);
  d.id=f.dataset.id;
  if(a==='activate')[d.purpose,d.token]=route().split('/');
- for(const k of ['terms','available','nda'])if(k in d)d[k]=true;
+ for(const k of ['terms','available','nda','domestic','digestmail','flexmail'])if(k in d)d[k]=true;
  if(['machine','updateMachine'].includes(a)){d.attrs=attrData(f,true);d.materials=fd.getAll('materials');dimensions(d)}
  if(a==='new'){
    if([...f.querySelectorAll('[type=file]')].flatMap(x=>[...x.files]).reduce((n,x)=>n+x.size,0)>20971520)throw Error('Maximaal 20 MB samen.');
@@ -344,7 +476,13 @@ async function submit(f){
  if(a==='send')d.invites=fd.getAll('invites');
  if(a==='bid'){
   d.version=Number(d.version);const r=S.requests.find(x=>x.id===route());d.units={};
-  for(const p of r.parts)d.units[p.id]=cents(d[p.id]);
+  d.extras={};
+  for(const p of r.parts){
+   d.units[p.id]=cents(d[p.id]);
+   const tiers={};
+   for(const n of [10,50,100,500]){const v=d['tier_'+p.id+'_'+n];if(v)tiers[n]=cents(v)}
+   d.extras[p.id]={tiers,alternative:d['alt_'+p.id]}
+  }
   d.shipping=cents(d.shipping);d.setup=cents(d.setup)
  }
  await act(a,d)
@@ -357,7 +495,7 @@ async function act(a,d){
  }
  S=await api('state');
  if(a==='message')jump=d.id;
- let next=a==='new'?result.id:a==='decline'?'werk':a==='login'&&!['nieuw','flex'].includes(route())?'overzicht':route();
+ let next=a==='withdraw'?'werk':a==='new'?result.id:a==='decline'?'werk':a==='login'&&!['nieuw','flex'].includes(route())?'overzicht':route();
  history.replaceState(null,'',(['new','capacity'].includes(a)?'/app':'')+'#'+next);render();reveal();toast(a==='login'?'Ingelogd':'Opgeslagen');
  if(['new','login','send','award'].includes(a))window.scrollTo(0,0)
 }
@@ -367,10 +505,10 @@ function reveal(){
  if(jump){document.getElementById('thread-'+jump)?.scrollIntoView({block:'start'});jump=''}
 }
 function filterParts(){
- const q=$('[name=search]').value.toLowerCase(),t=$('[name=filter]').value;
+ const q=$('[name=search]').value.toLowerCase(),t=$('[name=filter]').value,folder=$('[name=project]').value;
  let count=0;
  for(const box of root.querySelectorAll('.libraryItem')){
-  box.hidden=!!((t&&box.dataset.tech!==t)||!box.textContent.toLowerCase().includes(q));
+  box.hidden=!!((folder&&folder!==box.dataset.folder)||(t&&box.dataset.tech!==t)||!box.textContent.toLowerCase().includes(q));
   if(!box.hidden)count++
  }
  $('#noItems').hidden=count>0;
@@ -378,8 +516,10 @@ function filterParts(){
 root.oninput=e=>{if(e.target.name==='search')filterParts();calculate()};
 root.onchange=e=>{
  const x=e.target,f=x.form;
+ if(x.id==='bom'){run(null,()=>loadList(x.files[0]));return}
+ if(x.id==='stl'){run(null,async()=>{const f=x.files[0];if(!f||f.size>10485760)throw Error('Kies een STL van maximaal 10 MB.');showModel(triangles(await f.arrayBuffer()))});return}
  if(x.name==='sort'){sort=x.value;render()}
- if(x.name==='filter')filterParts();
+ if(x.name==='filter'||x.name==='project')filterParts();
  if(x.name==='tech'){
   const group=x.closest('.part')||f;
   group.querySelector('[data-spec]').innerHTML=specFields(x.value,{},!x.closest('.part'))
@@ -400,6 +540,8 @@ root.onchange=e=>{
 };
 root.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-model')){ring();return}
+ if(b.dataset.print){const r=S.requests.find(x=>x.id===route());printQuote(r,r.offers.find(i=>i.id===b.dataset.print));return}
  if(b.dataset.do==='award'){b.dataset.version=S.requests.find(r=>r.id===route()).offers.find(i=>i.id===b.dataset.id).bid.version}
  if(b.dataset.do&&(!b.dataset.ask||confirm(b.dataset.ask)))run(b,()=>act(b.dataset.do,{id:b.dataset.id,version:Number(b.dataset.version||1)}));
  if(b.hasAttribute('data-add'))$('#parts').insertAdjacentHTML('beforeend',part());
