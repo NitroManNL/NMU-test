@@ -596,7 +596,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </style>
 <link rel="stylesheet" href="assets/nmu.css">
 <script defer src="assets/viewer.js"></script>
-</head>
+<link rel="stylesheet" href="assets/language.css"><script defer src="assets/language.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-3v4h5v9ZM17 12l1-9h2l1 9M7 16h1m4 0h1m4 0h.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4m10-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 17v4h18v-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol></defs></svg>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -834,6 +834,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
 const el=(tag,txt,cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
 const parts=$$('.part'),techs=['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'],materials=['Aluminium 6082','Messing','Staal','Rvs'];
+const sourceLabel=o=>window.nmuSource?.(o)??o?.textContent;
+const localise=t=>window.nmuText?.(t)??t;
 const money=x=>x.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});
 const displayTech=t=>t.replace(/^CNC (frezen|draaien)/,"CNC-$1");
 function options(sel,arr){sel.replaceChildren(...arr.map(t=>new Option(displayTech(t),t)))}
@@ -879,7 +881,7 @@ function makeChoice(select,n){
  old.replaceWith(box);select.hidden=true;box.append(label,button,select);document.body.append(list);
  let active=-1,typed='',lastKey=0,byKey=false;
  const sync=()=>{
-  value.textContent=select.options[select.selectedIndex]?.textContent||'Maak een keuze';
+  value.textContent=sourceLabel(select.options[select.selectedIndex])||'Maak een keuze';
   button.disabled=select.disabled||!select.options.length;
   if(openChoice?.button===button)closeChoice();
  };
@@ -908,7 +910,7 @@ function makeChoice(select,n){
   list.replaceChildren(...Array.from(select.options,(o,i)=>{
    const item=el('div','','choice-option');
    item.id=key+'-opt'+i;item.setAttribute('role','option');item.setAttribute('aria-selected',String(o.selected));
-   item.append(el('span',o.textContent));item.insertAdjacentHTML('beforeend','<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>');
+   item.append(el('span',sourceLabel(o)));item.insertAdjacentHTML('beforeend','<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>');
    item.onpointermove=e=>{if(e.pointerType!=='touch'&&active!==i)highlight(i,false)};
    item.onclick=()=>{choose(i);button.focus({preventScroll:true})};
    return item;
@@ -1224,15 +1226,19 @@ function showInvitationExample(){
   box.append(el('p',title+' · '+count+' stuks · '+displayTech(tech)+' · '+alloy),el('small','Dit is een fictieve aanvraag. De inkoper zou je profiel kunnen bekijken en je uitnodigen voor een offerte.'));
  } else box.append(el('p','Er is geen voorbeeldaanvraag die aan je voorkeuren voldoet. Je kunt je profiel wel downloaden.'));
 }
+function isFreeText(form,key){
+ const control=Array.from(form.elements).find(c=>displayTech(c.name)===key);
+ return key==='Bijlagen'||control&&['text','email','textarea','number'].includes(control.type)
+}
 function summary(form){
  const dl=$('.summary',form);dl.replaceChildren();
- for(const [key,value] of collect(form)){const row=el('div','');row.append(el('dt',key),el('dd',value));dl.append(row)}
+ for(const [key,value] of collect(form)){const row=el('div','');const item=el('dd',value);if(isFreeText(form,key))item.translate=false;row.append(el('dt',key),item);dl.append(row)}
 }
 function download(form){
  let text=(form===quote?'Offerteaanvraag':'Bedrijfsprofiel')+' · NMU\r\nConcept – niet verzonden\r\n\r\n';
- for(const [k,v] of collect(form))text+=k+': '+v+'\r\n';
- text+='\r\nEventuele bijlagen staan alleen met hun bestandsnaam vermeld.';
- const a=el('a','');a.download=form===quote?'NMU-offerteaanvraag.txt':'NMU-fabrikantprofiel.txt';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
+ text=localise(text);for(const [k,v] of collect(form))text+=localise(k)+': '+(isFreeText(form,k)?v:localise(v))+'\r\n';
+ text+=localise('\r\nEventuele bijlagen staan alleen met hun bestandsnaam vermeld.');
+ const a=el('a','');a.download=document.documentElement.lang==='en'?(form===quote?'NMU-request.txt':'NMU-manufacturer.txt'):form===quote?'NMU-offerteaanvraag.txt':'NMU-fabrikantprofiel.txt';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
 }
 function go(form,index,focus=true){
  closeChoice();syncChoices();
@@ -1273,14 +1279,14 @@ for(const form of [quote,join]){
 
  $('.previous',form).onclick=()=>{go(form,form.index-1)};
  form.addEventListener('input',e=>{clearError(e.target);
- if(form===join&&form.index===1&&$('button[type=submit]',form).textContent.includes('Overslaan'))$('button[type=submit]',form).innerHTML='Verder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';if(e.target.closest('#abilities'))clearError($('#abilities input'))});
+ if(form===join&&form.index===1&&$('button[type=submit]',form).textContent.match(/Overslaan|Skip/))$('button[type=submit]',form).innerHTML='Verder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';if(e.target.closest('#abilities'))clearError($('#abilities input'))});
  form.onsubmit=e=>{
   e.preventDefault();
   if(form.index===end){download(form);return}
   if(validate(form))go(form,form.index+1)
  };
  $('.reset',form).onclick=()=>{
-  if(!confirm('Dit concept en de gekozen bijlagen uit dit tabblad verwijderen?'))return;
+  if(!confirm(localise('Dit concept en de gekozen bijlagen uit dit tabblad verwijderen?')))return;
   form.reset();if(!j)allowed.clear();$$('details',form).forEach(d=>d.open=false);if(!j)$('#tech').selectedIndex=0;files.get(form).length=0;$('.filelist',form).replaceChildren();$('.fileerror',form).textContent='';
   $('.endOptions',form).hidden=true;$('.summary',form).replaceChildren();$('#draft-'+form.id)?.remove();
   if(j)machineFields();go(form,0);
@@ -1389,7 +1395,7 @@ function heart(id){
 }
 function shortlist(){
  const tech=$('#tech').selectedIndex, material=quote.elements.namedItem('Materiaal').value.trim().toLowerCase();
- const materialType=[['Rvs',/\b(rvs|inox|roestvast|roestvrij|aisi ?30[46]|aisi ?316)/],['Aluminium',/\b(alumini?um|alu|al\b|en aw)/],['Messing',/\b(messing|cuzn)/],['Staal',/\b(staal|s235|s355|dc0[1-7]|sendzimir|plaatstaal|corten)/]].find(([,re])=>re.test(material))?.[0];
+ const materialType=[['Rvs',/\b(stainless|rvs|inox|roestvast|roestvrij|aisi ?30[46]|aisi ?316)/],['Aluminium',/\b(alumini?um|alu|al\b|en aw)/],['Messing',/\b(brass|messing|cuzn)/],['Staal',/\b(steel|staal|s235|s355|dc0[1-7]|sendzimir|plaatstaal|corten)/]].find(([,re])=>re.test(material))?.[0];
  const qty=Number(quote.elements.namedItem('Aantal stuks').value);
  const raw=quote.elements.namedItem('Afmetingen in mm').value.trim().toLowerCase().replace(/,/g,'.');
  const dims=/^ø?\s*\d+(?:\.\d+)?(?:\s*[x×*]\s*\d+(?:\.\d+)?){1,2}\s*(?:mm)?$/.test(raw)?raw.match(/\d+(?:\.\d+)?/g).map(Number):[];
@@ -1417,10 +1423,10 @@ const projects=[
 ];
 options($('#exampleTech'),techs);
 function fillExample(rev,index){
- if((quote.index||files.get(quote).length||Array.from(new FormData(quote)).some(([k,v])=>typeof v==='string'&&v&&!['Techniek','Planning','Soort opdracht'].includes(k)))&&!confirm('Je huidige aanvraag en eventuele bijlagen vervangen door een nieuw concept?'))return;
+ if((quote.index||files.get(quote).length||Array.from(new FormData(quote)).some(([k,v])=>typeof v==='string'&&v&&!['Techniek','Planning','Soort opdracht'].includes(k)))&&!confirm(localise('Je huidige aanvraag en eventuele bijlagen vervangen door een nieuw concept?')))return;
  quote.reset();files.get(quote).length=0;$('.filelist',quote).replaceChildren();$('.fileerror',quote).textContent='';$$('[aria-invalid]',quote).forEach(clearError);$('#draft-quote')?.remove();allowed.clear();
  const project=projects[index];$('#tech').value=techs[index];
- for(const [key,val] of Object.entries({'Omschrijving':project.part+' · revisie '+rev,'Aantal stuks':rev==='A'?project.qty/2:project.qty,'Materiaal':project.metal,'Soort opdracht':'Terugkerend'}))quote.elements.namedItem(key).value=val;
+ for(const [key,val] of Object.entries({'Omschrijving':localise(project.part+' · revisie '+rev),'Aantal stuks':rev==='A'?project.qty/2:project.qty,'Materiaal':localise(project.metal),'Soort opdracht':'Terugkerend'}))quote.elements.namedItem(key).value=val;
  go(quote,0,false);location.hash='offerte'
 }
 document.addEventListener('click',e=>{

@@ -2,6 +2,12 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Nederlands en Engels · 16 december 2026
+
+De openbare pilot heeft een taalwisselaar op alle tien pagina’s. De knop toont de taal waarnaar je kunt wisselen. Alleen de taalkeuze wordt lokaal onthouden. De beelden zijn taalonafhankelijk. Bijschriften, knoppen, 3D-bediening, formulieren, voorbeeldgegevens en conceptdownloads zijn vertaald. Eigen invoer blijft staan. De besloten app en serverberichten vallen buiten deze publieke versie.
+
+Onderhoud de Engelse teksten in `assets/language.js` bij elke tekstwijziging. De Nederlandse labels en formulierwaarden blijven de basis van de matching. Controleer nieuwe voorbeeldgegevens, samengestelde teksten en de drie rollen in Mijn NMU in beide talen. De vormgeving staat in `assets/language.css`. De generator neemt beide bestanden mee.
+
 ## Knoppen voor deelname · 16 december 2026
 
 De homepage gebruikt ‘Vind een fabrikant’ en ‘Word fabrikant bij NMU’. De navigatie, het formulier en de gidsen gebruiken ‘Aanvraag starten’. De routes en de verwerking van gegevens blijven gelijk.

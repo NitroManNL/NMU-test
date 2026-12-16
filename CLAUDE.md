@@ -62,6 +62,6 @@ Op Windows kun je de omgeving maken met `py -3.12 -m venv .venv` en activeren me
 ### Controle vóór een overdracht
 
 - Beschrijf welke tests je daadwerkelijk hebt uitgevoerd. Controleer bij aanpassingen de betrokken rollen en de mobiele weergave. Werk [VOORTGANG.md](platform/VOORTGANG.md) bij met datum, gewijzigde onderdelen, testresultaten en eerstvolgende stap.
-- Controleer bij een websitewijziging de HTML in `platform/local/public10/`. Vergelijk met de actuele versie van `main`. De fictieve momentopname van Mijn NMU kan per bouw verschillen. Publiceer alleen de bedoelde, gecontroleerde HTML-bestanden en de zeven bijbehorende bestanden uit `public10/assets/` als publicatie is gevraagd.
+- Controleer bij een websitewijziging de HTML in `platform/local/public10/`. Vergelijk met de actuele versie van `main`. De fictieve momentopname van Mijn NMU kan per bouw verschillen. Publiceer alleen de bedoelde, gecontroleerde HTML-bestanden en de negen bijbehorende bestanden uit `public10/assets/` als publicatie is gevraagd.
 - Houd `local/`, configuratiebestanden met geheimen, databases, archieven, sleutels, postbusinhoud en klantbestanden buiten GitHub en chat. Het beheerhandboek beschrijft de overstap van een bestaande database.
 - De eerstvolgende technische proef voor pilot 004 is `python staging.py` vanuit `platform/` op een geschikte Docker-host. Controleer eerst het actuele voortgangslogboek. De SQLite-tests bewijzen niet dat de PostgreSQL-proef is geslaagd.

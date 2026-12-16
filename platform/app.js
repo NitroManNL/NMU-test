@@ -170,14 +170,17 @@ function ring(){
 async function loadList(file){
  if(!file||file.size>100000)throw Error('Kies een CSV van maximaal 100 kB.');
  const [header,...lines]=(await file.text()).trim().split(/\r?\n/);
- if(header.trim()!=='artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z'||!lines.length||lines.length>30)throw Error('Controleer de kolomkop en gebruik 1–30 regels.');
+ if(header.trim()!=='article;name;revision;quantity;process;material;x;y;z'&&header.trim()!=='artikel;naam;revisie;aantal;bewerking;materiaal;x;y;z'||!lines.length||lines.length>30)throw Error('Controleer de kolomkop en gebruik 1–30 regels.');
  const rows=lines.map((l,i)=>{
-  const [article,item,revision,n,operation,material,x,y,z,...extra]=l.split(';').map(v=>v.trim());
-  const tech=operation?.replace(/^CNC-(frezen|draaien)$/,'CNC $1');
+  const [article,item,revision,n,operation,rawMetal,x,y,z,...extra]=l.split(';').map(v=>v.trim());
+  const names={'CNC milling':'CNC frezen','CNC turning':'CNC draaien','Laser cutting':'Lasersnijden','Sheet metal work':'Plaatbewerking'};
+  const metals={'Steel':'Staal','Stainless steel':'Rvs','Brass':'Messing','Plastic':'Kunststof','Copper':'Koper'};
+  const material=Object.hasOwn(metals,rawMetal)?metals[rawMetal]:rawMetal;
+  const tech=Object.hasOwn(names,operation)?names[operation]:operation?.replace(/^CNC-(frezen|draaien)$/,'CNC $1');
   if(extra.length||!item||!revision||!S.tech.includes(tech)||!S.metals.includes(material)||![+x,+y,+n].every(v=>Number.isSafeInteger(v)&&v>0)||!(Number(z)>0&&Number.isFinite(+z)))throw Error('Controleer regel '+(i+2)+'.');
   return part({article,item,revision,qty:+n,tech,material,x:+x,y:+y,z:cents(z),attrs:{}})
  });
- if(confirm('Huidige onderdeelregels vervangen door '+rows.length+' CSV-regels?'))$('#parts').innerHTML=rows.join('')
+ if(confirm(document.documentElement.lang==='en'?'Replace current parts with '+rows.length+' CSV rows?':'Huidige onderdeelregels vervangen door '+rows.length+' CSV-regels?'))$('#parts').innerHTML=rows.join('')
 }
 
 // De actielijst gebruikt alleen de aanvragen die de ingelogde gebruiker mag zien.
@@ -622,7 +625,7 @@ async function submit(f){
  if(a==='new'||a==='revise'){
    if(a==='revise'){
      d.revisionKey=f.dataset.revision;
-     if(!confirm('Dit concept vervangen door de huidige regels en geselecteerde bestanden? Er wordt nog niets verzonden.'))return
+     if(!confirm(document.documentElement.lang==='en'?'Replace this draft with the current rows and selected files? Nothing will be sent yet.':'Dit concept vervangen door de huidige regels en geselecteerde bestanden? Er wordt nog niets verzonden.'))return
    }
    if([...f.querySelectorAll('[type=file]')].flatMap(x=>[...x.files]).reduce((n,x)=>n+x.size,0)>20971520)throw Error('De bestanden mogen samen maximaal 20 MB zijn. Verwijder een bestand of kies kleinere bestanden.');
    d.parts=[];
