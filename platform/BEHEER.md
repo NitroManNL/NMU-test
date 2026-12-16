@@ -40,3 +40,11 @@ Gebruik bij Supabase een afgeschermd PostgreSQL-schema zonder directe publieke A
 Een lokaal containerrecept staat in platform/Dockerfile. Bouw vanuit de repository-root met `docker build -f platform/Dockerfile -t nmu-pilot .` en start bijvoorbeeld met `docker run --rm -p 127.0.0.1:8123:8123 -v nmu-pilot:/data nmu-pilot`. Dit recept is nog niet uitgevoerd. De directe Python-route is de geteste route.
 
 Voor productie zijn onder meer een migratieproces, vastgezette en gescande afhankelijkheden, hersteltests, beperkte databasepermissies, aparte taakverwerking voor mail, logging zonder geheimen, verstoringsmeldingen en misbruikpreventie nodig. Controleer de open punten in VOORTGANG.md vóór gebruik met echte gegevens.
+
+## Publieke HTML opnieuw genereren
+
+Gebruik vanuit platform op de branch platform-pilot de opdracht `python build_pages.py`. De generator gebruikt de homepage in de bovenliggende map als uitgangspunt. Controleer voor publicatie wijzigingen aan de homepage op main om later handwerk niet te overschrijven. De generator weigert een ingestelde NMU_DATABASE_URL, maakt een nieuwe tijdelijke SQLite-database met sample.py en schrijft de tien publieke HTML-bestanden naar local/public8. Publiceer alleen de gecontroleerde HTML-bestanden op main. Publiceer nooit de hele map local. Verander bij een nieuw domein ook de basis-URL in de generator.
+
+Controleer de bron op uitsluitend fictieve gegevens, afwezigheid van tokens en afwezigheid van API-verzoeken. De drie rollen zitten samen in de openbare HTML. Hun onderlinge afscherming is daar alleen visueel. Gebruikers kunnen lokaal een STL of CSV bekijken. Gebruik nooit echte klantbestanden in de oefenomgeving.
+
+De besloten server verwerkt bij het starten en iedere vijftien minuten ook optionele weekoverzichten en meldingen over passende capaciteit. Weekoverzichten worden per bedrijf per ISO-week voorbereid en geven een momentopname plus handelscijfers over dertig dagen. Een externe verzender is niet geactiveerd. Behandel technische vragen in Platformbeheer. De downloadteller is uitsluitend een indicatie voor controle.
