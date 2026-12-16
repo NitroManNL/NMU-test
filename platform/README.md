@@ -38,3 +38,12 @@ Verschillende tabs van dezelfde browser delen de inlogcookie. Gebruik verschille
 | backup.py | Lokale SQLite-kopie met integriteitscontrole |
 
 Voer in een geactiveerde virtuele omgeving `python -m unittest -v` uit vanuit platform. Gebruik geen ingestelde NMU_DATABASE_URL voor deze tests.
+
+## Pilot 003 proberen
+
+- [Open de publieke dashboards](https://nitromannl.github.io/NMU-test/mijn-nmu.html). Wissel tussen Inkoper, Fabrikant en Beheer. Alleen het besloten Python-platform verwerkt wijzigingen.
+- Bekijk als inkoper bij Uitbesteden de aanvraag Montageplaat. Vergelijk staffels, leverdata en Flex-korting. Gebruik Afdrukken / PDF om de offerte via de browser te bewaren.
+- Open Onderdelen en kies 3D-model bekijken. Probeer het voorbeeld of laad een ASCII- of binair STL-bestand tot 10 MB en maximaal 50.000 driehoeken. Het bestand blijft lokaal in de viewer. Een bijlage toevoegen aan een besloten aanvraag is een aparte handeling.
+- Open Nieuwe aanvraag voor de CSV-import. Gebruik een puntkomma, één regel per onderdeel, maximaal dertig regels en een punt als decimaalteken. Gebruik het voorbeeldbestand voor de kolomvolgorde. Automatisch uitlezen van technische tekeningen is toekomstig werk.
+- Gebruik als fabrikant Bedrijf en team voor de profielstappen en meldingen. Activeer beschikbaarheid nadat een machine, doorlooptijd en productielocatie zijn ingevuld. Kies NMU Flex om de planning te bekijken.
+- Probeer in de besloten pilot een technische vraag. Het beheeraccount kan bij Platformbeheer antwoorden. De aanvrager vindt het antwoord onder Bedrijf en team.
