@@ -135,6 +135,84 @@ class Pilot(unittest.TestCase):
     server.attempts['testclient'].extend([core.now()]*25)
     self.api(self.a,'login',429,**data)
 
+ def test_matching_schedule_and_guards(self):
+    attrs=[{'axes':5,'tol':8,'rough':0.8,'finish':'Anodiseren'},
+           {'bar':22,'thread':'UNC','tol':12,'rough':0.5},
+           {'quality':'Fijn','deburr':'Vereist'},
+           {'length':1500,'bends':6,'radius':1,'coat':'Natlak'}]
+    for tech,d in zip(TECH,attrs):
+        p=dict(item='Test',tech=tech,qty=5,x=100,y=120,z=300,material='Staal',revision='A',attrs=d)
+        req=self.api(self.a,'new',parts=[p],planning='Standard',deadline=self.date,title='Materiaal')
+        self.assertFalse(self.row(self.a,req)['offers'])
+        machine=dict(name='Machine',tech=tech,materials=['Staal'],minimum=1,maximum=30,x=1700,y=1200,z=600)
+        m=self.api(self.b,'machine',**machine)
+        server.maintenance()
+        self.assertFalse(self.row(self.a,req)['offers'])
+        opts={k:([v] if isinstance(v,str) else v) for k,v in d.items()}
+        self.api(self.b,'updateMachine',**machine,attrs=opts,id=m)
+        server.maintenance()
+        offer=self.row(self.a,req)['offers'][0]
+        self.assertFalse(offer['sent'])
+        self.api(self.b,'updateMachine',**machine,id=m)
+        self.api(self.a,'send',422,id=req,invites=[offer['id']])
+        self.api(self.b,'updateMachine',**machine,attrs=opts,id=m)
+        self.api(self.a,'send',id=req,invites=[offer['id']])
+        self.api(self.b,'message',422,id=offer['id'],body='Bel 06 12345678')
+        self.api(self.a,'message',422,id=offer['id'],body='mail test@example.invalid')
+        self.api(self.a,'message',id=offer['id'],body='Lukt levering volgende week?')
+    self.assertEqual(self.state(self.b)['commercial']['matches'],4)
+    self.assertEqual(self.state(self.b)['commercial']['invited'],4)
+
+ def test_partial_and_versions(self):
+    machine=self.machine(self.b,TECH[2])
+    self.api(self.b,'capacity',machine=machine,week=self.week.isoformat(),hours=16,discount=1000,repeat=4)
+    self.assertEqual(len(self.state(self.b)['calendar']),4)
+    cap=self.state(self.b)['calendar'][0]['id']
+    for index in range(2):
+        req=self.request(TECH[2])
+        r=self.row(self.a,req)
+        inv=r['offers'][0]['id']
+        self.api(self.a,'send',id=req,invites=[inv])
+        self.api(self.b,'nda',id=inv)
+        prices={p['id']:1000 for p in r['parts']}
+        data=dict(id=inv,units=prices,setup=0,shipping=0,capacity=cap,delivery=self.date,valid=self.week.isoformat())
+        self.api(self.b,'bid',hours=6,**data)
+        self.api(self.b,'bid',version=1,hours=8,**dict(data,setup=1000))
+        b=self.row(self.a,req)['offers'][0]['bid']
+        self.assertEqual((b['history'][0]['total'],b['total']),(13500,14400))
+        self.api(self.a,'award',422,id=inv,version=1)
+        self.api(self.a,'award',id=inv,version=2)
+        f=self.state(self.b)['calendar'][0]
+        self.assertEqual(f['remaining'],8-index*8)
+        self.api(self.b,'editFlex',422,id=cap,hours=7,discount=500)
+        file=r['parts'][0]['files'][0]['id']
+        p=dict(item='Plaat',revision='B',qty=10,tech=TECH[2],material='Staal',x=100,y=200,z=200,reuse=[file])
+        repeat=dict(parts=[p],title='Opnieuw',planning='Standard',deadline=self.date)
+        self.api(self.b,'new',403,**repeat)
+        new=self.api(self.a,'new',**repeat)
+        self.assertNotEqual(file,self.row(self.a,new)['parts'][0]['files'][0]['id'])
+    report=self.state(self.b)['commercial']
+    self.assertEqual((report['hours'],report['customers'],report['value'],report['flex']),(16,1,28800,28800))
+
+ def test_automatic_expiry_and_limit(self):
+    self.machine(self.b,TECH[0])
+    key=self.request(TECH[0])
+    invite=self.row(self.a,key)['offers'][0]['id']
+    self.api(self.a,'send',id=key,invites=[invite])
+    self.machine(self.c,TECH[0])
+    with db() as s:
+        s.sql('UPDATE invitations SET sent=?',core.now()-90000)
+    server.maintenance()
+    first=self.state(self.b)['notices']
+    server.maintenance()
+    self.assertEqual(len(first),len(self.state(self.b)['notices']))
+    self.assertEqual(len(self.row(self.a,key)['offers']),2)
+    self.assertEqual(self.state(self.c)['requests'],[])
+    with db() as s:s.sql("UPDATE requests SET deadline='2020-01-01'")
+    server.maintenance()
+    self.assertEqual(self.row(self.a,key)['state'],'closed')
+    self.assertEqual(self.state(self.b)['requests'],[])
+
 class RegisterCheck(unittest.TestCase):
  def test_lookup_without_network(self):
     import httpx,register_check
