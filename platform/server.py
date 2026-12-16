@@ -4,13 +4,28 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse,HTMLResponse
 from contextlib import asynccontextmanager
 from collections import deque
-import asyncio,json,sys,uvicorn
+import asyncio,json,sys,uvicorn,logging
+from contextlib import suppress
 
 ORIGIN=os.getenv('NMU_ORIGIN','http://127.0.0.1:8123')
 @asynccontextmanager
 async def startup(app):
     with db(init=True):pass
-    yield
+    task=asyncio.create_task(maintenance_loop())
+    try:yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):await task
+
+def maintenance():
+    with db() as s:reminders(s)
+
+async def maintenance_loop():
+    while True:
+        try:await asyncio.to_thread(maintenance)
+        except Exception:logging.exception('Onderhoud NMU mislukt')
+        await asyncio.sleep(900)
+
 app=FastAPI(lifespan=startup,docs_url=None,redoc_url=None,openapi_url=None)
 attempts={}
 @app.middleware('http')
@@ -29,10 +44,31 @@ def home():
     for before,after in [('#mijn-nmu','/app'),('#offerte','/app#nieuw'),('#aansluiten','/app#registreren')]:
         s=s.replace('href="'+before+'"','href="'+after+'"')
     # Zet de publieksknoppen naar de applicatie, met de gekozen techniek en planning.
+    s=s.replace('Alleen in dit tabblad. Je aanbod wordt niet gepubliceerd.', 'Bekijk en bevestig het aanbod in je eigen planning.').replace('~plus~ Aanbod bewaren','~plus~ Naar mijn planning')
+    s=s.replace('Aanbod bewaren</button>', 'Naar mijn planning</button>')
+    s=s.replace('Pilot · Er worden geen gegevens verzonden.', 'Besloten pilot · Gebruik uitsluitend fictieve gegevens.')
+    s=s.replace('In de pilot blijft het bestand op je apparaat.', 'Binnen de besloten pilot worden testbestanden opgeslagen op de pilotserver.')
+    s=s.replace('Je kunt een aanvraag of bedrijfsprofiel opstellen en als concept downloaden. In Mijn NMU vergelijk je fictieve offertes. Je gegevens en bestanden blijven op je apparaat. Er worden geen aanvragen, aanmeldingen of orders verstuurd.', 'Maak een account, plaats een testaanvraag en vergelijk offertes. De pilot bewaart je gegevens en bijlagen op de server. Gebruik alleen fictieve gegevens.')
+    s=s.replace('Tijdens deze pilot worden aanvragen en aanmeldingen nog niet verzonden.', 'Test de hele route met fictieve gegevens in Mijn NMU.')
     bridge="""<script>
+    const pilotRoutes={'#offerte':'nieuw','#aansluiten':'registreren','#mijn-nmu':'overzicht'};
+    function goToAccount(){
+      if(Object.hasOwn(pilotRoutes,location.hash))location.replace('/app#'+pilotRoutes[location.hash])
+    }
+    goToAccount();addEventListener('hashchange',goToAccount);
+    document.addEventListener('drop',e=>{
+      if(e.target.closest('#uploadNow')){e.preventDefault();e.stopImmediatePropagation();location.href='/app#nieuw'}
+    },true);
     document.addEventListener('click',e=>{
       const a=e.target.closest('a,button');
       if(!a)return;
+      if(a.id==='saveFlex'){
+        e.preventDefault();e.stopImmediatePropagation();
+        const q=new URLSearchParams({tech:document.getElementById('activeTech').textContent,
+          hours:document.getElementById('hours').value,discount:document.getElementById('discount').value,
+          offset:document.getElementById('flexWeek').selectedIndex,pieces:document.getElementById('pieces').value});
+        location.href='/app?'+q+'#flex';return
+      }
       if(a.id==='uploadNow'||a.matches('a[href="/app#nieuw"],a[data-tech],a[data-mode]')){
         e.preventDefault();e.stopImmediatePropagation();
         const q=new URLSearchParams();
@@ -88,6 +124,23 @@ async def post(action:str,req:Request,res:Response):
     return result
 
 def reminders(s):
+    # Alleen suggesties. Zonder een keuze van de koper krijgt niemand toegang.
+    for r in s.many("SELECT * FROM requests WHERE state IN ('open','draft')"):
+        if r['deadline']<today().isoformat():
+            s.sql("UPDATE requests SET state='closed' WHERE id=?",r['id'])
+            notify(s,r['buyer'],'Aanvraag verlopen','Maak indien gewenst een herhaalaanvraag.',r['id'])
+            for inv in s.many('SELECT supplier FROM invitations WHERE request=? AND sent IS NOT NULL',r['id']):
+                notify(s,inv['supplier'],'Aanvraag verlopen','De termijn is verstreken.','werk')
+            continue
+        refresh(s,r)
+        if r['state']=='open' and now()-r['created']>=48*3600 and not s.one('SELECT b.id FROM bids b JOIN invitations i ON b.invitation=i.id WHERE i.request=?',r['id']):
+            notify(s,r['buyer'],'Nog geen offertes','Bekijk je aanvraag en eventuele andere voorstellen.',r['id'],'nobids'+r['id'])
+    for o in s.many("SELECT * FROM orders WHERE state='done' AND rating IS NULL"):
+        notify(s,s.get('requests',o['request'])['buyer'],'Hoe verliep de levering?','Beoordeel de uitgevoerde opdracht.',o['request'],'rating'+o['id'])
+    for task in s.many("SELECT id,company FROM machines WHERE active=1"):
+        for f in s.many("SELECT id FROM capacity WHERE machine=? AND state='open' AND week=?",task['id'],(today()+timedelta(days=1)).isoformat()):
+            notify(s,task['company'],'Productieweek begint morgen','Controleer de resterende vrije uren.','flex','week'+f['id'])
+    s.sql('DELETE FROM tokens WHERE expires<=?',now())
     for r in s.many("SELECT * FROM requests WHERE state='open'"):
         for i in s.many('SELECT * FROM invitations WHERE request=? AND sent IS NOT NULL AND declined=0',r['id']):
             bid=s.one('SELECT * FROM bids WHERE invitation=?',i['id'])
