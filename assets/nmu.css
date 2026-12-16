@@ -226,3 +226,6 @@ html:has(#viewer[open]){overflow:hidden}
  #steps article p{font-size:.92rem;line-height:1.5}
  #steps{gap:10px}
 }
+.hero .trialHint strong{color:#e3defc;font-weight:600;display:inline-block;margin-bottom:3px}
+.heroText .buttons .btn{padding-inline:clamp(12px,1.3vw,22px);gap:8px}
+@media(min-width:681px) and (max-width:1180px){.heroText .buttons .btn{font-size:.87rem}.heroText .buttons .icon{display:none}}
