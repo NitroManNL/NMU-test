@@ -97,7 +97,7 @@ assert 'href="mijn-nmu.html" class="account"' in home and 'href="#mijn-nmu">Mijn
 logo=next(l for l in home.splitlines() if l.startswith('<a class="brand"')).replace('href="#home"','href="./"')
 for n,(slug,title,intro,h1,a,h2,b) in enumerate(pages):
     maker=n>5
-    cta='Probeer NMU Flex' if n==6 else 'Profiel maken' if maker else 'Aanvraag maken'
+    cta='Probeer NMU Flex' if n==6 else 'Profiel maken' if maker else 'Aanvraag starten'
     target='./#flex' if n==6 else './#aansluiten' if maker else f'./?bewerking={n}#offerte'
     preview='?fabrikant#flex' if n==6 else '?fabrikant#werk' if maker else '?inkoper#aanvragen'
     label='Voor fabrikanten' if maker else 'Voor opdrachtgevers'

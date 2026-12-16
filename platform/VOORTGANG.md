@@ -2,6 +2,10 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Knoppen voor deelname · 16 december 2026
+
+De homepage gebruikt ‘Vind een fabrikant’ en ‘Word fabrikant bij NMU’. De navigatie, het formulier en de gidsen gebruiken ‘Aanvraag starten’. De routes en de verwerking van gegevens blijven gelijk.
+
 ## Kortere route naar deelname · 16 december 2026
 
 De homepage biedt direct een aanvraag en een fabrikantenprofiel. De oude links naar opdrachtgevers en fabrikanten openen nu de juiste drie stappen onder ‘Zo werkt NMU’. De voorbeelden openen op verzoek. De pilotinformatie en veelgestelde vragen staan bij Over NMU. De aanvraag werkt met een omschrijving of tekening. NMU Flex behoudt de weekkeuze en berekening. Er zijn geen wijzigingen in opslag, registratie of koppelingen. Publiceer voor deze wijziging alleen de gegenereerde index.html en assets/nmu.css. De bestaande momentopname van Mijn NMU blijft staan.
