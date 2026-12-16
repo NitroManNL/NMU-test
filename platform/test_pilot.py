@@ -38,7 +38,12 @@ class Pilot(unittest.TestCase):
     return client
 
  def machine(self,x,t):
-    return self.api(x,'machine',name='Machine',tech=t,materials=['Staal'],minimum=1,maximum=500,x=3000,y=1200,z=600)
+    key=self.api(x,'machine',name='Machine',tech=t,materials=['Staal'],minimum=1,maximum=500,x=3000,y=1200,z=600)
+    self.activate_shop(x)
+    return key
+ def activate_shop(self,x):
+    info=self.state(x)['company']
+    if not info['available']:self.api(x,'profile',name=info['name'],town='Breda',lead=5,available=True)
  def request(self,t,thickness=200):
     p=dict(item='Plaat',revision='B',qty=10,tech=t,material='Staal',x=100,y=200,z=thickness,files=[dict(ext='pdf',data='dGVzdA==')])
     return self.api(self.a,'new',parts=[p,dict(p,item='Beugel',qty=5)],title='Project',cert='',planning='Flex',deadline=self.date,nda=True)
@@ -146,6 +151,7 @@ class Pilot(unittest.TestCase):
         self.assertFalse(self.row(self.a,req)['offers'])
         machine=dict(name='Machine',tech=tech,materials=['Staal'],minimum=1,maximum=30,x=1700,y=1200,z=600)
         m=self.api(self.b,'machine',**machine)
+        self.activate_shop(self.b)
         server.maintenance()
         self.assertFalse(self.row(self.a,req)['offers'])
         opts={k:([v] if isinstance(v,str) else v) for k,v in d.items()}
@@ -213,6 +219,47 @@ class Pilot(unittest.TestCase):
     self.assertEqual(self.row(self.a,key)['state'],'closed')
     self.assertEqual(self.state(self.b)['requests'],[])
 
+ def test_selfservice(self):
+    self.machine(self.b,TECH[2])
+    self.machine(self.c,TECH[2])
+    self.api(self.b,'profile',name='Fabriek',town='Zwolle',lead=2,domestic=True,available=True,digestmail=True)
+    part=dict(article='ART-17',item='Flens',revision='A',tech=TECH[2],material='Staal',qty=10,x=50,y=40,z=200)
+    key=self.api(self.a,'new',folder='Privé',title='Frame',planning='Express',domestic=True,parts=[part],deadline=self.date)
+    r=self.row(self.a,key)
+    self.assertEqual(len(r['offers']),1)
+    i=r['offers'][0]
+    self.assertEqual(i['match']['score'],85)
+    self.api(self.a,'send',id=key,invites=[i['id']])
+    other=self.row(self.b,key)
+    self.assertNotIn('folder',other)
+    self.assertNotIn('article',other['parts'][0])
+    pid=r['parts'][0]['id']
+    d=dict(id=i['id'],units={pid:800},setup=100,shipping=200,delivery=self.date,valid=self.date)
+    self.api(self.b,'bid',422,extras={pid:dict(tiers={'11':90})},**d)
+    self.api(self.b,'bid',extras={pid:dict(tiers={'50':600},alternative='Rvs')},**d)
+    offer=self.row(self.a,key)['offers'][0]
+    self.assertEqual(offer['bid']['extras'][pid]['tiers']['50'],600)
+    self.assertEqual(offer['bid']['total'],8300)
+    self.api(self.a,'preference',403,id=i['id'],preference='exclude')
+    self.api(self.a,'award',id=i['id'])
+    self.api(self.a,'preference',id=i['id'],preference='exclude')
+    self.assertEqual(len(self.row(self.a,self.request(TECH[2]))['offers']),1)
+    with db() as s:
+        server.reminders(s)
+        server.reminders(s)
+        self.assertEqual(s.one("SELECT count(*) n FROM notifications WHERE subject='Je weekoverzicht'")['n'],1)
+
+ def test_support(self):
+    key=self.api(self.b,'support',topic='Bestanden',body='Bestand kan niet open')
+    self.api(self.a,'resolve',403,id=key,answer='Onbevoegd')
+    self.assertFalse(self.state(self.c)['support'])
+    with db() as s:
+        s.sql("UPDATE users SET role='admin' WHERE email='test3@example.invalid'")
+    self.assertEqual(len(self.state(self.d)['admin']['support']),1)
+    self.api(self.d,'resolve',id=key,answer='Probeer STL')
+    self.assertEqual(self.state(self.b)['support'][0]['answer'],'Probeer STL')
+    self.assertFalse(self.state(self.d)['admin']['support'])
+
 class RegisterCheck(unittest.TestCase):
  def test_lookup_without_network(self):
     import httpx,register_check
@@ -222,3 +269,4 @@ class RegisterCheck(unittest.TestCase):
     with httpx.Client(transport=httpx.MockTransport(reply)) as client:
         self.assertEqual(register_check.compare('12345678','TEST','fake',client),'match')
         self.assertEqual(register_check.compare('12345678','Anders','fake',client),'mismatch')
+
