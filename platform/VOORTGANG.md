@@ -2,6 +2,14 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Projectoverdracht · 16 december 2026
+
+[CLAUDE.md](../CLAUDE.md) bundelt de productkeuzes, de rol van beide branches, de belangrijkste bestanden en de lokale testinstructies. De applicatie en de publieke website zijn bij deze overdracht ongewijzigd.
+
+- Alle 29 tests zijn opnieuw geslaagd op Python 3.12 met SQLite in een aparte kopie van [de bronversie](https://github.com/NitroManNL/NMU-test/tree/21a0d0823c04b77336d49463bd745eeb7f843854). Ook `node --check app.js` en `python build_pages.py` zijn geslaagd.
+- De tien gegenereerde pagina’s zijn vergeleken met [de gepubliceerde versie](https://github.com/NitroManNL/NMU-test/tree/f796edc86af278bf3c3598632f6f5fe56aa72a64). Alleen de gegenereerde voorbeeldgegevens in mijn-nmu.html weken af. De oorspronkelijke openbare bestanden blijven behouden.
+- Volgende stap blijft de tijdelijke PostgreSQL-proef met Docker op een geschikte testhost. De huidige omgeving heeft geen Docker.
+
 ## Nieuwe homepagekop · 16 december 2026
 
 **De Nederlandse maakindustrie binnen handbereik.** De introductie legt uit dat je met of zonder tekening kunt beginnen en dat NMU passende fabrikanten zoekt. Ook de beschrijving voor zoekmachines en de deeltekst zijn bijgewerkt. De drie websitetests zijn geslaagd. In WebKit is de kop op 17 schermbreedtes van 320 tot 1440 pixels gecontroleerd. De aanvraagknop opent het formulier zonder verplichte bijlage.
