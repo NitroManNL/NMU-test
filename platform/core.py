@@ -135,7 +135,7 @@ def auth(s,action,d):
         check(re.fullmatch('[0-9]{8}',kvk),'Een KVK-nummer bestaat uit acht cijfers.')
         check(d.get('terms') is True,'Accepteer de pilotafspraken.')
         check(not u and not s.one('SELECT id FROM companies WHERE kvk=?',kvk),'Account of bedrijf al bekend. Vraag een uitnodiging aan de beheerder.')
-        c=s.add('companies',name=field(d,'business'),kvk=kvk,created=now())
+        c=s.add('companies',name=field(d,'business'),kvk=kvk,created=now(),available=0)
         user=s.add('users',company=c,name=field(d,'name'),email=email,password=password(field(d,'password',128)),role='owner',accepted=now())
         invite_mail(s,user,'verify')
         audit(s,{'id':user},action,c)
