@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 NMU_DATA=/data
 COPY platform/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt "psycopg[binary]>=3.2,<4" tzdata && useradd --system --uid 10001 pilot && mkdir /data && chown pilot /data
 COPY index.html /srv/nmu/index.html
-COPY platform/core.py platform/server.py platform/market.py platform/schema.sql platform/app.html platform/app.css platform/app.js platform/backup.py ./
+COPY platform/core.py platform/server.py platform/market.py platform/schema.sql platform/app.html platform/app.css platform/app.js platform/backup.py platform/register_check.py ./
 USER pilot
 VOLUME ["/data"]
 EXPOSE 8123
