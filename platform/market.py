@@ -1,28 +1,44 @@
 """Transacties en autorisatie. Eén aanvraag levert maximaal één opdracht op."""
-from core import *
+from features import *
 
-def fits(m,p):
+def fits(s,m,p):
     return (p['tech']==m['tech'] and p['material'] in m['materials'].split(',')
-      and m['minimum']<=p['qty']<=m['maximum'] and all(p[k]<=m[k] for k in 'xyz'))
+      and m['minimum']<=p['qty']<=m['maximum'] and all(p[k]<=m[k] for k in 'xyz') and meets(attributes(s,m['id']),p['attrs']))
 def candidates(s,r,parts):
     result=[]
     for c in s.many('SELECT * FROM companies WHERE active=1 AND available=1 AND id<>?',r['buyer']):
         if r['cert'] and r['cert'].lower() not in [v.strip().lower() for v in c['certs'].split(',')]:continue
         machines=s.many('SELECT * FROM machines WHERE company=? AND active=1',c['id'])
-        if not all(any(fits(m,p) for m in machines) for p in parts):continue
+        if not all(any(fits(s,m,p) for m in machines) for p in parts):continue
         flex=flex_for(s,c['id'],r,parts)
-        result.append((bool(flex),secrets.token_hex(4),c['id']))
-    return [x[2] for x in sorted(result,reverse=True)[:5]]
+        score=reputation(s,c['id'])
+        result.append((bool(flex),score['ontime'] if score['count']>=3 else 90,digest(r['id']+c['id']),c['id']))
+    ids=[x[-1] for x in sorted(result,reverse=True)]
+    return ids
 def flex_for(s,c,r,parts):
     if r['planning']!='Flex':return []
     rows=s.many("""SELECT m.*,f.id AS flexid,f.week,f.hours,f.discount FROM capacity f JOIN machines m ON m.id=f.machine
       WHERE m.company=? AND m.active=1 AND f.state='open' AND f.week BETWEEN ? AND ?""",c,today().isoformat(),r['deadline'])
-    return [v for v in rows if all(fits(v,p) for p in parts) and sum(p['qty'] for p in parts)<=v['maximum']]
-def parts_for(s,r):return s.many('SELECT * FROM parts WHERE request=? ORDER BY position',r['id'])
+    for v in rows:v["hours"]=remaining(s,v)
+    return [v for v in rows if v["hours"]>0 and all(fits(s,v,p) for p in parts) and sum(p['qty'] for p in parts)<=v['maximum']]
+def parts_for(s,r):
+    return [dict(p,attrs=attributes(s,p['id'])) for p in s.many('SELECT * FROM parts WHERE request=? ORDER BY position',r['id'])]
+
 def refresh(s,r):
+    old=s.many('SELECT * FROM invitations WHERE request=?',r['id'])
+    sent=[i for i in old if i['sent']]
+    seen={i['supplier'] for i in sent}
+    ids=[k for k in candidates(s,r,parts_for(s,r)) if k not in seen][:5-len(sent)]
+    record_matches(s,r,ids)
+    pending=[i for i in old if not i['sent']]
+    if set(ids)=={i['supplier'] for i in pending}:return
     s.sql('DELETE FROM invitations WHERE request=? AND sent IS NULL',r['id'])
-    for n,c in enumerate(candidates(s,r,parts_for(s,r))):
-        s.add('invitations',request=r['id'],supplier=c,alias=chr(65+n))
+    aliases=[v for v in 'ABCDE' if v not in {i['alias'] for i in sent}]
+    for alias,c in zip(aliases,ids):
+        s.add('invitations',request=r['id'],supplier=c,alias=alias)
+    if ids and (r['state']=='open' or not old and now()-r['created']>5):
+        notify(s,r['buyer'],'Nieuwe voorstellen','Kies zelf wie je uitnodigt.',r['id'],'match'+r['id']+digest(str(ids)))
+
 def access(s,u,r):
     if u['company']==r['buyer']:return True
     i=s.one('SELECT * FROM invitations WHERE request=? AND supplier=? AND sent IS NOT NULL',r['id'],u['company'])
@@ -50,12 +66,23 @@ def new_request(s,c,d):
     check(isinstance(items,list) and 1<=len(items)<=30 and all(isinstance(p,dict) for p in items))
     plan=field(d,'planning')
     check(plan in ('Express','Standard','Flex'))
+    contact_guard(s,c,field(d,'title'),field(d,'cert',80,True))
     rid=s.add('requests',buyer=c,title=field(d,'title'),deadline=day(d,'deadline'),planning=plan,nda=int(d.get('nda') is True),cert=field(d,'cert',80,True),created=now())
     for n,p in enumerate(items):
         check(p.get('tech') in TECH and p.get('material') in METALS)
         pid=s.add('parts',request=rid,item=field(p,'item'),revision=field(p,'revision',32),qty=number(p,'qty'),tech=p['tech'],material=p['material'],specs=field(p,'specs',1200,True),position=n,**dimensions(p))
+        store_attrs(s,pid,p)
+        contact_guard(s,c,p['item'],p['revision'],p.get('specs',''))
+        reuse=p.get('reuse',[])
+        check(isinstance(reuse,list) and len(reuse)<=8 and all(isinstance(v,str) for v in reuse))
+        for fid in reuse:
+            source=s.get('drawings',fid)
+            old=s.get('parts',source['part'])
+            require(s.get('requests',old['request'])['buyer']==c)
+            check(old['revision']==p['revision'] and old['item']==p['item'] and old['tech']==p['tech'],'Bij een andere revisie of ander artikel moet je de juiste bestanden opnieuw toevoegen.')
+            s.add('drawings',part=pid,ext=source['ext'],data=source['data'])
         files=p.get('files',[])
-        check(isinstance(files,list) and len(files)<=8)
+        check(isinstance(files,list) and len(files)+len(reuse)<=8)
         for f in files:
             check(isinstance(f,dict) and f.get('ext') in ('step','stp','dxf','dwg','pdf','xlsx','csv'),'Bestandstype niet toegestaan.')
             try:content=base64.b64decode(field(f,'data',15000000),validate=True)
@@ -75,17 +102,41 @@ def make_bid(s,i,r,d):
     delivery,valid=day(d,'delivery'),day(d,'valid')
     check(valid<=delivery<=r['deadline'],'Controleer geldigheid, leverdatum en deadline.')
     cap=field(d,'capacity',30,True) or None
-    discount=0
+    hours=discount=0
     if cap:
         choice=next((x for x in flex_for(s,i['supplier'],r,parts) if x['flexid']==cap),None)
         check(choice and choice['week']<=delivery and valid<=choice['week'],'De gekozen productieperiode past niet meer.')
+        hours=number(d,'hours',1,choice['hours']) if 'hours' in d else choice['hours']
         discount=choice['discount']
     gross=setup+shipping+sum(p['qty']*prices[p['id']] for p in parts)
     saving=(gross*discount+5000)//10000
-    check(not s.one('SELECT id FROM bids WHERE invitation=?',i['id']),'Deze offerte is al ingediend.')
-    b=s.add('bids',invitation=i['id'],delivery=delivery,valid=valid,setup=setup,shipping=shipping,discount=discount,saving=saving,total=gross-saving,capacity=cap,conditions=field(d,'conditions',800,True),created=now())
+    conditions=field(d,'conditions',800,True)
+    contact_guard(s,i['supplier'],conditions)
+    old=s.one('SELECT * FROM bids WHERE invitation=?',i['id'])
+    payload=dict(delivery=delivery,valid=valid,setup=setup,shipping=shipping,discount=discount,saving=saving,total=gross-saving,capacity=cap,conditions=conditions,created=now())
+    if old:
+        b=old['id']
+        check(d.get('version')==version(s,b),'Deze offerte is al gewijzigd. Vernieuw het overzicht.')
+        s.add('versions',bid=b,snapshot=json.dumps(bid_view(s,old)),created=now())
+        s.sql('DELETE FROM prices WHERE bid=?',b)
+        s.sql('DELETE FROM flex_quotes WHERE bid=?',b)
+        s.sql('UPDATE bids SET '+','.join(k+'=?' for k in payload)+' WHERE id=?',*payload.values(),b)
+    else:
+        b=s.add('bids',invitation=i['id'],**payload)
+    if cap:s.sql('INSERT INTO flex_quotes VALUES(?,?)',b,hours)
     for k,v in prices.items():s.sql('INSERT INTO prices VALUES(?,?,?)',b,k,v)
     notify(s,r['buyer'],'Offerte ontvangen','Bekijk de prijs en leverdatum in Mijn NMU.',r['id'])
+
+def version(s,key):
+    return s.one('SELECT count(*) n FROM versions WHERE bid=?',key)['n']+1
+
+def bid_view(s,b):
+    v=public(b,'capacity')
+    v['version']=version(s,b['id'])
+    v['hours']=hours_for(s,b)
+    v['units']={x['part']:x['unit'] for x in s.many('SELECT * FROM prices WHERE bid=?',b['id'])}
+    if b['capacity']:v['week']=s.get('capacity',b['capacity'])['week']
+    return v
 
 def change(s,u,action,d):
     c=u['company']
@@ -121,13 +172,20 @@ def change(s,u,action,d):
         require(owner and member['company']==c and member['role']=='member')
         s.sql('UPDATE users SET active=1-active WHERE id=?',ident)
         s.sql('DELETE FROM tokens WHERE person=?',ident)
-    elif action=='machine':
+    elif action in ('machine','updateMachine'):
         require(owner)
         metals=d.get('materials')
         check(isinstance(metals,list) and metals and all(v in METALS for v in metals) and d.get('tech') in TECH)
         low,high=number(d,'minimum'),number(d,'maximum')
         check(low<=high)
-        ident=s.add('machines',company=c,name=field(d,'name'),tech=d['tech'],materials=','.join(metals),minimum=low,maximum=high,**dimensions(d))
+        values=dict(name=field(d,'name'),tech=d['tech'],materials=','.join(metals),minimum=low,maximum=high,**dimensions(d))
+        if action=='updateMachine':
+            m=s.get('machines',ident)
+            require(m['company']==c and m['active'])
+            check(m['tech']==d['tech'],'Archiveer de machine als de bewerking verandert.')
+            s.sql('UPDATE machines SET '+','.join(k+'=?' for k in values)+' WHERE id=?',*values.values(),ident)
+        else:ident=s.add('machines',company=c,**values)
+        store_attrs(s,ident,d,True)
     elif action=='retire':
         require(owner and s.get('machines',ident)['company']==c)
         s.sql('UPDATE machines SET active=0 WHERE id=?',ident)
@@ -135,10 +193,15 @@ def change(s,u,action,d):
     elif action=='capacity':
         m=s.get('machines',field(d,'machine'))
         require(owner and m['company']==c and m['active'])
-        week=day(d,'week')
-        check(date.fromisoformat(week).weekday()==0,'Kies de maandag van de productieweek.')
-        check(not s.one('SELECT id FROM capacity WHERE machine=? AND week=?',m['id'],week),'Deze week staat al in de kalender.')
-        ident=s.add('capacity',machine=m['id'],week=week,hours=number(d,'hours',1,168),discount=number(d,'discount',0,3000))
+        ident=add_week(s,d,m)
+    elif action=='editFlex':
+        f=s.get('capacity',ident)
+        m=s.get('machines',f['machine'])
+        require(owner and m['company']==c and m['active'] and f['week']>=today().isoformat())
+        used=booked(s,ident)
+        hours=number(d,'hours',max(1,used),168)
+        state='booked' if used==hours else ('closed' if f['state']=='closed' else 'open')
+        s.sql('UPDATE capacity SET hours=?,discount=?,state=? WHERE id=?',hours,number(d,'discount',0,3000),state,ident)
     elif action=='toggleFlex':
         f=s.get('capacity',ident)
         m=s.get('machines',f['machine'])
@@ -154,15 +217,19 @@ def change(s,u,action,d):
             for i in s.many('SELECT supplier FROM invitations WHERE request=? AND sent IS NOT NULL',ident):
                 notify(s,i['supplier'],'Aanvraag gesloten','De inkoper heeft de aanvraag gesloten.',ident)
         else:
-            require(r['state']=='draft')
+            require(r['state'] in ('draft','open'))
             check(r['deadline']>=today().isoformat(),'De deadline is verstreken.')
             if action=='match':refresh(s,r)
             else:
                 ids=d.get('invites')
                 check(isinstance(ids,list) and 1<=len(ids)<=5 and all(isinstance(k,str) for k in ids) and len(set(ids))==len(ids),'Kies één tot vijf fabrikanten.')
+                sent=s.one('SELECT count(*) AS n FROM invitations WHERE request=? AND sent IS NOT NULL',ident)['n']
+                check(sent+len(ids)<=5,'Maximaal vijf ontvangers per aanvraag.')
+                valid=candidates(s,r,parts_for(s,r))
                 for k in ids:
                     i=s.get('invitations',k)
-                    require(i['request']==ident)
+                    require(i['request']==ident and not i['sent'])
+                    check(i['supplier'] in valid,'De mogelijkheden zijn gewijzigd. Zoek opnieuw.')
                     supplier=s.get('companies',i['supplier'])
                     check(supplier['active'] and supplier['available'],'Zoek opnieuw naar beschikbare fabrikanten.')
                     s.sql('UPDATE invitations SET sent=? WHERE id=?',now(),k)
@@ -179,6 +246,7 @@ def change(s,u,action,d):
             require(not r['nda'] or i['accepted'])
             if r['state']=='awarded':require(s.one('SELECT o.id FROM orders o JOIN bids b ON b.id=o.bid WHERE b.invitation=?',ident))
             body=field(d,'body',1500)
+            if r['state']!='awarded':contact_guard(s,c,body)
             s.add('messages',sender=u['id'],invitation=ident,body=body,created=now())
             notify(s,other,'Nieuw bericht','Lees het bericht in de aanvraag.',r['id'])
         else:
@@ -193,14 +261,21 @@ def change(s,u,action,d):
                 notify(s,other,'Uitnodiging afgewezen','Een fabrikant ziet af van een offerte.',r['id'])
             elif action=='bid':
                 access(s,u,r)
+                check(c in candidates(s,r,parts_for(s,r)),'Je profiel past niet meer bij deze aanvraag.')
                 make_bid(s,i,r,d)
             else:
                 b=s.one('SELECT * FROM bids WHERE invitation=?',ident)
                 check(b and b['valid']>=today().isoformat() and s.get('companies',other)['active'],'Deze offerte is niet meer beschikbaar.')
+                check(d.get('version',1)==version(s,b['id']),'Deze offerte is gewijzigd. Controleer eerst de nieuwe prijs.')
                 if b['capacity']:
-                    check(s.sql("UPDATE capacity SET state='booked' WHERE id=? AND state='open' AND week>=?",b['capacity'],today().isoformat()).rowcount==1,'Productieweek niet meer beschikbaar.')
+                    cap=s.get('capacity',b['capacity'])
+                    left=remaining(s,cap)
+                    used=hours_for(s,b)
+                    check(cap['state']=='open' and cap['week']>=today().isoformat() and left>=used,'Onvoldoende vrije uren. Vraag een aangepaste offerte.')
+                    if left==used:s.sql("UPDATE capacity SET state='booked' WHERE id=?",cap['id'])
                 s.sql("UPDATE requests SET state='awarded' WHERE id=?",r['id'])
-                s.add('orders',bid=b['id'],request=r['id'],created=now())
+                order=s.add('orders',bid=b['id'],request=r['id'],created=now())
+                s.add('milestones',order_id=order,state='confirmed',created=now())
                 notify(s,c,'Opdracht bevestigd','De contactgegevens staan klaar.',r['id'])
                 for v in s.many('SELECT * FROM invitations WHERE request=? AND sent IS NOT NULL',r['id']):
                     won=v['id']==ident
@@ -217,6 +292,7 @@ def change(s,u,action,d):
             state={'confirmed':'production','production':'shipped','shipped':'done'}.get(o['state'])
             require(state and buyer==(state=='done'))
             s.sql('UPDATE orders SET state=?,delivered=? WHERE id=?',state,now() if state=='done' else None,ident)
+            s.add('milestones',order_id=ident,state=state,created=now())
             supplier=s.get('invitations',s.get('bids',o['bid'])['invitation'])['supplier']
             notify(s,supplier if buyer else r['buyer'],'Orderstatus gewijzigd','Bekijk de voortgang van je opdracht.',r['id'])
         ident=r['id']
@@ -235,13 +311,16 @@ def snapshot(s,u):
       team=s.many('SELECT name,email,role,active,id,verified FROM users WHERE company=?',c) if u['role']=='owner' else [],
       notices=s.many("SELECT subject,body,seen,target,created FROM notifications WHERE person=? AND target NOT LIKE '@%' ORDER BY created DESC LIMIT 100",u['id']),
       requests=[])
+    result.update(rules=RULES,fields=FIELDS,commercial=report(s,c))
+    for machine in result['machines']:machine['attrs']=attributes(s,machine['id'])
+    for f in result['calendar']:f['remaining']=remaining(s,f)
     result['performance']=s.one('''SELECT count(*) AS completed, AVG(o.rating) AS score FROM orders o
        JOIN bids b ON b.id=o.bid JOIN invitations i ON i.id=b.invitation WHERE i.supplier=? AND o.state='done' ''',c)
     result['sales']=s.one('''SELECT count(*) AS invited, count(b.id) AS quoted,count(o.id) AS won
        FROM invitations i LEFT JOIN bids b ON b.invitation=i.id LEFT JOIN orders o ON o.bid=b.id
        WHERE i.supplier=? AND i.sent IS NOT NULL''',c)
     if u['role']=='admin':
-        result['admin']=dict(companies=s.many('SELECT * FROM companies ORDER BY created DESC'),
+        result['admin']=dict(commercial=report(s),companies=s.many('SELECT * FROM companies ORDER BY created DESC'),
           events=s.many('SELECT action,created FROM events ORDER BY created DESC LIMIT 60'),
           counts=[s.one('SELECT count(*) n FROM '+t)['n'] for t in ['companies','requests','bids','orders']],
           unmatched=s.one('SELECT count(*) n FROM requests r WHERE NOT EXISTS (SELECT id FROM invitations WHERE request=r.id)')['n'],
@@ -254,6 +333,7 @@ def snapshot(s,u):
         o=s.one('SELECT * FROM orders WHERE request=?',r['id'])
         winner=s.get('bids',o['bid'])['invitation'] if o else None
         if not buyer and (r['state']=='closed' or (o and winner!=inv[0]['id'])):continue
+        if o:o['timeline']=s.many('SELECT state,created FROM milestones WHERE order_id=? ORDER BY created',o['id'])
         row=dict(public(r,'buyer'),own=buyer,parts=[],offers=[],order=o)
         locked=not buyer and r['nda'] and not inv[0]['accepted']
         if locked:row['title']='Vertrouwelijke aanvraag'
@@ -263,10 +343,11 @@ def snapshot(s,u):
                 files=s.many('SELECT id,ext FROM drawings WHERE part=?',p['id'])
                 row['parts'].append(dict(p,files=files))
         for i in inv:
-            if r['state']!='draft' and not i['sent']:continue
+            if r['state'] not in ('draft','open') and not i['sent']:continue
             item=public(i,'supplier','signer')
             supplier=s.get('companies',i['supplier'])
             item['certs']=supplier['certs']
+            item['performance']=reputation(s,i['supplier'])
             item['rating']=s.one('''SELECT ROUND(AVG(o.rating),1) AS score FROM orders o JOIN bids b ON b.id=o.bid
                 JOIN invitations v ON b.invitation=v.id WHERE v.supplier=?''',i['supplier'])['score']
             flex=flex_for(s,i['supplier'],r,parts_for(s,r))
@@ -280,9 +361,14 @@ def snapshot(s,u):
                 WHERE invitation=? ORDER BY m.created''',c,i['id'])
             b=s.one('SELECT * FROM bids WHERE invitation=?',i['id'])
             if b:
-                item['bid']=public(b,'capacity')
+                item['bid']=bid_view(s,b)
+                item['bid']['history']=[json.loads(h['snapshot']) for h in s.many('SELECT snapshot FROM versions WHERE bid=? ORDER BY created',b['id'])]
+                if not buyer:item['bid']['capacity']=b['capacity']
+                item['bid']['usable']=b['valid']>=today().isoformat() and bool(supplier['active'])
+                if b['capacity']:
+                    cap=s.get('capacity',b['capacity'])
+                    item['bid']['usable'] &= cap['state']=='open' and cap['week']>=today().isoformat() and remaining(s,cap)>=item['bid']['hours']
                 item['bid']['saved']=bool(s.one('SELECT bid FROM bookmarks WHERE company=? AND bid=?',c,b['id']))
-                item['bid']['units']={x['part']:x['unit'] for x in s.many('SELECT * FROM prices WHERE bid=?',b['id'])}
             row['offers'].append(item)
         result['requests'].append(row)
     return result
