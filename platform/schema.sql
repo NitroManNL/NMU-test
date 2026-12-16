@@ -98,3 +98,31 @@ CREATE TABLE IF NOT EXISTS milestones(
 CREATE INDEX IF NOT EXISTS quotes_by_period ON bids(capacity);
 CREATE INDEX IF NOT EXISTS events_by_action ON events(action,created);
 CREATE INDEX IF NOT EXISTS versions_by_bid ON versions(bid,created);
+
+CREATE TABLE IF NOT EXISTS workshops(
+ company TEXT PRIMARY KEY REFERENCES companies, town TEXT NOT NULL, domestic INTEGER NOT NULL,
+ lead INTEGER NOT NULL, digestmail INTEGER NOT NULL, flexmail INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sourcing(
+ request TEXT PRIMARY KEY REFERENCES requests, domestic INTEGER NOT NULL, folder TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS catalog(
+ part TEXT PRIMARY KEY REFERENCES parts, article TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS relations(
+ buyer TEXT REFERENCES companies, supplier TEXT REFERENCES companies, preference TEXT NOT NULL,
+ PRIMARY KEY(buyer,supplier)
+);
+CREATE TABLE IF NOT EXISTS bid_options(
+ bid TEXT PRIMARY KEY REFERENCES bids, payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS responses(
+ invitation TEXT PRIMARY KEY REFERENCES invitations, responded BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS support(
+ id TEXT PRIMARY KEY, company TEXT NOT NULL REFERENCES companies, topic TEXT NOT NULL,
+ body TEXT NOT NULL, created BIGINT NOT NULL, answer TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS withdrawals(
+ invitation TEXT PRIMARY KEY REFERENCES invitations, created BIGINT NOT NULL
+);
