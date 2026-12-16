@@ -1,0 +1,11 @@
+**
+!index.html
+!platform/
+platform/**
+!platform/requirements.txt
+!platform/core.py
+!platform/server.py
+!platform/market.py
+!platform/backup.py
+!platform/schema.sql
+!platform/app.*
