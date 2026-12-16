@@ -18,8 +18,9 @@ Het script installeert de afhankelijkheden in .venv, maakt een nieuwe oefendatab
 1. Open met het inkoopaccount de aanvraag Montageplaat. Bekijk de twee offertes, bewaar er één en vergelijk prijs en datum.
 2. Open in een apart browserprofiel het fabrieksaccount. Bevestig de geheimhouding bij Gezette beugel. Stuur de inkoper een bericht en vul een offerte in. Bij Flex mag de geldigheidsdatum niet later zijn dan de start van de productieweek.
 3. Vernieuw de pagina van de inkoper, kies een offerte en controleer de contactgegevens. Start als fabrikant de productie en bevestig verzending. Bevestig als inkoper de ontvangst en geef een beoordeling.
-4. Bekijk onder Onderdelen de prijzen per revisie en maak een herhaalaanvraag. Bestanden moeten opnieuw worden toegevoegd.
-5. Meld aan als beheerder om totalen, blokkeringen en activiteit te bekijken. De beheerder krijgt via het dashboard geen toegang tot tekeningen en offertes van andere bedrijven.
+4. Bekijk onder Onderdelen de prijzen per revisie en maak een herhaalaanvraag. Selecteer bij dezelfde revisie een bestaande tekening en controleer deze voor verzending.
+5. Plan bij NMU Flex meerdere weken voor één machine. Geef in een Flex-offerte het aantal benodigde uren op. Controleer na gunning de resterende uren in de kalender.
+6. Meld aan als beheerder om totalen, blokkeringen en activiteit te bekijken. De beheerder krijgt via het dashboard geen toegang tot tekeningen en offertes van andere bedrijven.
 
 Verschillende tabs van dezelfde browser delen de inlogcookie. Gebruik verschillende browserprofielen of log tussendoor uit. Meldingen vernieuwen bij navigeren of herladen.
 
@@ -29,6 +30,7 @@ Verschillende tabs van dezelfde browser delen de inlogcookie. Gebruik verschille
 | --- | --- |
 | core.py | Database, accounts, sessies, wachtwoorden, TOTP en postbus |
 | schema.sql | Relationeel schema met bedrijf, aanvraag, onderdelen, offertes, orders en auditlog |
+| features.py | Technische eisen, Flex-uren, contactcontrole en statistieken |
 | market.py | Autorisatie, matching, Flex, offertes, berichten en orderstatus |
 | server.py | FastAPI, publieke site, applicatie, bestandsdownloads en onderhoudscommando's |
 | app.html, app.css, app.js | Nederlandstalige gebruikersomgeving zonder externe scripts |
