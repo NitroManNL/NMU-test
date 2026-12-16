@@ -2,6 +2,7 @@
 from market import *
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse,HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 from collections import deque
 import backup,delivery
@@ -39,6 +40,7 @@ async def maintenance_loop():
         await asyncio.sleep(900)
 
 app=FastAPI(lifespan=startup,docs_url=None,redoc_url=None,openapi_url=None)
+app.mount('/assets',StaticFiles(directory=ROOT.parent/'assets'),name='assets')
 attempts={}
 @app.middleware('http')
 async def guard(req:Request,call):

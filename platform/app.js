@@ -282,7 +282,7 @@ function dashboard(all,buys,jobs,orders,income){
  const buyerCard=card('Mijn aanvragen',rows(buys.slice(0,4))+link('aanvragen','Alle aanvragen →'));
  const sellerCard=card('Werk vinden',rows(jobs.slice(0,4))+link('werk','Alle uitnodigingen →'));
  const intro=head('Welkom, '+S.user.name.split(' ')[0],S.company.name+' · '+new Date(S.today+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}));
- let body=intro+stats(summary)+taskPanel(all);
+ let body='<div class="welcome">'+intro+'</div>'+stats(summary)+taskPanel(all);
  if(buying)body+='<div class="cols">'+buyerCard+purchaseCard(purchased)+'</div>';
  if(production){
   const chart=S.commercial.invited||S.commercial.quotes||S.commercial.orders?trend(S.commercial.trend):empty('Je eerste uitnodigingen en offertes verschijnen hier.');
@@ -297,9 +297,17 @@ function purchaseCard(orders){
    const key=techs.length===1?techs[0]:'Combinatie';
    sums.set(key,(sums.get(key)||0)+won(r).total)
  }
- const detail=[...sums].sort((a,b)=>b[1]-a[1]).map(([tech,amount])=>
-  '<div class="purchaseItem"><div class="row spread"><span>'+esc(techLabel(tech))+'</span>'+money(amount)+'</div><div class="track"><div style="width:'+(value?100*amount/value:0)+'%"></div></div></div>').join('');
- return card('Inkoop per bewerking',detail?'<p>'+orders.length+' '+(orders.length===1?'opdracht':'opdrachten')+' · gegund, excl. btw</p>'+detail+link('orders','Bekijk opdrachten →'):empty('Zodra je een offerte kiest, zie je hier de inkoopwaarde per bewerking.')+link('nieuw','Maak een aanvraag →'))
+ const colors=['#6545ec','#098877','#3674ce','#be5a34','#9961ad'];
+ let end=0;
+ const stops=[];
+ const detail=[...sums].sort((a,b)=>b[1]-a[1]).map(([tech,amount],i)=>{
+  const start=end,color=colors[i%colors.length];
+  end+=value?100*amount/value:0;
+  stops.push(color+' '+start+'% '+end+'%');
+  return '<div class="slice"><i style="background:'+color+'"></i><span>'+esc(techLabel(tech))+'</span>'+money(amount)+'</div>';
+ }).join('');
+ const ring='<div class="ring" aria-hidden="true" style="background:conic-gradient('+(value?stops.join(','):'#ddd 0% 100%')+')"><strong>'+orders.length+'</strong></div>';
+ return card('Inkoop per bewerking',detail?'<p>'+orders.length+' '+(orders.length===1?'opdracht':'opdrachten')+' · gegund, excl. btw</p><div class="breakdown">'+ring+'<div>'+detail+'</div></div>'+link('orders','Bekijk opdrachten →'):empty('Zodra je een offerte kiest, zie je hier de inkoopwaarde per bewerking.')+link('nieuw','Maak een aanvraag →'))
 }
 function notices(max=100){return S.notices.slice(0,max).map(n=>line(link(n.target||'overzicht',n.subject)+'<small>'+esc(n.body)+'</small>',(n.seen?'':tag('Nieuw'))+esc(date(n.created)))).join('')||empty('Je hebt nog geen meldingen.')}
 const dayLabel=d=>d?d.slice(0,10).split('-').reverse().join('-'):'–';

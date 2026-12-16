@@ -12,6 +12,14 @@ class Website(unittest.TestCase):
         cls.public = (Path(__file__).resolve().parent.parent / 'index.html').read_text()
         cls.private = server.home().body.decode()
 
+    def test_visual_assets(self):
+        for source in (self.public, self.private):
+            for name in ('assets/nmu.css', 'assets/viewer.js', 'id="viewer"', 'id="weekGrid"', 'id="partPicks"'):
+                self.assertIn(name, source)
+        directory = Path(__file__).resolve().parent.parent / 'assets'
+        for name in ('nmu.css', 'viewer.js', 'werkplaats.webp', *(f'part{i}.js' for i in range(4))):
+            self.assertGreater((directory / name).stat().st_size, 1000)
+
     def test_trial_routes(self):
         for href in ('#offerte', '#aansluiten', '#mijn-nmu'):
             self.assertIn(f'href="{href}"', self.public)

@@ -165,3 +165,55 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 12px 2px 2px}
 details[open]>summary:before{transform:rotate(45deg)}
 @media(max-width:610px){.rolePicker a{padding:6px 12px}.bar{gap:12px}.workItem{padding:12px 0}.pilot{width:100%}}
+
+/* Mijn NMU · pilot 004 */
+@media screen{
+body{background:linear-gradient(115deg,#f8f9fd,#f2f3fb);color:#12152a;min-height:100vh}
+.rail{background:radial-gradient(ellipse at 85% 0%,#29234a,transparent 42%),#101226;color:#fff;border:0}
+.rail .brand,.rail footer a,.rail nav a.on{color:white}
+.rail .brand svg,.rail .logo{fill:#a794ff}
+.rail footer small,.rail nav a{color:#c6cae1}
+.rail footer{border-color:#ffffff21}
+.rail nav a:hover{color:white;background:#ffffff13}
+.rail nav a.on,.stat:first-child,.primary{background:linear-gradient(112deg,#5832dc,#7456f6);box-shadow:0 6px 16px #5631cb24;border-color:transparent}
+.rail nav a.on svg{color:white}
+.rail nav a{border-radius:11px}
+.bar{margin-bottom:20px}
+.welcome{padding:clamp(20px,2vw,32px);border-radius:19px;color:white;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 130%,#6249ce,transparent 52%),linear-gradient(118deg,#11142b,#2c2756)}
+.welcome:after{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 68%,transparent 0 15px,#cabaff44 16px,transparent 17px 26px);mask-image:linear-gradient(105deg,transparent 40%,black);pointer-events:none}
+.welcome p{color:#d5d7ed;margin:0}
+.welcome h1{margin-bottom:7px}
+.card,.stat{border-radius:17px;box-shadow:0 5px 16px #25255906}
+.stat:not(:first-child) strong{color:#232444}
+.stat:first-child{box-shadow:0 7px 18px #3d23e626}
+.stats{gap:12px}
+.breakdown{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:25px 0}
+.ring{display:grid;place-items:center;flex:none;width:112px;height:112px;border-radius:100%}
+.ring:before,.ring strong{grid-area:1/1}
+.ring:before{content:'';background:white;width:76%;height:76%;border-radius:100%}
+.ring strong{font-size:26px;letter-spacing:-.05em}
+.breakdown>div+div{flex:1 1 200px}
+.slice{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:14px;flex-wrap:wrap}
+.slice span{margin-right:auto}.slice i{width:9px;height:9px;border-radius:50%}
+.slice .money{font-size:14px}
+.bucket i{border-radius:6px 6px 0 0}
+.trend .sent,.legend .sent{background:#b4a9ff}
+.trend .bids,.legend .bids{background:#6141dd}
+.trend .orders,.legend .orders{background:#0b9175}
+.progress{counter-reset:stage;gap:12px}
+.progress li{counter-increment:stage;border:0;background:#f4f5fb;border-radius:12px;padding:14px;font-size:14px}
+.progress li:before{content:counter(stage);display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#dfe2ee;margin-bottom:12px;font-weight:bold}
+.progress li.reached{background:#ebfaf5;color:#056751}
+.progress li.reached:before{content:'✓';background:#07846c;color:white}
+.progress li.reached:has(+li:not(.reached)){box-shadow:inset 0 0 0 1px #0e967e}
+.comparison{border-collapse:separate;border-spacing:0;border:1px solid #e6e5f4;border-radius:14px}
+.comparison thead :is(th,td){background:#222341;color:white;padding:16px}
+.comparison tbody th{background:#f7f8fd}
+.comparison td{border-left:1px solid #ebecf4}
+.comparison tbody tr:hover td{background:#f6f4ff}
+.comparison .money{font-variant-numeric:tabular-nums}
+@media(max-width:930px){.rail{padding-bottom:10px}.rail nav a.on{box-shadow:none}.rail footer a{color:#ddd9ff}}
+@media(max-width:540px){.welcome h1{font-size:1.75rem}.stats{gap:8px}.stat{padding:14px 12px}.ring{margin:auto}.breakdown{gap:12px}.progress li{padding:10px}}
+@media(prefers-reduced-motion:no-preference){.btn,.rail nav a,button{transition:box-shadow .18s,background-color .18s}.bucket i{animation:rise .45s ease-out;transform-origin:bottom}@keyframes rise{from{transform:scaleY(.05)}}}
+}
+@media screen and (max-width:540px){.welcome+.stats>.stat:last-child:nth-child(odd){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.welcome+.stats>.stat:last-child:nth-child(odd) strong{margin:0}}

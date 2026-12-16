@@ -1,5 +1,5 @@
 from pathlib import Path
-import tempfile,os,contextlib,io,json
+import shutil,tempfile,os,contextlib,io,json
 Path('local').mkdir(exist_ok=True)
 if os.getenv('NMU_DATABASE_URL'):raise SystemExit('Bouw alleen met synthetische gegevens.')
 tmp=tempfile.TemporaryDirectory(dir='local')
@@ -12,6 +12,10 @@ raw=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003
 assert not any(x in raw for x in ('"password"','"otp"','"token"','"secret"','"session"'))
 out=Path('local/public10')
 out.mkdir(exist_ok=True)
+# Gebruik uitsluitend de publieke, versiebeheerde assets.
+(out/'assets').mkdir(exist_ok=True)
+for name in ['nmu.css','viewer.js','werkplaats.webp',*(f'part{i}.js' for i in range(4))]:
+    shutil.copyfile(Path('../assets')/name,out/'assets'/name)
 js=Path('app.js').read_text()
 js=js[:js.index('async function api')] + """
 const exampleMode=true;
@@ -102,10 +106,10 @@ for n,(slug,title,intro,h1,a,h2,b) in enumerate(pages):
 <style>
 *{{box-sizing:border-box}}body{{margin:0;color:#171625;font:17px/1.58 system-ui,sans-serif}}main,header,footer{{width:min(90%,1050px);margin:auto}}
 a{{color:#512cd7;text-decoration:none;font-weight:650}}a:hover{{text-decoration:underline}}header,.brand,nav{{display:flex;align-items:center;gap:12px;flex-wrap:wrap}}header{{justify-content:space-between;padding:18px 0;border-bottom:1px solid #e8e7f2}}.brand{{font-size:30px;letter-spacing:-2px;color:#191629}}svg{{color:#5935db}}section{{padding:clamp(34px,6vw,76px) 0}}h1,h2{{letter-spacing:-.05em;line-height:1.08}}h1{{font-size:clamp(38px,6vw,68px);max-width:820px;margin:18px 0}}section p{{max-width:720px;font-size:21px}}p{{color:#565668}}strong{{color:#512cd7}}nav a{{padding:12px 18px;border-radius:12px;background:#f2effe}}nav a:first-child{{background:#5331da;color:white}}small{{display:block;margin-top:15px;color:#656477}}article,footer div{{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}article div{{background:#f6f7fb;padding:26px;border-radius:20px}}h2{{margin:0;font-size:26px}}footer{{padding:40px 0}}footer div{{margin-top:20px;font-size:15px}}
-</style></head><body><header>{logo}<a href="mijn-nmu.html">Mijn NMU →</a></header>
-<main><section><strong>{label} &nbsp; / &nbsp; Gratis pilot</strong><h1>{title}</h1><p>{intro}</p>
+</style><link rel="stylesheet" href="assets/nmu.css"></head><body class="guidePage"><header>{logo}<a href="mijn-nmu.html">Mijn NMU →</a></header>
+<main><section><div class="story"><strong>{label} &nbsp; / &nbsp; Gratis pilot</strong><h1>{title}</h1><p>{intro}</p>
 <nav><a href="{target}">{cta} →</a><a href="mijn-nmu.html{preview}">{'Bekijk de voorbeeldplanning' if n==6 else 'Bekijk voorbeeldresultaten' if maker else 'Bekijk aanvragen in Mijn NMU'}</a></nav>
-<small>{'Probeer de berekening met fictieve gegevens. Er worden geen uren geboekt.' if n==6 else 'Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd.'}</small></section>
+<small>{'Probeer de berekening met fictieve gegevens. Er worden geen uren geboekt.' if n==6 else 'Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd.'}</small></div><div class="process photo{[0,1,2,3,1,2,0,3][n]}" aria-hidden="true"></div></section>
 <article><div><h2>{h1}</h2><p>{a}</p></div><div><h2>{h2}</h2><p>{b}</p></div></article></main>
 <footer><h2>Meer over maakwerk</h2><div>{links.replace(f'<a href="{slug}.html">{title}</a>','')}</div></footer></body></html>'''
     (out/(slug+'.html')).write_text(page)

@@ -2,6 +2,14 @@
 
 **16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Vernieuwde website en Mijn NMU · 16 december 2026
+
+- De homepage laat bezoekers vier onderdelen draaien en inzoomen. De modellen laden pas na een klik. Het AI-beeld van de vier bewerkingen is illustratief en toont geen aangesloten bedrijven.
+- Bij de voorbeeldmatching veranderen de fictieve resultaten met de bewerking en de seriegrootte. De route voor fabrikanten legt uit hoe ze nieuwe inkopers kunnen bereiken. NMU Flex laat acht productieweken en een rekenvoorbeeld zien.
+- Mijn NMU toont de verdeling van de inkoop, prestaties van fabrikanten, opdrachtstatussen en de offertevergelijking. De openbare versie blijft een simulatie. De besloten pilot gebruikt de bestaande opslag.
+- De generator, FastAPI en Docker gebruiken de map `assets`. Zie BEHEER.md voor de publicatiestappen. De 30 Python-tests slagen. WebKit is gecontroleerd op mobiel, tablet en desktop. Docker en externe koppelingen blijven apart te verifiëren.
+- Controleer voor commerciële ingebruikname of de voorbeeldbeelden vervangen kunnen worden door eigen werkplaatsfoto’s met toestemming. Verifieer de daadwerkelijke registratie en verzending in de besloten omgeving.
+
 ## Projectoverdracht · 16 december 2026
 
 [CLAUDE.md](../CLAUDE.md) bundelt de productkeuzes, de rol van beide branches, de belangrijkste bestanden en de lokale testinstructies. De applicatie en de publieke website zijn bij deze overdracht ongewijzigd.

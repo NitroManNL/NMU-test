@@ -14,3 +14,6 @@ platform/**
 
 !platform/vault.py
 !platform/delivery.py
+
+!assets/
+!assets/**

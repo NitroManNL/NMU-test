@@ -4,7 +4,7 @@ NMU koppelt opdrachtgevers en Nederlandse maakbedrijven op basis van wat ze nodi
 
 ## Begin hier
 
-1. Controleer of je de broncode hebt. In de hoofdmap staan `index.html`, dit bestand en de map `platform/`. De ontwikkelbranch is [platform-pilot](https://github.com/NitroManNL/NMU-test/tree/platform-pilot). De standaardbranch [main](https://github.com/NitroManNL/NMU-test/tree/main) bevat de gegenereerde [openbare pilot](https://nitromannl.github.io/NMU-test/).
+1. Controleer of je de broncode hebt. In de hoofdmap staan `index.html`, dit bestand en de mappen `assets/` en `platform/`. De ontwikkelbranch is [platform-pilot](https://github.com/NitroManNL/NMU-test/tree/platform-pilot). De standaardbranch [main](https://github.com/NitroManNL/NMU-test/tree/main) bevat de gegenereerde [openbare pilot](https://nitromannl.github.io/NMU-test/).
 2. Lees de meest recente notities en het hervatpunt in [VOORTGANG.md](platform/VOORTGANG.md). Oudere onderdelen beschrijven eerdere versies. Controleer bij een lokale kopie of er sindsdien commits zijn toegevoegd.
 3. Gebruik [README.md](platform/README.md) voor de rondgang, [BEHEER.md](platform/BEHEER.md) voor configuratie en herstel en [PILOTAFSPRAKEN.md](platform/PILOTAFSPRAKEN.md) voor de nog te beoordelen conceptteksten.
 4. Houd wijzigingen voor ontwikkeling gescheiden van publicatie. Maak voor gezamenlijk werk een werkbranch vanaf `platform-pilot`. Richt een eventuele pull request op diezelfde bronbranch. Het samenvoegen van de hele bronbranch in `main` zou de publicatiestructuur doorbreken.
@@ -33,6 +33,7 @@ NMU koppelt opdrachtgevers en Nederlandse maakbedrijven op basis van wat ze nodi
 | Bestand in platform | Functie |
 | --- | --- |
 | `server.py` | FastAPI, de routes voor de website en de app, toegangscontrole en onderhoud. Let op de gemarkeerde tekstblokken voor de besloten versie in de bovenliggende `index.html`. |
+| `../assets/` | Gedeelde vormgeving, AI-beeld van de vier bewerkingen en de 3D-viewer. De vier modellen worden op verzoek geladen. |
 | `app.html`, `app.css`, `app.js` | Mijn NMU, formulieren, dashboards en prijsvergelijking. |
 | `core.py`, `schema.sql`, `vault.py` | SQLite, voorbereide PostgreSQL-route, accounts, sessies en sleutelgebruik. |
 | `market.py`, `features.py` | Toegang per bedrijf, machine-eisen, selectie, offertes, capaciteit, berichten en opdrachtstatus. |
@@ -61,6 +62,6 @@ Op Windows kun je de omgeving maken met `py -3.12 -m venv .venv` en activeren me
 ### Controle vóór een overdracht
 
 - Beschrijf welke tests je daadwerkelijk hebt uitgevoerd. Controleer bij aanpassingen de betrokken rollen en de mobiele weergave. Werk [VOORTGANG.md](platform/VOORTGANG.md) bij met datum, gewijzigde onderdelen, testresultaten en eerstvolgende stap.
-- Controleer bij een websitewijziging de HTML in `platform/local/public10/`. Vergelijk met de actuele versie van `main`. De fictieve momentopname van Mijn NMU kan per bouw verschillen. Publiceer alleen de bedoelde, gecontroleerde HTML-bestanden als publicatie is gevraagd.
+- Controleer bij een websitewijziging de HTML in `platform/local/public10/`. Vergelijk met de actuele versie van `main`. De fictieve momentopname van Mijn NMU kan per bouw verschillen. Publiceer alleen de bedoelde, gecontroleerde HTML-bestanden en de zeven bijbehorende bestanden uit `public10/assets/` als publicatie is gevraagd.
 - Houd `local/`, configuratiebestanden met geheimen, databases, archieven, sleutels, postbusinhoud en klantbestanden buiten GitHub en chat. Het beheerhandboek beschrijft de overstap van een bestaande database.
 - De eerstvolgende technische proef voor pilot 004 is `python staging.py` vanuit `platform/` op een geschikte Docker-host. Controleer eerst het actuele voortgangslogboek. De SQLite-tests bewijzen niet dat de PostgreSQL-proef is geslaagd.
