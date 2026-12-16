@@ -77,3 +77,24 @@ CREATE TABLE IF NOT EXISTS bookmarks(
  company TEXT NOT NULL REFERENCES companies, bid TEXT NOT NULL REFERENCES bids,
  PRIMARY KEY(company,bid)
 );
+
+-- 002. Additief zodat bestaande pilotdatabases bruikbaar blijven.
+CREATE TABLE IF NOT EXISTS specifications(
+ object_id TEXT PRIMARY KEY, attributes TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS flex_quotes(
+ bid TEXT PRIMARY KEY REFERENCES bids, hours INTEGER NOT NULL CHECK(hours>0)
+);
+CREATE TABLE IF NOT EXISTS coverage(
+ request TEXT NOT NULL REFERENCES requests, company TEXT NOT NULL REFERENCES companies,
+ created BIGINT NOT NULL, PRIMARY KEY(request,company)
+);
+CREATE TABLE IF NOT EXISTS versions(
+ id TEXT PRIMARY KEY, bid TEXT NOT NULL REFERENCES bids, snapshot TEXT NOT NULL, created BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS milestones(
+ id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders, state TEXT NOT NULL, created BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS quotes_by_period ON bids(capacity);
+CREATE INDEX IF NOT EXISTS events_by_action ON events(action,created);
+CREATE INDEX IF NOT EXISTS versions_by_bid ON versions(bid,created);
