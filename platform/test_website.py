@@ -14,11 +14,20 @@ class Website(unittest.TestCase):
 
     def test_visual_assets(self):
         for source in (self.public, self.private):
-            for name in ('assets/nmu.css', 'assets/language.js', 'assets/language.css', 'assets/viewer.js', 'id="viewer"', 'id="weekGrid"', 'id="partPicks"'):
+            for name in ('assets/nmu.css', 'assets/language.js', 'assets/language.css', 'assets/viewer.js', 'id="viewer"', 'id="weekGrid"', 'id="partPicks"', 'id="reveal"', 'id="matchDetail"'):
                 self.assertIn(name, source)
         directory = Path(__file__).resolve().parent.parent / 'assets'
-        for name in ('nmu.css', 'language.js', 'language.css', 'viewer.js', 'werkplaats.webp', *(f'part{i}.js' for i in range(4))):
+        for name in ('nmu.css', 'language.js', 'language.css', 'viewer.js', 'werkplaats.webp', *(f'part{i}.js' for i in range(4)), *(f'drawing{i}.svg' for i in range(4))):
             self.assertGreater((directory / name).stat().st_size, 1000)
+
+    def test_interactive_samples(self):
+        for page in (self.public, self.private):
+            for i in range(4):
+                self.assertEqual(page.count(f'src="assets/drawing{i}.svg"'), 1)
+            for name in ('matchAction', 'matchQty', 'partPicks', 'expandMatches', 'buyerPreview', 'makerPreview'):
+                self.assertEqual(page.count(f'id="{name}"'), 1)
+        self.assertIn('id="matchAction" href="#offerte"', self.public)
+        self.assertIn('id="matchAction" href="/app#nieuw"', self.private)
 
     def test_trial_routes(self):
         for href in ('#offerte', '#aansluiten', '#mijn-nmu'):

@@ -1,6 +1,14 @@
 # NMU · voortgang en overdracht
 
-**16 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
+**18 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
+
+## Interactieve homepage en formulieren · 18 december 2026
+
+- De lichtere homepage laat bezoekers vier onderdelen kiezen, de lijntekening met het eindproduct vergelijken en het model in 3D bekijken. De vier SVG’s in `assets/drawing0.svg` tot en met `assets/drawing3.svg` zijn illustraties op basis van de voorbeeldmodellen. Ze zijn uitsluitend bedoeld voor de website. Controleer bij vervanging van een model ook de uitlijning met de afbeelding en de lijntekening.
+- Bij een ander aantal stuks verandert de selectie van fictieve fabrikanten. De openbare pilot kan de gegevens van een voorbeeld overnemen in een bewerkbare aanvraag. De bezoeker kan ook direct beginnen met een eigen omschrijving, zonder tekening.
+- Opdrachtgevers zien tijdens het invullen hoeveel voorbeeldprofielen passen. Fabrikanten zien na hun keuze van een bewerking een voorbeeldaanvraag. Op smalle schermen staat die informatie in het formulier. De taalwisselaar vertaalt voorbeeldgegevens en laat eigen omschrijvingen intact.
+- De 31 geautomatiseerde tests slagen. In WebKit zijn de mobiele en brede weergave, de taalwissel, het onderdeel in 3D, de schuifregelaars en beide routes tot de controlestap bekeken. De publieke versie blijft een simulatie zonder verzending.
+- Volgende stap voor de website is een korte gebruikstest met opdrachtgevers en fabrikanten. Laat ze zonder uitleg een aanvraag zonder tekening starten of een passende voorbeeldaanvraag vinden. Controleer de overdracht van de voorbeeldkeuzes naar de besloten app apart bij de koppeling. De PostgreSQL-proef blijft open.
 
 ## Nederlands en Engels · 16 december 2026
 

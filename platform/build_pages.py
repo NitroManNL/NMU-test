@@ -14,7 +14,7 @@ out=Path('local/public10')
 out.mkdir(exist_ok=True)
 # Gebruik uitsluitend de publieke, versiebeheerde assets.
 (out/'assets').mkdir(exist_ok=True)
-for name in ['language.css','language.js','nmu.css','viewer.js','werkplaats.webp',*(f'part{i}.js' for i in range(4))]:
+for name in ['language.css','language.js','nmu.css','viewer.js','werkplaats.webp',*(f'drawing{i}.svg' for i in range(4)),*(f'part{i}.js' for i in range(4))]:
     shutil.copyfile(Path('../assets')/name,out/'assets'/name)
 js=Path('app.js').read_text()
 js=js[:js.index('async function api')] + """
