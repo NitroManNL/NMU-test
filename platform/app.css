@@ -217,3 +217,27 @@ body{background:linear-gradient(115deg,#f8f9fd,#f2f3fb);color:#12152a;min-height
 @media(prefers-reduced-motion:no-preference){.btn,.rail nav a,button{transition:box-shadow .18s,background-color .18s}.bucket i{animation:rise .45s ease-out;transform-origin:bottom}@keyframes rise{from{transform:scaleY(.05)}}}
 }
 @media screen and (max-width:540px){.welcome+.stats>.stat:last-child:nth-child(odd){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.welcome+.stats>.stat:last-child:nth-child(odd) strong{margin:0}}
+
+/* Alle rubrieken zijn op een telefoon direct bereikbaar via het menu. */
+.railToggle{display:none}
+@media(max-width:930px){
+ .rail{grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 4%}
+ .rail .brand{margin:0}
+ .rail footer{grid-column:2;grid-row:1;margin:0;font-size:13px}
+ .rail footer>a{padding-block:12px}
+ .railToggle{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid #ffffff40;background:#ffffff0d;color:white;border-radius:10px;font-size:14px}
+ .railToggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+ .railToggle[aria-expanded=true],.railToggle:hover{background:#6543df;color:white}
+ .railToggle[aria-expanded=false]+nav{display:none}
+ .rail nav{grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible}
+ .rail nav a{white-space:normal;gap:9px;min-height:44px;background:#ffffff09}
+ .rail nav a svg{display:block;width:17px;height:17px;flex-shrink:0}
+ .rail :focus-visible{outline:2px solid #ded5ff;outline-offset:2px}
+}
+@media(max-width:620px){
+ .rail{gap:9px}
+ .rail nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail nav a{font-size:13px;padding:8px}
+ .railToggle{padding:7px 10px}
+}
+@media(max-width:365px){.rail nav a{gap:5px;font-size:12px}.rail nav a svg{width:14px}}

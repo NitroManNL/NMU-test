@@ -58,3 +58,22 @@ class Website(unittest.TestCase):
             self.assertIn('CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking', page)
             self.assertIn('De hele pilot is gratis', page)
             self.assertIn('Voor een volgende versie willen we AI', page)
+
+    def test_role_specific_flex(self):
+        for page in (self.public, self.private):
+            for name in ('flexRole', 'buyerFlex', 'makerFlex', 'flexTiming', 'compareFlex'):
+                self.assertEqual(page.count(f'id="{name}"'), 1)
+            for name in ('buyerFlex', 'makerFlex'):
+                self.assertIn(f'aria-controls="{name}"', page)
+            self.assertIn('href="#flex-fabrikant"', page)
+        self.assertIn('id="flexQuote" href="#offerte"', self.public)
+        self.assertIn('id="flexQuote" href="/app#nieuw"', self.private)
+
+    def test_quote_navigation(self):
+        self.assertIn('id="compareFlex" href="#mijn-nmu"', self.public)
+        self.assertIn('id="compareFlex" href="/app"', self.private)
+        self.assertIn('id="bidStart" href="#offerte"', self.public)
+        self.assertIn('id="bidStart" href="/app#nieuw"', self.private)
+        self.assertIn('Kan ik beginnen zonder tekening?', self.public)
+        self.assertIn('aria-controls="detail-${o.id}"', self.public)
+        self.assertIn('id="detail-${o.id}"', self.public)

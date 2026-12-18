@@ -2,6 +2,15 @@
 
 **18 december 2026 · pilot 004.** De technische versie staat op platform-pilot. De [publieke website](https://nitromannl.github.io/NMU-test/) op main toont een statische oefenversie met uitsluitend fictieve gegevens. De database-applicatie draait via Python en kan niet op GitHub Pages worden uitgevoerd.
 
+## Rondgang op de publieke website · 18 december 2026
+
+- De route voor [fabrikanten](https://nitromannl.github.io/NMU-test/#fabrikanten) legt uit hoe inkopers een bedrijf vinden. [Over NMU](https://nitromannl.github.io/NMU-test/#over) licht de selectie toe. De vragen over uitbesteden behandelen ook beginnen zonder tekening.
+- [NMU Flex voor opdrachtgevers](https://nitromannl.github.io/NMU-test/#flex) laat per bewerking de drie en vier weken en de voorbeeldbedragen uit dezelfde offertes zien. [Fabrikanten](https://nitromannl.github.io/NMU-test/#flex-fabrikant) kunnen hun eigen vrije uren en korting verkennen. Beide weergaven staan op één pagina. Het rekenvoorbeeld voor het aanbieden van capaciteit blijft los van de vaste voorbeeldoffertes.
+- Vanuit het onderdeel op de homepage, NMU Flex en de vier bewerkingsgidsen opent de vergelijking bij de gekozen techniek. De offertes gebruiken vaste aantallen. Op kleine schermen zijn de details per offerte uit te klappen. Het fictieve plaatwerkprofiel L is afgestemd op de beugel van 4 mm uit de voorbeelden. De selectie in het aanvraagformulier legt nu ook uit welke invoer geen match geeft. Maten die niet kunnen worden gelezen leveren geen schijnbaar geschikte bedrijven op.
+- Alle acht onderwerppagina’s hebben een teruglink. Het dashboard op mobiel toont alle menuopties via één knop. De hoofdactie van de openbare oefenomgeving past bij de gekozen rol. De publieke momentopname van Mijn NMU is opnieuw opgebouwd met de fictieve gegevens van `sample.py`.
+- De 33 Python-tests zijn geslaagd. JavaScript en lokale verwijzingen van de tien gegenereerde pagina’s zijn gecontroleerd. De WebKit-rondgang omvatte Nederlands en Engels, breedtes van 320 tot 1380 pixels, de drie voorbeeldrollen, routes vanaf de bewerkingsgidsen, de Flex-keuzes en invoer met ongeldige maten. Er is geen fysieke iPhone getest.
+- Volgende stap voor de website is een korte gebruikstest. Laat een inkoper zelf ontdekken hoe het verschil in levertijd de keuze tussen offertes beïnvloedt. Laat een fabrikant op een telefoon een vrije productieweek kiezen. De technische proef met Docker en PostgreSQL blijft apart open.
+
 ## Interactieve homepage en formulieren · 18 december 2026
 
 - De lichtere homepage laat bezoekers vier onderdelen kiezen, de lijntekening met het eindproduct vergelijken en het model in 3D bekijken. De vier SVG’s in `assets/drawing0.svg` tot en met `assets/drawing3.svg` zijn illustraties op basis van de voorbeeldmodellen. Ze zijn uitsluitend bedoeld voor de website. Controleer bij vervanging van een model ook de uitlijning met de afbeelding en de lijntekening.

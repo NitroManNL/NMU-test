@@ -585,12 +585,13 @@ function render(){
    const draft=S.requests.find(v=>v.id===p.slice(7)&&v.own&&v.state==='draft');
    screens[p]=()=>draft?create(draft):head('Concept niet beschikbaar','Alleen onverzonden concepten kunnen worden aangepast.')+link('aanvragen','Terug naar aanvragen')
  }
- const active=r?r.own?'aanvragen':'werk':p;
- const nav=menu.map(([k,t,d])=>`<a href="#${k}" class="${active===k?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('');
+ const active=r?r.own?'aanvragen':'werk':p==='nieuw'||p.startsWith('wijzig/')?'aanvragen':p;
+ const items=S.admin?[...menu,['beheer','Platformbeheer','M12 3 3 7v5q1 7 9 10 8-3 9-10V7z M8 12l3 3 5-6']]:menu;
+ const nav=items.map(([k,t,d])=>`<a href="#${k}"${active===k?' class="on" aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('');
  const screen=(S.recovered?'<p class="hint">Je bent ingelogd met een herstelcode. Koppel binnen tien minuten je nieuwe app bij '+link('bedrijf','Bedrijf en team')+'.</p>':'')+(r?detail(r):Object.hasOwn(screens,p)?screens[p]():overview(p));
- root.innerHTML=`<aside class="rail">${logo}<nav>${nav}${S.admin?link('beheer','Platformbeheer'):''}</nav><footer><b>${esc(S.company.name)}</b><small>${esc(S.user.email)}</small>${btn('logout','','Uitloggen')}</footer></aside>
+ root.innerHTML=`<aside class="rail">${logo}<button type="button" class="railToggle" aria-controls="appNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button><nav id="appNav" aria-label="Mijn NMU">${nav}</nav><footer><b>${esc(S.company.name)}</b><small>${esc(S.user.email)}</small>${btn('logout','','Uitloggen')}</footer></aside>
  <div class="page"><div class="inner"><div class="row spread bar"><small>Mijn NMU / besloten pilot</small><div class="row">${link('berichten','Meldingen ('+S.notices.filter(n=>!n.seen).length+')')}${link('nieuw','+ Nieuwe aanvraag','btn primary')}</div></div>${screen}</div></div>`;
- $('.rail nav a.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(matchMedia('(min-width:931px)').matches)$('.rail nav a.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
  document.title=($('h1')?.textContent||'Overzicht')+' · Mijn NMU';
  calculate()
 }
@@ -707,6 +708,21 @@ root.onchange=e=>{
    warn.textContent='Mogelijk herkenbare bedrijfsgegevens in de bestandsnaam. Controleer ook het bestand zelf. NMU gebruikt een neutrale downloadnaam.'
  }
 };
+root.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('.railToggle[aria-expanded=true]')){
+  $('.railToggle').setAttribute('aria-expanded','false');
+  $('.railToggle').focus();
+ }
+});
+root.addEventListener('click',e=>{
+ const button=$('.railToggle');
+ if(!button)return;
+ if(button.contains(e.target)){
+  button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+ }else if(!e.target.closest('#appNav')||e.target.closest('a')){
+  button.setAttribute('aria-expanded','false');
+ }
+});
 root.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-model')){ring();return}
