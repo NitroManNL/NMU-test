@@ -665,11 +665,11 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
  <div class="techgrid photos" id="processCards"></div>
 <a class="link unsure" href="#offerte" data-tech="5">Nog geen bewerking gekozen? Beschrijf je idee →</a></section>
 <div class="wrap space" id="hoe" tabindex="-1">
-<div class="row heading"><h2>Zo werkt NMU</h2><div class="switch" role="group" aria-label="Bekijk de stappen voor">
+<div class="row heading"><h2 id="stepsTitle">Zo werkt NMU</h2><div class="switch" role="group" aria-label="Bekijk de stappen voor">
 <button aria-pressed="true" data-how="0">Opdrachtgevers</button><button aria-pressed="false" data-how="1">Fabrikanten</button></div></div>
 <div id="steps" class="steps" aria-live="polite"></div>
 <div class="buttons stepActions"><a class="btn accent" id="startBuy" href="#offerte">Aanvraag starten →</a><a class="btn accent" id="startMake" href="#aansluiten" hidden>Gratis profiel maken →</a>
-<button type="button" class="btn outline" id="tryExample" aria-expanded="false" aria-controls="exampleArea">Bekijk een voorbeeld</button></div>
+<button type="button" class="btn outline" id="tryExample" aria-expanded="false" aria-controls="exampleArea">Bekijk een voorbeeld</button><a id="makeFlex" class="link" href="#flex-fabrikant" hidden>Vrije uren aanbieden →</a></div>
 </div>
 <div id="exampleArea" hidden><section class="tint joinBand"><div class="wrap space split makersIntro">
 <div><div class="eyebrow"><span class="bars"></span>Voorbeeld voor fabrikanten</div><h2>Een inkoper zoekt 120 flensbussen</h2>
@@ -685,14 +685,28 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </section>
 <section data-page="flex" hidden>
 <div class="tint"><div class="wrap space split flexHero">
-<div><div class="eyebrow"><span class="bars"></span>Vrije productiecapaciteit</div><h1>NMU Flex</h1>
-<p class="lead">Jij kiest de uiterste leverdatum. De fabrikant plant je order in vrije machine-uren en kan daarvoor korting geven.</p>
+<div class="flexIntro">
+<div class="eyebrow"><span class="bars"></span>Vrije productiecapaciteit</div>
+<h1>NMU Flex</h1>
+<div class="switch" id="flexRole" role="group" aria-label="Hoe wil je NMU Flex gebruiken?">
+<button type="button" aria-pressed="true" aria-controls="buyerFlex">Ik besteed uit</button>
+<button type="button" aria-pressed="false" aria-controls="makerFlex">Ik heb uren vrij</button>
+</div>
+<p class="lead" id="flexIntro">Jij kiest de uiterste leverdatum. De fabrikant plant het werk in vrije uren en kan je korting geven.</p>
 <h2 id="chooseTechnique">Kies een bewerking</h2>
 <div id="flexTech" role="group" aria-labelledby="chooseTechnique"></div>
-<a class="link" id="flexQuote" href="#offerte">Aanvraag starten met NMU Flex <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-<div class="flexExplain"><b>Zo werkt het voordeel</b><div><span>Vrije uren</span> → <span>Flexibele planning</span> → <span id="flexGain"></span></div><small>Voorbeeld bij een order van € 1.000 excl. btw</small></div>
+<div class="flexExplain" hidden><b>Zo werkt het voordeel</b><div><span>Vrije uren</span> → <span>Flexibele planning</span> → <span id="flexGain"></span></div><small>Voorbeeld bij een order van € 1.000 excl. btw</small></div>
 </div>
-<div class="panel calculator"><div class="row"><strong>Voor fabrikanten</strong><small>Pilot</small></div>
+<section class="panel flexQuoteCard" id="buyerFlex" aria-labelledby="flexCompareTitle">
+<div class="row"><span class="label">Fictief voorbeeld</span><small>Excl. btw</small></div>
+<h2 id="flexCompareTitle">Wat levert Flex op?</h2>
+<div class="flexPart"><img id="flexImage" alt="" width="90" height="72"><div><strong id="flexPart"></strong><small id="flexSpec"></small></div></div>
+<div id="flexTiming" aria-live="polite"></div>
+<p class="savingLine"><strong id="flexSaving"></strong> <span>bij één week extra levertijd</span></p>
+<a class="btn accent" id="flexQuote" href="#offerte">Aanvraag starten met NMU Flex <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="link" id="compareFlex" href="#mijn-nmu"><!--pilot:flexcompare-->Vergelijk voorbeeldoffertes<!--/pilot--> →</a>
+</section>
+<div class="panel calculator" id="makerFlex" hidden><div class="row"><strong>Plan je vrije uren</strong><small>Pilot</small></div>
 <div class="flexSelection"><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg> <b id="activeTech"></b></div>
 <div class="row weekHead"><strong>Productieweek</strong><small id="weekLabel"></small></div>
 <select id="flexWeek" hidden aria-label="Productieweek"></select>
@@ -710,17 +724,16 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <small class="localNotice"><!--pilot:capacity-->Alleen in dit tabblad. Er worden geen uren gepubliceerd of geboekt.<!--/pilot--></small>
 <div class="error" id="flexError" role="alert"></div><div id="flexOffers" aria-live="polite"></div>
 </div></div></div>
-<div class="wrap flexNext"><a class="link" href="#mijn-nmu"><!--pilot:flexcompare-->Vergelijk voorbeeldoffertes<!--/pilot--> →</a>
-<a class="link" href="#aansluiten">Als fabrikant aansluiten →</a></div>
 </section>
-<section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Voorbeeldoffertes</h1><a class="btn" href="#offerte">Aanvraag starten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-<p>De offertes zijn fictief en staan los van je eigen aanvraag. Je keuzes en concepten verdwijnen als je dit tabblad vernieuwt of sluit.</p>
-<p><a class="link" href="mijn-nmu.html">Open het voorbeeld in Mijn NMU →</a></p><div id="drafts"></div>
-<div class="dashTabs" role="group" aria-label="Voorbeeldoffertes en onderdelen"><button aria-pressed="true">Offertes</button><button aria-pressed="false">Onderdelen</button><button aria-pressed="false">Bewaard</button></div><div class="dashContent"><div class="panel example"><div class="row"><h2>Offertes vergelijken</h2><span class="label">Fictief voorbeeld</span></div>
+<section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Voorbeeldoffertes</h1><a class="btn accent small" id="bidQuote" href="#offerte">Aanvraag starten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<p>Vergelijk drie fictieve offertes voor een vaste serie. Je keuzes verdwijnen als je de pagina sluit of vernieuwt.</p>
+<p><a class="link" href="mijn-nmu.html">Naar Mijn NMU →</a></p><div id="drafts"></div>
+<div class="dashTabs" role="group" aria-label="Voorbeeldoffertes en onderdelen"><button aria-pressed="true">Offertes</button><button aria-pressed="false">Onderdelen</button><button aria-pressed="false">Bewaard</button></div><div class="dashContent"><div class="panel example"><h2 class="sr">Offertes vergelijken</h2>
 <div class="bidIntro"><div class="preview component"><img alt="" width="90" height="72" id="housing"><div><b id="partTitle"></b><small id="partDetails"></small></div></div><label>Voorbeeld per bewerking<select id="exampleTech"></select></label></div>
 <div class="row toolbar"><label class="sort">Sorteren op <select id="sort"><option>Laagste totaalprijs</option><option>Kortste levertijd</option><option>Hoogste leverbetrouwbaarheid</option><option>Hoogste beoordeling</option></select></label><span id="difference"></span></div>
 <div id="offers" aria-live="polite"></div>
 <p class="note">De totaalprijs is exclusief btw en inclusief instellen, ontbramen en transport. ‘Op tijd’ toont de leverbetrouwbaarheid over de afgelopen 12 maanden.</p>
+<a class="link" id="bidStart" href="#offerte">Aanvraag starten →</a>
 <div id="award" hidden><h3 id="awardTitle"></h3><p>Wat geeft voor jou de doorslag? Je keuze blijft in dit tabblad.</p><label>Reden voor je keuze<select id="reason"><option>Leverdatum</option><option>Totaalprijs</option><option>Technische ervaring</option><option>Leverbetrouwbaarheid</option></select></label><button class="btn accent" id="saveAward">Keuze bevestigen</button><div id="awardMessage" role="status"></div></div>
 </div><details><summary>Wat gebeurt er als ik een offerte kies?</summary><p>Hier oefen je met een voorbeeld. Je plaatst geen bestelling. Bij een echte opdracht wissel je na je keuze contactgegevens uit en spreek je met de fabrikant af hoe de productie en levering verlopen.</p></details></div>
 <div class="dashContent panel example" hidden><h2>Onderdelenbibliotheek</h2><div id="libraryExamples"></div><div class="lines" id="history"></div><small>Kies een revisie om een nieuwe aanvraag met dezelfde specificaties te maken. Voeg de bijbehorende tekening zelf toe.</small></div>
@@ -781,8 +794,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <label class="tick"><input type="checkbox" name="Vertrouwelijkheid" required value="Akkoord"><span>Ik ga vertrouwelijk om met tekeningen en gegevens van opdrachtgevers.</span></label>
 </div></form></div></section>
 <section data-page="over" hidden>
-<div class="tint"><div class="wrap space split"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">NMU brengt opdrachtgevers en Nederlandse maakbedrijven bij elkaar. De pilot is gratis voor beide partijen.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag starten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
-<div class="panel"><h2>Wat kun je uitproberen?</h2><p>Maak een aanvraag of bedrijfsprofiel voor CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.</p><p><!--pilot:pilot-->Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd of gepubliceerd.<!--/pilot--></p><a class="link" href="#hoe">Zo werkt NMU →</a></div></div></div>
+<div class="tint"><div class="wrap space split aboutIntro"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">NMU brengt opdrachtgevers en Nederlandse maakbedrijven bij elkaar. De bewerking, het materiaal en de seriegrootte bepalen welke bedrijven bij je aanvraag passen.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag starten <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn outline" href="#aansluiten">Profiel maken <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+<div class="panel aboutPilot"><div class="aboutPhoto process photo0" aria-hidden="true"></div><h2>Gratis voor beide kanten</h2><p>De pilot omvat CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.</p><p><!--pilot:pilot-->Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd of gepubliceerd.<!--/pilot--></p><a class="link" href="#hoe">Zo werkt NMU →</a></div></div></div>
 <section class="wrap space faq" id="vragen" aria-labelledby="faqTitle" tabindex="-1">
 <div class="row heading"><h2 id="faqTitle">Veelgestelde vragen</h2>
 <div class="switch" role="group" aria-label="Kies een onderwerp">
@@ -797,9 +810,10 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <details><summary>Is deelname gratis?</summary><p>Ja. De hele pilot is gratis voor opdrachtgevers en fabrikanten, inclusief NMU Flex. De bedragen in de voorbeeldoffertes laten zien wat het maken van onderdelen kan kosten.</p></details>
 <details><summary>Kan ik werk uitbesteden én opdrachten aannemen?</summary><p><!--pilot:roles-->Ja. In Mijn NMU kun je wisselen tussen ‘Inkoper’ en ‘Fabrikant’. Zo kun je beide kanten van het platform verkennen.<!--/pilot--></p></details>
 <details><summary>Waarmee helpt de klantenservice?</summary><p>De klantenservice helpt bij technische problemen, bijvoorbeeld als een bestand niet opent. Over de specificaties, prijs en levering overleggen opdrachtgever en fabrikant rechtstreeks.</p></details>
-<a class="link" href="#pilot">Meer over de pilot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="link" href="#hoe">Bekijk de stappen →</a>
 </div>
 <div id="faqBuyer" hidden>
+<details><summary>Kan ik beginnen zonder tekening?</summary><p>Ja. Beschrijf waar je het onderdeel voor gebruikt en hoeveel stuks je nodig hebt. Weet je de afmetingen of het materiaal al? Vul die ook in. Voor een definitieve offerte kan de fabrikant om een tekening vragen.</p></details>
 <details><summary>Wie mag mijn tekening bekijken?</summary><p><!--pilot:privacy-->In de openbare pilot blijft je tekening op je apparaat. Je kunt in je concept aangeven wie je zou uitnodigen en of je eerst een geheimhoudingsverklaring wilt. Er wordt niets gedeeld of ondertekend.<!--/pilot--></p></details>
 <details><summary>Leest NMU mijn tekening automatisch uit?</summary><p>In de pilot vul je de specificaties zelf in. Voor een volgende versie willen we AI gebruiken om onderdelen, materialen en aantallen uit je tekening te halen. Je kunt de voorlopige stuklijst dan controleren en aanvullen.</p></details>
 <details><summary>Wanneer kies ik NMU Flex?</summary><p>Kies Flex als je een uiterste leverdatum hebt en de fabrikant zelf mag bepalen wanneer hij de onderdelen maakt. Soms levert dat korting op. Controleer de totaalprijs en leverdatum in de offerte.</p></details>
@@ -826,11 +840,16 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <!-- gids:start --><style>.guide{margin:24px 0;border-top:1px solid #ffffff36;padding:16px 0}.guide summary{color:white;cursor:pointer;background:transparent}.guide div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding-top:16px}.guide a{color:#dedbf6;font-size:15px}</style><details class="guide"><summary>Meer over maakwerk en capaciteit</summary><div><a href="cnc-frezen.html">CNC-frezen uitbesteden</a><a href="cnc-draaien.html">CNC-draaien uitbesteden</a><a href="lasersnijden.html">Lasersnijden uitbesteden</a><a href="plaatbewerking.html">Plaatbewerking uitbesteden</a><a href="kleine-series.html">Kleine series laten produceren</a><a href="spoedproductie.html">Spoedproductie in Nederland</a><a href="machinecapaciteit.html">Vrije machinecapaciteit benutten</a><a href="opdrachtgevers-vinden.html">Nieuwe opdrachtgevers vinden als maakbedrijf</a></div></details><script>
 window.addEventListener('load',()=>{
 const topic=new URLSearchParams(location.search).get('bewerking');
+if(location.hash==='#mijn-nmu' && topic && /^[0-3]$/.test(topic)){
+ const sample=document.querySelector('#exampleTech');
+ sample.selectedIndex=+topic;
+ sample.dispatchEvent(new Event('change',{bubbles:true}));
+}
 if(location.hash==='#offerte' && topic && /^[0-5]$/.test(topic)){
  const tech=document.querySelector('#tech');
  if(+topic<4)tech.value=['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'][+topic];
  tech.dispatchEvent(new Event('change',{bubbles:true}));
- if(+topic===5)document.querySelector('#delivery input').checked=true;
+ if(+topic===5)document.querySelector('#delivery input').click();
 }
 })
 </script><!-- gids:end --><div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span><!--pilot:footer-->Gratis pilot · Je invoer wordt niet verstuurd.<!--/pilot--></span></div></div></footer>
@@ -1003,13 +1022,14 @@ const illustrations=[
 '<rect x="47" y="16" width="112" height="89" rx="9" fill="white"/><path d="M47 40h112M71 8v17m63-17v17" stroke-width="3"/><path fill="#ddd7ff" d="M63 53h18v15H63zm27 0h18v15H90zm27 0h18v15h-18zM63 77h18v15H63z"/><circle cx="140" cy="82" r="24" fill="#6040ee"/><path d="m129 82 8 8 15-17" stroke="white" stroke-width="3"/>'
 ];
 const steps=[
-[['Beschrijf je onderdeel','Een omschrijving en het aantal stuks zijn genoeg om te starten. Een tekening mag je toevoegen.'],['Kies je fabrikanten','NMU zoekt passende bedrijven. Jij bepaalt wie je uitnodigt en wie je tekening ziet.'],['Vergelijk de offertes','Vergelijk totaalprijs en leverdatum. Maak de afspraken rechtstreeks met de fabrikant.']],
-[['Maak je profiel','Vul één keer in wat je in Nederland maakt, met welke machines en in welke aantallen.'],['Bereik nieuwe inkopers','NMU stelt je automatisch voor bij passende aanvragen. Je bedrijfsnaam blijft eerst afgeschermd.'],['Kies je opdrachten','Jij beslist op welke uitnodigingen je reageert en welke prijs je aanbiedt.']]
+[['Beschrijf je onderdeel','Vertel wat je nodig hebt en hoeveel stuks. Je kunt ook zonder tekening beginnen.'],['Kies je fabrikanten','NMU zoekt passende bedrijven. Jij bepaalt wie je uitnodigt en wie je tekening ziet.'],['Vergelijk de offertes','Vergelijk totaalprijs en leverdatum. Maak de afspraken rechtstreeks met de fabrikant.']],
+[['Maak je profiel','Vul één keer in wat je in Nederland maakt, met welke machines en in welke aantallen.'],['Bereik nieuwe inkopers','Ook zonder eigen marketing kom je in beeld bij inkopers die jouw machines en vakkennis zoeken.'],['Kies je opdrachten','Jij beslist op welke uitnodigingen je reageert en welke prijs je aanbiedt.']]
 ];
 function how(i){
+ $('#stepsTitle').textContent=i?'Zo vinden inkopers je':'Zo werkt NMU';
  $$('[data-how]').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  $('#steps').innerHTML=steps[i].map(([title,copy],j)=>`<article><em>0${j+1}</em><svg aria-hidden="true" class="diagram" viewBox="0 0 206 120" stroke="#5737db" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${illustrations[i*3+j]}</svg><h3>${title}</h3><p>${copy}</p></article>`).join('');
- $('#startBuy').hidden=!!i;$('#startMake').hidden=!i;
+ $('#makeFlex').hidden=!i;$('#startBuy').hidden=!!i;$('#startMake').hidden=!i;
  const b=$('#tryExample');
  $('#exampleArea').hidden=true;
  b.setAttribute('aria-controls',i?'exampleArea':'matchDetail');
@@ -1034,8 +1054,33 @@ $('#tryExample').onclick=()=>{
  $('#tryExample').textContent=open?'Voorbeeld sluiten':'Bekijk een voorbeeldaanvraag';
  if(open)$('#tryExample').scrollIntoView({block:'start'});
 };
-$$('[data-how]').forEach((b,i)=>b.onclick=()=>how(i));how(0);
+$$('[data-how]').forEach((b,i)=>b.onclick=()=>{
+ if(b.getAttribute('aria-pressed')==='true')return;
+ how(i);
+ history.replaceState(null,'',i?'#fabrikanten':'#hoe');
+ setCurrent(i?'fabrikanten':'hoe');
+});how(0);
 let flexIndex=2;
+function flexRole(maker){
+ $('#buyerFlex').hidden=maker;
+ $('#makerFlex').hidden=!maker;
+ $('.flexExplain').hidden=!maker;
+ $('#flexIntro').textContent=maker?'Kies wanneer je machine vrij is en hoeveel je kunt maken. Jij bepaalt of je korting geeft.':'Jij kiest de uiterste leverdatum. De fabrikant plant het werk in vrije uren en kan je korting geven.';
+ $$('#flexRole button').forEach((button,i)=>button.setAttribute('aria-pressed',String(maker===(i===1))));
+}
+$$('#flexRole button').forEach((button,i)=>button.onclick=()=>{
+ flexRole(i===1);
+ history.replaceState(null,'',i?'#flex-fabrikant':'#flex');
+});
+function flexSample(){
+ const project=projects[flexIndex];
+ const [regular,,flex]=bids.filter(o=>o.index===flexIndex);
+ $('#flexImage').src=$('.metal img',parts[flexIndex]).src;
+ $('#flexPart').textContent=project.part+' · '+project.qty+' stuks';
+ $('#flexSpec').textContent=displayTech(techs[flexIndex])+' · '+project.metal;
+ $('#flexTiming').innerHTML=[regular,flex].map(o=>`<div class="deliveryBar"><div><b>${o.mode}</b><span>${o.weeks} weken</span><strong>${money(o.price*project.qty)}</strong></div><div class="track" aria-hidden="true">${'<i></i>'.repeat(o.weeks)}</div></div>`).join('');
+ $('#flexSaving').textContent=money((regular.price-flex.price)*project.qty)+' voordeel';
+}
 techs.forEach((name,i)=>{
  const b=el('button',''),image=$('.metal img',parts[i]).cloneNode();
  image.alt='';b.append(image,el('span',displayTech(name)));
@@ -1043,6 +1088,7 @@ techs.forEach((name,i)=>{
  $('#flexTech').append(b);
 });
 function updateFlex(){
+ flexSample();
  $$('#flexTech button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===flexIndex)));
  $('#activeTech').dataset.tech=techs[flexIndex];$('#activeTech').textContent=displayTech(techs[flexIndex]);
  const input=$('#discount'),pct=Number(input.value),base=1000,savings=base*pct/100;
@@ -1076,17 +1122,22 @@ matchMedia('(max-width:1010px)').addEventListener('change',()=>toggle(false));
 burger.onclick=()=>toggle(!menu.classList.contains('visible'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('visible')){toggle(false);burger.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
+function setCurrent(key){
+ const section=key==='opdrachtgevers'?'hoe':key;
+ $$('header a').forEach(a=>a.hash==='#'+section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=key==='home'?titles.home:titles[key]+' | Nederlandse Maak Unie';
+}
 function route(focus=true){
  closeChoice();syncChoices();
  if(location.hash==='#slots')history.replaceState(null,'','#flex');
- const hash=location.hash.slice(1),name=hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
+ const hash=location.hash.slice(1),name=hash==='flex-fabrikant'?'flex':hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
  const onSteps=['hoe','opdrachtgevers','fabrikanten'].includes(key);
  const page=onSteps?'home':['vragen','pilot'].includes(key)?'over':key;toggle(false);
- if(onSteps)how(key==='fabrikanten'?1:0);
+ if(onSteps||key==='home')how(key==='fabrikanten'?1:0);
  if(key==='pilot')topics[0].click();
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!==page);
- $$('header a').forEach(a=>a.hash==='#'+(page==='over'?'over':key==='opdrachtgevers'?'hoe':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=key==='home'?titles.home:titles[key]+' | Nederlandse Maak Unie';
+ setCurrent(page==='over'?'over':key);
+ if(key==='flex')flexRole(hash==='flex-fabrikant');
  const section=onSteps||key==='vragen';
  const target=section?document.getElementById(onSteps?'hoe':key):$('main');
  if(focus)target.focus({preventScroll:true});
@@ -1097,7 +1148,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('header')||a)toggle(false);
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(a.classList.contains('skip')){e.preventDefault();$('main').focus({preventScroll:true});window.scrollTo(0,0);return}
- if(a.id==='flex')go(quote,0,false);
+ 
  if(a.hasAttribute('data-tech')){$('#tech').value=+a.dataset.tech===5?'Nog niet zeker':+a.dataset.tech===4?'Andere techniek':techs[+a.dataset.tech];go(quote,0,false)}
  if(a.hash&&a.hash===location.hash){e.preventDefault();route()}
 });
@@ -1383,7 +1434,7 @@ const makers=[
  ['I',2,0,['Staal','Aluminium','Messing'],[2500,1250,6],500,false],
  ['J',2,0,['Staal','Rvs','Aluminium'],[4000,2000,20],3000,true],
  ['K',3,0,['Staal','Rvs','Aluminium'],[2500,1250,4],500,true],
- ['L',3,0,['Rvs','Aluminium','Messing'],[2000,1000,3],250,false],
+ ['L',3,0,['Rvs','Aluminium','Messing'],[2000,1000,4],250,false],
  ['M',3,0,['Staal','Rvs','Aluminium'],[3000,1500,8],2000,true],
  ['N',1,0,['Messing','Rvs'],[280,800],400,true]
 ].map(([id,method,axes,metal,size,max,iso])=>({id,method,axes,metal,size,max,iso,
@@ -1442,15 +1493,23 @@ function quoteMatches(){
  const dims=/^ø?\s*\d+(?:\.\d+)?(?:\s*[x×*]\s*\d+(?:\.\d+)?){1,2}\s*(?:mm)?$/.test(raw)?raw.match(/\d+(?:\.\d+)?/g).map(Number):[];
  const flat=tech===3||tech===4;
  if(flat&&dims.length>=2&&dims[1]>dims[0])[dims[0],dims[1]]=[dims[1],dims[0]];
- const hasDims=flat?dims.length>=2:dims.length===(tech===2?2:3);
- const found=makers.filter(m=>m.method===tech-1 && qty<=m.max && (!material||m.metal.includes(materialType)) && (!hasDims||dims.every((v,i)=>v<=m.size[i]))).slice(0,5);
- return {tech,qty,found,materialType,hasDims,dims,flat};
+ const hasDims=(flat?dims.length>=2:dims.length===(tech===2?2:3))&&dims.every(n=>n>0&&Number.isFinite(n));
+ const byMetal=makers.filter(m=>m.method===tech-1&&(!material||m.metal.includes(materialType)));
+ const bySize=byMetal.filter(m=>!hasDims||dims.every((v,i)=>v<=m.size[i]));
+ let reason='';
+ if(material&&!materialType)reason='De voorbeelden ondersteunen aluminium, staal, rvs en messing.';
+ else if(!byMetal.length)reason='Geen voorbeeldprofiel combineert deze bewerking met dit materiaal.';
+ else if(raw&&!hasDims)reason=tech===2?'Vul diameter en lengte in, bijvoorbeeld 92 × 40.':'Vul drie maten in, bijvoorbeeld 130 × 100 × 4.';
+ else if(!bySize.length)reason='De maten vallen buiten het bereik van de voorbeeldmachines.';
+ else if(bySize.every(m=>qty>m.max))reason='De voorbeeldfabrikanten kunnen deze serie niet in één keer maken.';
+ const found=reason?[]:bySize.filter(m=>qty<=m.max).slice(0,5);
+ return {tech,qty,found,materialType,hasDims,dims,flat,reason};
 }
 function shortlist(){
- const {tech,found,materialType,hasDims,dims,flat}=quoteMatches();
+ const {tech,found,materialType,hasDims,dims,flat,reason}=quoteMatches();
  const candidates=new Set(found.map(m=>m.id));for(let id of allowed)if(!candidates.has(id))allowed.delete(id);
  const why=['techniek','aantal'];if(materialType)why.push('materiaal');if(hasDims)why.push(flat&&dims.length===3?'plaatmaat en dikte':'afmetingen');
- const feedback=!tech?'Kies in de vorige stap een techniek om voorstellen te zien.':tech>4?'Voor deze techniek zijn er nog geen voorbeeldprofielen. Je kunt wel een concept maken.':!found.length?'Er is geen passend voorbeeldprofiel. Controleer je specificaties of ga verder zonder ontvangers.':'NMU vergelijkt '+why.slice(0,-1).join(', ')+' en '+why.at(-1)+'. De fabrikant beoordeelt of de opdracht en leverdatum haalbaar zijn.';
+ const feedback=!tech?'Kies in de vorige stap een techniek om voorstellen te zien.':tech>4?'Voor deze techniek zijn er nog geen voorbeeldprofielen. Je kunt wel een concept maken.':!found.length?reason+' Je kunt doorgaan zonder ontvangers.':'NMU vergelijkt '+why.slice(0,-1).join(', ')+' en '+why.at(-1)+'. De fabrikant beoordeelt of de opdracht en leverdatum haalbaar zijn.';
  $('#shortlist').innerHTML='<small>'+feedback+'</small>'+found.map(m=>`<label class="tick"><input type="checkbox" name="Geselecteerde fabrikanten" value="Fabrikant ${m.id}" data-recipient="${m.id}" ${allowed.has(m.id)?'checked':''}><span><b>Fabrikant ${m.id} · ${m.tech}</b><small>${m.range} · tot ${m.max.toLocaleString('nl-NL')} stuks${m.iso?' · ISO 9001':''}</small></span></label>`).join('');
  permission()
 }
@@ -1488,7 +1547,7 @@ document.addEventListener('nmu:language',()=>{
  if(quote.index===3)summary(quote);
 });
 function clearForExample(){
- if((quote.index||files.get(quote).length||Array.from(new FormData(quote)).some(([k,v])=>typeof v==='string'&&v&&!['Techniek','Planning','Soort opdracht'].includes(k)))&&!confirm(localise('Je huidige aanvraag en eventuele bijlagen vervangen door een nieuw concept?')))return;
+ if((quote.index||files.get(quote).length||$('#orderType').selectedIndex||!$$('#delivery input')[1].checked||Array.from(new FormData(quote)).some(([k,v])=>typeof v==='string'&&v&&!['Techniek','Planning','Soort opdracht'].includes(k)))&&!confirm(localise('Je huidige aanvraag en eventuele bijlagen vervangen door een nieuw concept?')))return;
  quote.reset();files.get(quote).length=0;$('.filelist',quote).replaceChildren();$('.fileerror',quote).textContent='';$$('[aria-invalid]',quote).forEach(clearError);$('#draft-quote')?.remove();allowed.clear();
  return true;
 }
@@ -1513,6 +1572,7 @@ const bids=projects.flatMap((p,index)=>Array.from(p.ids,(id,i)=>({
 let selected='';
 function offers(){
  const index=$('#exampleTech').selectedIndex,project=projects[index],qty=project.qty;
+ $$('#bidQuote,#bidStart').forEach(button=>button.dataset.tech=index);
  $('#housing').src=$('.metal img',parts[index]).src;
  $('#partTitle').textContent=project.part+' · '+qty+' stuks';
  $('#partDetails').textContent=displayTech(techs[index])+' · '+project.metal+' · Revisie B';
@@ -1521,20 +1581,39 @@ function offers(){
  const saving=money((project.prices[0]-project.prices[2])*qty);
  $('#difference').textContent='In dit voorbeeld kost NMU Flex '+saving+' minder dan Standard. De levering duurt één week langer.';
  $('#favorites').innerHTML=bids.filter(o=>fav.has(o.id)).map(o=>`<div class="row"><div><b>${projects[o.index].part} · Offerte ${o.id}</b><small>${displayTech(techs[o.index])} · ${money(o.price*projects[o.index].qty)} · ${o.weeks} weken</small></div>${heart(o.id)}</div>`).join('')||'<p>Gebruik de ster bij een offerte om die hier te bewaren.</p>';
+ const expanded=$('#offers [data-detail][aria-expanded="true"]')?.dataset.detail;
  $('#offers').innerHTML=sorted.map(o=>{
  const m=makers.find(m=>m.id===o.id);
  const capability=index===0?['Frezen',m.axes+'-assig']:index===1?['Max. diameter',m.size[0]+' mm']:['Max. plaatdikte',m.size[2]+' mm'];
- return `<article class="bid ${selected===o.id?'active':''}"><div class="row"><span class="label">${o.mode}</span>${heart(o.id)}</div><h3>Fabrikant ${o.id}</h3><strong>${money(o.price*qty)}</strong><small>${money(o.price)} per stuk</small><span class="bidBenefit">${o.weeks===Math.min(...sorted.map(x=>x.weeks))?'Snelste levering':o.price===Math.min(...sorted.map(x=>x.price))?'Laagste totaalprijs':o.score===Math.max(...sorted.map(x=>x.score))?'Hoogste beoordeling':'Standaard levertijd'}</span><dl class="spec">${[['Levering',o.weeks+' weken'],['Op tijd',o.ontime+'%'],['Beoordeling',o.score.toFixed(1).replace('.',',')+' / 5'],capability,['ISO 9001',m.iso?'Ja':'Onbekend'],['Transport','Inclusief']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="btn small ${selected===o.id?'accent':'outline'}" data-bid="${o.id}" aria-pressed="${selected===o.id}">${selected===o.id?'Gekozen':'Kies offerte'} ${o.id}</button></article>`
+ return `<article class="bid ${selected===o.id?'active':''}"><button type="button" class="bidSummary" data-detail="${o.id}" aria-expanded="${expanded===o.id}" aria-controls="detail-${o.id}"><span><b>${o.mode}</b><small>Fabrikant ${o.id}</small></span><span>${o.weeks} weken<small>${o.ontime}% op tijd</small></span><b>${money(o.price*qty)}</b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="bidBody" id="detail-${o.id}"><div class="row"><span class="label">${o.mode}</span>${heart(o.id)}</div><h3>Fabrikant ${o.id}</h3><strong>${money(o.price*qty)}</strong><small>${money(o.price)} per stuk</small><span class="bidBenefit">${o.weeks===Math.min(...sorted.map(x=>x.weeks))?'Snelste levering':o.price===Math.min(...sorted.map(x=>x.price))?'Laagste totaalprijs':o.score===Math.max(...sorted.map(x=>x.score))?'Hoogste beoordeling':'Standaard levertijd'}</span><dl class="spec">${[['Levering',o.weeks+' weken'],['Op tijd',o.ontime+'%'],['Beoordeling',o.score.toFixed(1).replace('.',',')+' / 5'],capability,['ISO 9001',m.iso?'Ja':'Onbekend'],['Transport','Inclusief']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="btn small ${selected===o.id?'accent':'outline'}" data-bid="${o.id}" aria-pressed="${selected===o.id}">${selected===o.id?'Gekozen':'Kies offerte'} ${o.id}</button></div></article>`
  }).join('');
 }
 $('#exampleTech').onchange=()=>{selected='';$('#award').hidden=true;$('#awardMessage').textContent='';offers()};
-$('#offers').onclick=e=>{const b=e.target.closest('[data-bid]');if(!b)return;selected=b.dataset.bid;offers();$('#award').hidden=false;$('#awardTitle').textContent='Je keuze voor offerte '+selected;$('#awardMessage').textContent='';$('#award').scrollIntoView({block:'center'});$('#reason-button').focus({preventScroll:true})};
+$('#offers').onclick=e=>{
+ const summary=e.target.closest('[data-detail]');
+ if(summary){
+  const open=summary.getAttribute('aria-expanded')!=='true';
+  $$('.bidSummary').forEach(button=>button.setAttribute('aria-expanded',String(button===summary&&open)));
+  if(open&&summary.getBoundingClientRect().top<$('header').offsetHeight)summary.scrollIntoView({block:'start'});
+  return;
+ }
+ const b=e.target.closest('[data-bid]');if(!b)return;selected=b.dataset.bid;offers();$('#award').hidden=false;$('#awardTitle').textContent='Je keuze voor offerte '+selected;$('#awardMessage').textContent='';$('#award').scrollIntoView({block:'center'});$('#reason-button').focus({preventScroll:true})};
 $('#saveAward').onclick=()=>{$('#awardMessage').textContent='Offerte '+selected+' gekozen. Je belangrijkste reden was de '+$('#reason').value.toLowerCase()+'. Je hebt geen bestelling geplaatst of bericht verstuurd.'};
 $('#reason').onchange=()=>$('#awardMessage').textContent='';
 $('#libraryExamples').innerHTML=projects.map((p,index)=>`<details ${index===0?'open':''}><summary>${p.part} · ${displayTech(techs[index])}</summary><div class="history">${[['B',p.qty,p.prices[0]],['A',p.qty/2,p.previous]].map(([r,n,price])=>`<div class="row"><div><b>Revisie ${r} · ${n} stuks</b><small>${p.metal} · ${money(price)} per stuk</small></div><button class="btn small outline" data-project="${index}" data-repeat="${r}">Gebruik als basis <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>`).join('')}</div></details>`).join('');
 function tab(index){$$('.dashTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));$$('.dashContent').forEach((p,i)=>p.hidden=i!==index)}
 $$('.dashTabs button').forEach((b,i)=>b.onclick=()=>tab(i));$('#toOffers').onclick=()=>{tab(0);$('.dashTabs button').focus()};
-$$('a[href="#mijn-nmu"]').forEach(a=>a.onclick=()=>tab(0));
+function showQuotes(index){
+ tab(0);
+ const field=$('#exampleTech');
+ if(field.selectedIndex!==index){field.selectedIndex=index;field.dispatchEvent(new Event('change',{bubbles:true}))}
+ syncChoices();
+}
+$$('a[href="#mijn-nmu"]').forEach(a=>a.onclick=()=>{
+ if(a.id==='compareFlex')showQuotes(flexIndex);
+ else if(a.closest('.trust'))showQuotes(slide);
+ else tab(0);
+});
 $('#sort').onchange=offers;offers();
 
 function updatePreview(form){
@@ -1551,7 +1630,7 @@ function updatePreview(form){
  if(target.hidden)return;
  let index,title,detail,heading;
  if(buyer){
-  const {tech,qty,found}=quoteMatches();
+  const {tech,qty,found,reason}=quoteMatches();
   index=tech-1;heading='Voorbeeldselectie';
   if(index<0||index>=4){
    title=index<0?'Nog geen bewerking gekozen?':'Andere techniek';
@@ -1560,7 +1639,7 @@ function updatePreview(form){
    title=displayTech(techs[index]);detail='Vul het aantal in om de eerste matches te zien.';
   }else{
    title=found.length===1?'1 passend profiel':found.length?found.length+' passende profielen':'Geen passend profiel';
-   detail=found.length?displayTech(techs[index])+' · '+qty.toLocaleString('nl-NL')+' stuks':'Controleer het materiaal, de maten en het aantal.';
+   detail=found.length?displayTech(techs[index])+' · '+qty.toLocaleString('nl-NL')+' stuks':reason;
   }
  }else{
   const {data,first}=requestsForProfile();

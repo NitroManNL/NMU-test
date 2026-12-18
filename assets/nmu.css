@@ -395,3 +395,111 @@ html:has(#viewer[open]){overflow:hidden}
  #matchDetail .resultLine{gap:4px}
 }
 @media(max-width:360px){.tester{padding:14px 12px}.currentPart small{font-size:.68rem}#expandMatches{gap:3px;font-size:.72rem}#expandMatches svg{width:13px}}
+
+/* Beide routes van NMU Flex gebruiken dezelfde bewerkingskeuze. */
+#makeFlex{margin:0 0 0 8px}
+#flexRole{width:fit-content;margin-top:22px;background:#e6e5f5}
+#flexRole button{padding-inline:22px}
+.flexHero .lead{margin:18px 0 26px}
+.flexQuoteCard{align-self:center;padding:clamp(23px,2.4vw,36px);box-shadow:0 28px 55px -28px #2620573b}
+.flexQuoteCard .row>small:last-child{padding:0;background:none;color:#555a71;font-weight:400}
+.flexQuoteCard h2{margin:20px 0 14px}
+.flexPart{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid #e8e7f2;border-radius:14px;background:linear-gradient(115deg,#f1f0ff,#fafaff)}
+.flexPart img{filter:drop-shadow(0 6px 6px #15103b28);width:22%;height:auto}
+.flexPart strong{font-size:1.04rem;line-height:1.25}
+.flexPart small{font-size:.87rem}
+.deliveryBar{margin-top:20px}
+.deliveryBar>div{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:6px;line-height:1.3}
+.deliveryBar span{color:var(--muted);font-size:.94rem}
+.deliveryBar strong{font-variant-numeric:tabular-nums;font-size:1.14rem}
+.deliveryBar .track{grid-template-columns:repeat(4,1fr);margin-top:9px;gap:4px}
+.track i{height:8px;background:#acaec5;border-radius:6px}
+.deliveryBar:last-child{color:var(--deep)}
+.deliveryBar:last-child i{background:var(--purple)}
+.flexQuoteCard .savingLine{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap;margin:22px 0;padding:16px 18px;font-size:.95rem;background:#e7f8f2;color:#11644e;border-radius:12px;line-height:1.35}
+#flexQuote,#compareFlex{width:100%;text-align:center}
+#compareFlex{margin-top:13px;font-size:.94rem}
+.aboutPilot{overflow:hidden;padding:0 clamp(22px,2.5vw,36px) 25px;--bleed:clamp(22px,2.5vw,36px)}
+.aboutPhoto{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.3;background:#20212c;margin:0 calc(-1 * var(--bleed)) 24px}
+.aboutPhoto.process:before{height:450%}
+.aboutPhoto:after{background:none}
+.aboutPilot p{margin:12px 0 0}
+.aboutPilot .link{margin:12px 0 0}
+.aboutIntro{gap:clamp(28px,6vw,82px)}
+/* In één oogopslag de prijs en levertijd van alle drie de offertes. */
+[data-page=mijn-nmu]>.wrap{padding-top:clamp(36px,4.2vw,64px)}
+[data-page=mijn-nmu] h1{font-size:clamp(1.95rem,4vw,3.55rem)}
+[data-page=mijn-nmu] .heading{margin-bottom:14px}
+[data-page=mijn-nmu] .heading~p{max-width:85ch}
+[data-page=mijn-nmu] .heading~p a{margin:0;font-size:.93rem}
+.bidIntro{margin-top:0}
+.bidSummary{display:none}
+#difference{max-width:52ch;margin-left:auto;line-height:1.5}
+.bid .bidBody>strong{font-size:clamp(1.55rem,2.2vw,1.9rem)}
+@media(max-width:900px){
+ #difference{max-width:none;margin:0;font-size:.87rem}
+ #offers .bid{border-radius:13px;box-shadow:none;padding:0}
+ #offers .bid.active{background:#f4f2ff;box-shadow:0 0 0 1px var(--purple)}
+ .bidSummary{width:100%;display:grid;grid-template-columns:1.04fr 1fr auto 18px;align-items:center;text-align:left;gap:6px;padding:15px 14px;font-size:.94rem;line-height:1.4;border-radius:12px;font-variant-numeric:tabular-nums}
+ .bidSummary[aria-expanded=true]{background:#f0edff;color:#352193}
+ .bidSummary[aria-expanded=true] svg{transform:rotate(180deg)}
+ .bidSummary[aria-expanded=false]+.bidBody{display:none}
+ .bidSummary small{font-size:.81rem;margin-top:3px}
+ .bidBody{padding:12px 16px 18px}
+ .bidBody h3,.bid .bidBody>strong,.bidBody .row>span{display:none}
+ .bidBody .row{float:right}
+ .bidBody>small{margin-top:8px}
+ .bidBenefit{margin-top:8px}
+ .bidBody .spec{clear:both}
+ #offers .bid .spec{padding-top:6px;margin-top:10px}
+ .toolbar .choice-field,.toolbar .choice{width:100%;max-width:none}
+}
+@media(max-width:610px){
+ #makeFlex{margin:0;width:100%;min-height:44px}
+ #flexRole{width:100%}
+ #flexRole button{padding-inline:5px}
+ .flexHero{padding-block:30px}
+ .flexHero .lead{font-size:1rem;margin:16px 0 22px}
+ #flexTech{gap:8px;margin-top:10px}
+ #flexTech button{padding:8px 5px}
+ #flexTech img{width:64px}
+ .flexHero .flexQuoteCard{padding:19px 16px}
+ .flexPart{padding:10px;gap:10px}
+ .flexPart strong,.deliveryBar strong{font-size:1rem}
+ .deliveryBar,.deliveryBar span{font-size:.875rem}
+ .flexQuoteCard .savingLine{margin:16px 0;font-size:.85rem;padding:13px}
+ .flexQuoteCard .savingLine strong{font-size:1rem}
+ #flexQuote{font-size:.91rem;padding-inline:9px}
+ .aboutIntro .buttons .btn{width:100%}
+ .aboutPhoto{aspect-ratio:2.55}
+ .aboutPhoto.process:before{height:350%}
+ .bidSummary{grid-template-columns:1fr 1fr auto 15px;gap:4px;font-size:clamp(.78rem,3.4vw,.94rem);padding:13px 10px}
+ .bidSummary small{font-size:.73rem}
+ .bidIntro{gap:12px;margin-bottom:12px}
+ .dashTabs{margin-top:12px}
+ [data-page=mijn-nmu] .example{margin-top:15px}
+ [data-page=mijn-nmu] .heading .btn{display:none}
+ [data-page=mijn-nmu] .heading~p{font-size:.9rem}
+ [data-page=mijn-nmu] .heading~p a{font-size:.87rem}
+}
+@media(max-width:360px){
+ .bidSummary{padding:12px 6px;font-size:.71rem}
+ .bidSummary small{font-size:.655rem}
+}
+.guidePage .guideBack{display:inline-flex;font-size:.92rem;margin:20px 0 0;color:#4532a1}
+.guidePage main>section{padding-block:clamp(24px,3.8vw,52px)}
+.guidePage main>section h1{hyphens:auto;text-wrap:balance;font-size:clamp(2rem,4.3vw,4rem)}
+.guidePage footer a:hover{color:white;background:#5130d6}
+@media(max-width:610px){
+ .guidePage main>section h1{font-size:clamp(1.75rem,8vw,2.65rem)}
+ .guidePage nav a{width:100%;text-align:center;min-height:46px}
+ .guidePage .process{aspect-ratio:1.75}
+ .guidePage .process:before{height:238%}
+ .guidePage .guideBack{margin-top:14px}
+}
+#bidStart{display:none}
+@media(max-width:840px){.flexIntro .flexExplain{display:none}}
+@media(max-width:610px){
+ #bidStart{display:inline-flex;font-size:.94rem;min-height:44px;margin-top:8px}
+ .flexHero .flexIntro .lead{margin-bottom:16px}
+}
