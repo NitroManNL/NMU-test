@@ -1,6 +1,7 @@
 (()=>{
 'use strict';
 const strings={
+ "eindproduct": "finished part",
  "NMU | Maakwerk uitbesteden bij Nederlandse fabrikanten": "NMU – Find a Dutch manufacturing partner",
  "Ga naar de inhoud": "Skip to content",
  "NMU – Nederlandse Maak Unie, startpagina": "NMU – Nederlandse Maak Unie, home",
@@ -1090,7 +1091,31 @@ const strings={
  "Geen": "No",
  "Kies": "Choose",
  "Kopieer": "Copy",
- "Geldig tot": "Valid until"
+ "Geldig tot": "Valid until",
+ "Beschrijf je onderdeel en ontdek wie het kan maken. Zelf fabrikant? Kom in beeld bij nieuwe opdrachtgevers.": "Describe your part and find out who can make it. Are you a manufacturer? Reach new buyers.",
+ "Schuif tussen de tekening en het onderdeel": "Slide to compare the drawing and finished part",
+ "Kies een voorbeeld": "Choose an example",
+ "Bekijk matches": "View matches",
+ "Waarom geen match?": "Why no matches?",
+ "Wie kan dit maken?": "Who can make this?",
+ "NMU vergelijkt de bewerking, het materiaal en de maten met de machines van elke fabrikant. Pas het aantal aan om te zien wie de serie aankan.": "NMU compares the process, material and dimensions with each manufacturer’s machines. Adjust the quantity to see who can handle your batch.",
+ "De profielen in dit voorbeeld zijn fictief.": "These profiles are fictional.",
+ "Gebruik dit voorbeeld →": "Use this example →",
+ "Een korte omschrijving en het aantal stuks zijn genoeg om te beginnen.": "Start with a short description and a quantity.",
+ "Laat inkopers zien wat je maakt. Kies een bewerking om meteen een voorbeeldaanvraag te zien.": "Show buyers what you make. Select a process to see a sample request.",
+ "Kies één of meer bewerkingen.": "Choose one or more processes.",
+ "Andere technieken": "Other processes",
+ "Voor deze techniek zijn er nog geen voorbeeldprofielen.": "No sample profiles are available for this process yet.",
+ "Bekijk de selectie": "View selection",
+ "Voorbeeldselectie": "Sample matches",
+ "Nog geen bewerking gekozen?": "Not sure which process to choose?",
+ "Kies een bewerking voor een eerste selectie. Je kunt ook doorgaan zonder keuze.": "Choose a process to preview your matches, or continue without one.",
+ "Vul het aantal in om de eerste matches te zien.": "Enter a quantity to preview your matches.",
+ "Geen passend profiel": "No matching profiles",
+ "Controleer het materiaal, de maten en het aantal.": "Check your material, dimensions and quantity.",
+ "Voorbeeldaanvraag": "Sample request",
+ "Geen voorbeeldaanvraag": "No sample request",
+ "Je kunt je profiel wel downloaden.": "You can still download your profile."
 };
 // Canonical Dutch values stay in form controls and in the matching engine.
 // Localise visible text nodes without replacing controls, listeners or uploads.
@@ -1173,6 +1198,7 @@ function apply(){
  const og=document.querySelector('meta[property="og:locale"]');
  if(og)og.content=english?'en_GB':'nl_NL';
  watch();
+ document.dispatchEvent(new Event('nmu:language'));
 }
 button.onclick=()=>{
  english=!english;
