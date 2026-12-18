@@ -242,7 +242,7 @@ body{background:linear-gradient(115deg,#f8f9fd,#f2f3fb);color:#12152a;min-height
  .railToggle{padding:7px 10px}
 }
 @media(max-width:365px){.rail nav a{gap:5px;font-size:12px}.rail nav a svg{width:14px}}
-.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/language.js"></script></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
+.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=0c7d5a084c"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="platform.css"></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
 const $=q=>document.querySelector(q), root=$('#root');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=c=>Number(c/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),date=t=>new Date(t*1000).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
@@ -255,7 +255,7 @@ const examples=[{"user":{"id":"be95edaa2a2389c43309cbae","email":"inkoop@example
 const manager=location.search.includes('beheer'),maker=!manager&&location.search.includes('fabrikant');
 const pilotMessage='Dit is een voorbeeld. Je wijzigingen worden niet bewaard en er wordt niets verstuurd.';
 async function api(action){if(action==='state')return examples[manager?2:+maker];throw Error(pilotMessage)}
-const logo='<a class="brand" href="./"><svg class="logo" viewBox="0 0 42 38"><path d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a>';
+const logo='<a class="brand" href="./"><img class="beeldmerk" src="identiteit/NMU-A-wit.svg" alt="NMU"></a>' ;
 const techLabel=name=>String(name).replace(/^CNC (frezen|draaien)$/,'CNC-$1');
 const link=(to,text,cls='')=>`<a href="#${to}" class="${cls}">${esc(text)}</a>`;
 const btn=(action,id,text,confirm='')=>`<button type="button" data-do="${action}" data-id="${id}" data-ask="${esc(confirm)}">${esc(text)}</button>`;
@@ -281,7 +281,7 @@ function gate(){
  }else if(page==='registreren')content=head('Bedrijf aanmelden','Eén profiel om werk uit te besteden én aan te nemen.')+form('register',input('Bedrijfsnaam','business')+input('KVK-nummer','kvk','text','','pattern="[0-9]{8}" required')+input('Jouw naam','name')+email+pw+terms,'Account maken')+link('login','Al geregistreerd? Inloggen');
  else if(page==='herstel')content=head('Toegang herstellen')+form('forgot',email,'Nieuwe link aanvragen')+link('login','Terug naar inloggen');
  else content=head('Mijn NMU','Log in om je aanvragen, offertes en planning te beheren.')+form('login',email+pw+input('Appcode of herstelcode (bij tweestapsverificatie)','code','text','','autocomplete="one-time-code" maxlength="24" autocapitalize="off" spellcheck="false"'),'Inloggen')+'<div class="row spread">'+link('registreren','Bedrijf aanmelden')+link('herstel','Wachtwoord vergeten?')+'</div>';
- root.innerHTML='<div class="gate">'+logo+card('',content)+'<p class="hint">Besloten pilot · Gebruik alleen fictieve gegevens. Zonder e-mailkoppeling komen activatielinks in de testpostbus terecht.</p></div>'
+ root.innerHTML='<div class="gate">'+logo.replace('A-wit.svg','A.svg')+card('',content)+'<p class="hint">Besloten pilot · Gebruik alleen fictieve gegevens. Zonder e-mailkoppeling komen activatielinks in de testpostbus terecht.</p></div>'
 }
 const menu=[
  ['overzicht','Overzicht','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],

@@ -1,6 +1,77 @@
 (()=>{
 'use strict';
 const strings={
+ "De plaatdikte is nog niet gecontroleerd.": "Sheet thickness has not been checked yet.",
+ "Vul lengte en breedte in, bijvoorbeeld 120 × 80. Voeg de dikte toe als je die weet.": "Enter length and width, e.g. 120 × 80. Add the thickness if you know it.",
+ "Kies 1 tot 2.000 stuks.": "Choose between 1 and 2,000 units.",
+ "Vertel wat je wilt laten maken. NMU zoekt passende fabrikanten, ook zonder tekening.": "Tell us what you need. NMU finds manufacturers who can make it, even without a drawing.",
+ "Kies je bewerking": "Choose your process",
+ "Start direct een aanvraag of bekijk eerst een voorbeeld.": "Start a request or explore a sample part first.",
+ "Aanvraag starten voor CNC-frezen": "Start a request for CNC milling",
+ "Bekijk een voorbeeld van CNC-frezen": "View a sample of CNC milling",
+ "Aanvraag starten voor CNC-draaien": "Start a request for CNC turning",
+ "Bekijk een voorbeeld van CNC-draaien": "View a sample of CNC turning",
+ "Aanvraag starten voor Lasersnijden": "Start a request for laser cutting",
+ "Bekijk een voorbeeld van Lasersnijden": "View a sample of laser cutting",
+ "Aanvraag starten voor Plaatbewerking": "Start a request for sheet metal fabrication",
+ "Bekijk een voorbeeld van Plaatbewerking": "View a sample of sheet metal fabrication",
+ "Bekijk voorbeeld": "View example",
+ "Nog geen bewerking gekozen? Beschrijf je idee": "Unsure which process to choose? Describe your idea",
+ "Aantal stuks in het voorbeeld": "Sample quantity",
+ "De machines passen bij de bewerking, het materiaal en de maten. Wijzig het aantal en zie welke fabrikanten de hele serie kunnen maken.": "The machines support this process, material and size. Change the quantity to see who can make the full batch.",
+ "Beschrijf je onderdeel en geef het aantal op. Een tekening is optioneel.": "Describe the part and enter the quantity. A drawing is optional.",
+ "Nodig maximaal vijf passende fabrikanten uit. Jij bepaalt wie je tekening ziet.": "Invite up to five matching manufacturers. You control who sees your drawing.",
+ "Vergelijk prijs en levertijd. Maak afspraken met de fabrikant van je keuze.": "Compare price and lead time. Agree on the details with your chosen manufacturer.",
+ "Inkopers zien je bedrijf bij aanvragen die passen bij je machines en capaciteit.": "Buyers discover your company when their requests fit your machines and capacity.",
+ "Laat zien wat je machines aankunnen. Zo vinden nieuwe opdrachtgevers je ook zonder eigen marketing.": "Show what your machines can do. Reach new buyers even without marketing your business yourself.",
+ "De opdrachtgever kiest de uiterste leverdatum. De fabrikant vult vrije machine-uren en kan korting aanbieden.": "The buyer sets the delivery deadline. The manufacturer fills spare machine time and can offer a discount.",
+ "NMU vergelijkt de bewerking en het aantal met het machinepark en de capaciteit. Materiaal en afmetingen tellen mee als je ze invult. De fabrikant beoordeelt de toleranties en levertijd.": "NMU checks the process and quantity against available equipment and capacity. If supplied, material and dimensions also count. The manufacturer checks tolerances and lead time.",
+ "Specificaties aanpassen": "Edit specifications",
+ "Je gebruikt een voorbeeld.": "You are using a sample request.",
+ "Leeg beginnen": "Start from scratch",
+ "De bewerking van je concept wijzigen? Controleer daarna de maten en het materiaal.": "Change the process in your draft? Check the dimensions and material afterwards.",
+ "Bekijk voorbeeldaanvragen": "View sample requests"
+,
+ "Weergave van het onderdeel": "Part view",
+ "Tekening": "Drawing",
+ "Sleep of gebruik de pijltjestoetsen om het onderdeel te draaien.": "Drag or use the arrow keys to rotate the part.",
+ "Bekijk selectie": "View matches",
+ "Selectie sluiten": "Close matches",
+ "Geen passende fabrikant": "No matches",
+ "1 passende fabrikant": "1 matching manufacturer",
+ "2 passende fabrikanten": "2 matching manufacturers",
+ "3 passende fabrikanten": "3 matching manufacturers",
+ "Deze voorbeeldfabrikanten hebben de juiste machines voor dit materiaal en deze afmetingen. Pas het aantal aan om te zien wie de serie aankan.": "These sample manufacturers have machines that can handle this material and these dimensions. Adjust the quantity to see who can make the batch.",
+ "Kies een bewerking en bekijk een voorbeeldaanvraag.": "Choose a process to explore a sample request.",
+ "Aluminium 6082": "Aluminium 6082",
+ "Gebruik dit voorbeeld": "Use this example",
+ "Nederlandse Maak Unie": "Nederlandse Maak Unie"
+,
+ "Vind de juiste fabrikant voor jouw maakwerk. Ook zonder tekening.": "Find the right manufacturer for your part. No drawing needed.",
+ "· Gebruik fictieve gegevens. Er wordt niets verstuurd.": "· Use fictional details. Nothing will be sent.",
+ "Aluminium lagerhuis. Sleep of gebruik de pijltjestoetsen om het te draaien.": "Aluminium bearing housing. Drag or use the arrow keys to rotate it.",
+ "Draaien pauzeren": "Pause rotation",
+ "Draaien starten": "Start rotation",
+ "Ontdek de bewerkingen.": "Explore the processes.",
+ "Kies een onderdeel en zie wie het kan maken.": "Choose a part to see who can make it.",
+ "Direct een bewerking kiezen voor mijn aanvraag": "Start a request with a specific process",
+ "Zelf een aanvraag starten": "Start your own request",
+ "Jouw machines.": "Your machines.",
+ "Nieuwe opdrachtgevers.": "New customers.",
+ "Kom in beeld bij inkopers die jouw vakmanschap zoeken. Ook zonder eigen marketing.": "Reach buyers looking for your expertise, even without marketing your business yourself.",
+ "Zo werkt het": "How it works",
+ "Benut vrije machine-uren. Als opdrachtgever geef je ruimte in je planning. Als fabrikant bepaal je wanneer je het werk inplant.": "Make use of spare machine time. Buyers offer flexibility on delivery. Manufacturers choose when to schedule the work."
+,
+ "Bewerkingen": "Processes",
+ "Beschrijf je onderdeel. NMU zoekt Nederlandse fabrikanten die het kunnen maken.": "Describe your part. NMU finds Dutch manufacturers who can make it.",
+ "Ook zonder tekening. Gebruik fictieve gegevens. Er wordt niets verstuurd.": "No drawing needed. Use fictional details. Nothing will be sent.",
+ "Kies een onderdeel en zie wie het kan maken": "Choose a part to see who can make it",
+ "Van tekening naar onderdeel": "From drawing to finished part",
+ "Start met een bewerking": "Start with a process",
+ "Een flexibele leverdatum of juist uren vrij op je machine?": "Flexible delivery date or spare machine time?",
+ "Zelf fabrikant? Kom in beeld bij nieuwe opdrachtgevers.": "Are you a manufacturer? Get discovered by new buyers.",
+ "De omschrijving in je aanvraag vervangen?": "Replace the description in your request?"
+,
  "De voorbeelden ondersteunen aluminium, staal, rvs en messing.": "The examples support aluminium, steel, stainless steel and brass.",
  "Geen voorbeeldprofiel combineert deze bewerking met dit materiaal.": "No sample profile offers this process for your material.",
  "Vul diameter en lengte in, bijvoorbeeld 92 × 40.": "Enter the diameter and length, e.g. 92 × 40.",
@@ -1182,7 +1253,11 @@ window.nmuSource=el=>originals.get(el?.firstChild)?.text?.nl??el?.textContent;
 const attrs=['title','alt','placeholder','aria-label','aria-valuetext'];
 function visit(n){
  if(n.nodeType===3){if(n.nodeValue.trim())write(n,'text',n.nodeValue);return}
- if(n.nodeType!==1||n.matches('script,style,textarea,[translate=no],.language,.file span'))return;
+ if(n.nodeType!==1||n.matches('script,style,[translate=no],.language,.file span'))return;
+ if(n.tagName==='TEXTAREA'){
+  for(const a of attrs)if(n.hasAttribute(a))write(n,a,n.getAttribute(a));
+  return;
+ }
  if(n.matches('a[download][href^="data:text/csv"]')){
   if(!n.dataset.nlCsv)n.dataset.nlCsv=n.getAttribute('href');
   n.download=english?'nmu-parts.csv':'nmu-stuklijst.csv';
