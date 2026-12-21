@@ -375,3 +375,123 @@ html[data-stijl] .page .msg.mine{color:#152e4e;background:#e6f1ff;overflow-wrap:
  .page form[data-action="message"] button{justify-self:start}
  .orderBox button{width:100%}
 }
+
+/* Compacte typografie met ruimte voor browserzoom en grote tekst. */
+html[data-stijl=ab]{--head:62px;--content:min(89%,1190px)}
+html[data-stijl] header .brand img.beeldmerk{height:25px}
+html[data-stijl] .top .btn:is(#buyerEntry,#makerEntry){padding-block:7px;min-height:40px}
+.bench .stage{padding-block:clamp(22px,3.8vh,38px) clamp(62px,8.5vh,80px)}
+.stage .origin{margin-bottom:15px;font-size:.715rem}
+html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(2.15rem,3.85vw,3.5rem);line-height:1.04;letter-spacing:-.055em;margin-bottom:15px;max-width:10.1em}
+.stage .opening>p{font-size:clamp(1rem,1.22vw,1.1rem);line-height:1.45;margin-bottom:19px;max-width:44ch}
+.stage #brief{padding:5px;border-radius:13px;max-width:515px}
+.stage #brief #briefText{font-size:1rem}
+.stage #brief .btn.accent{min-height:44px;font-size:.92rem}
+.stage #hint{margin-top:9px;font-size:.8125rem}
+#specimen{max-width:490px;justify-self:center}
+#specimen .rotor,#draftView{width:91%}
+#samples button{width:59px;height:46px}
+#proof{margin-top:-42px}
+#werk.wrap{padding-block:clamp(30px,3vw,44px)}
+html[data-stijl] :is(#rackTitle,#stepsTitle){font-size:clamp(1.75rem,2.55vw,2.35rem)}
+html[data-stijl] :is(.makersBand,.compareStory) h2{font-size:clamp(1.8rem,2.75vw,2.5rem)}
+#werk>p,.makersBand p,.compareText p{font-size:1.02rem;line-height:1.48;margin:12px 0 18px}
+#werk>p{margin:7px 0 0}
+#werk #processCards{margin-top:18px}
+#werk .orderProcess .production{aspect-ratio:1.7}
+#werk .orderProcess h3{margin-top:11px;font-size:clamp(1rem,1.32vw,1.17rem)}
+#werk .direct{margin-top:10px}
+#hoe{padding-block:38px 28px}
+#hoe .heading{gap:15px;margin-bottom:23px}
+#hoe #steps article p{font-size:.97rem;line-height:1.45}
+#hoe #steps article h3.stepName{font-size:1.1rem;margin:10px 0 6px}
+#hoe .stepActions{margin-top:20px}
+.compareStory .wrap,.makersBand .wrap{padding-block:clamp(34px,3.5vw,52px);max-width:1120px}
+.comparePaper{padding:clamp(17px,1.8vw,25px)}
+.quickLine{padding-block:9px;font-size:1rem}
+.makersBand .process{aspect-ratio:1.65}
+main+footer:has(.foot){padding:34px 0 18px}
+footer .foot{margin-bottom:22px;row-gap:20px}
+footer .guide{margin:12px 0;padding:9px 0}
+footer .bottom{padding-top:14px}
+html[data-stijl] main .space:not(#hoe){padding-block:clamp(26px,3vw,46px)}
+html[data-stijl] main :is(.work aside,.flexHero,.aboutIntro,[data-page="mijn-nmu"]) h1,
+html[data-stijl] .guidePage main>section .story h1{font-size:clamp(1.9rem,3.1vw,2.85rem)}
+html[data-stijl] main .work aside h1{font-size:clamp(1.8rem,2.5vw,2.26rem)}
+main .work aside{padding-top:4px}
+main .work aside>p:not(.note),main .lead,.guidePage main>section .story p{font-size:1.02rem;line-height:1.48;margin-block:12px 18px}
+.formpage .panel{padding:clamp(16px,2vw,28px)}
+.formpage .progress{margin-block:15px 18px}
+.formpage .step h2{font-size:clamp(1.3rem,1.75vw,1.6rem)}
+.formpage .pilotNote{padding:9px 12px}
+.formpage .step .drop{padding-block:12px}
+html[data-stijl] .page .inner h1{font-size:clamp(1.6rem,2.25vw,2rem)}
+.page .inner .card{padding:clamp(15px,1.55vw,21px)}
+.page .inner .bar{margin-bottom:18px;padding-bottom:15px}
+@media(min-width:901px){
+ #proof .facts{min-height:86px;padding-block:14px}
+ .facts>div,.facts #inspect{padding-inline:clamp(12px,1.45vw,22px)}
+ .facts strong,#inspect strong{font-size:1rem}
+ .facts .partInfo,.facts #inspect{gap:10px}
+ #hoe #steps article .diagram{height:85px}
+}
+@media(min-width:801px) and (max-height:820px){
+ #specimen{max-width:435px}
+ .bench .stage{padding-block:22px 60px}
+ html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(2.1rem,3.64vw,3.14rem)}
+}
+@media(max-width:1010px){
+ html[data-stijl=ab]{--head:58px}
+ .stage #brief .btn.accent{font-size:.865rem}
+}
+@media(max-width:840px){
+ #hoe #steps article h3.stepName{margin:0;font-size:1.04rem}
+}
+@media(max-width:800px){
+ html[data-stijl=ab]{--content:92%}
+ .bench .stage{padding:20px 0 56px;gap:15px}
+ .stage .origin{margin-bottom:10px;font-size:.68rem}
+ html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(1.72rem,8vw,2.65rem);margin:0 auto 10px}
+ .stage .opening>p{font-size:1rem;line-height:1.4;margin:0 auto 14px;max-width:39ch}
+ .stage #brief{margin-inline:auto}
+ .stage #brief .btn.accent{font-size:.95rem}
+ .stage #hint{margin:8px auto 0}
+ #specimen{width:min(90%,350px)}
+ #specimen .rotor,#draftView{width:86%}
+ #samples button{width:54px;height:44px}
+ #hoe{padding-block:28px 22px}
+ #hoe .heading{margin-bottom:14px}
+ .compareStory .wrap,.makersBand .wrap{padding-block:30px;gap:20px}
+ html[data-stijl] main .space:not(#hoe){padding-block:20px 28px}
+ .work{gap:14px}
+ main .work aside>p:not(.note){margin-block:8px}
+ .formpage .progress{margin-block:12px}
+}
+@media(max-width:580px){
+ html[data-stijl=ab]{--head:55px}
+ html[data-stijl] header .brand img.beeldmerk{height:21px}
+ .stage #brief{gap:3px}
+ #specimen{width:100%;max-width:315px}
+ #specimen .rotor,#draftView{width:83%}
+ #proof .facts .partInfo,#proof .facts .partMat,#proof .facts .partTech,#proof .facts .quantity,#proof .facts #inspect{padding:8px 12px}
+ #proof .facts strong,#inspect strong{font-size:.96rem}
+ #werk .orderProcess .production{aspect-ratio:1.5}
+ #werk .orderProcess h3{font-size:clamp(.89rem,3.95vw,1.04rem)}
+ #werk #processCards{row-gap:10px}
+ #werk>p,.compareText p,.makersBand p{font-size:1rem}
+ html[data-stijl] :is(.makersBand,.compareStory) h2{font-size:1.72rem}
+ .quickLine{font-size:clamp(.83rem,3.65vw,1rem)}
+}
+#werk.wrap>p{max-width:none;text-wrap:pretty}
+.formpage .work{row-gap:14px}
+.formpage .step>label,.formpage .pair>label,.formpage .step>fieldset{margin-top:13px}
+.formpage .step>fieldset>legend{margin-top:0}
+.formpage .formnav{margin-top:17px}
+.formpage .step :is(input[type=text],input[type=number],input[type=email],select,textarea){font-size:1rem}
+@media(min-width:801px) and (max-width:1210px){
+ html[data-stijl=ab]{--content:92%}
+}
+@media(max-width:580px){
+ .formpage .step .pair>label{margin-top:10px}
+ .stage #brief #briefText{font-size:1rem}
+}
