@@ -729,3 +729,87 @@ footer .wrap{width:var(--content);max-width:1280px}
  #hoe #steps article{padding-block:10px}
  #hoe #steps article h3.stepName{font-size:1.08rem;margin-bottom:4px}
 }
+
+/* Gecombineerde productkeuze en productweergave */
+html[data-stijl=ab]{--content:min(92%,1376px)}
+.bench:has(.showcase){background:radial-gradient(ellipse 42% 76% at 59% 47%,#dceafa 0%,transparent 100%),linear-gradient(110deg,#fcfdff,#f0f6fd 75%,#f6f9fd)}
+.bench:before{opacity:.26}
+.bench .stage.showcase{grid-template-columns:40% 38% 18%;gap:2%;padding-block:clamp(42px,7vh,80px)}
+html[data-stijl=ab] .showcase .opening #mainTitle{font-size:clamp(2.5rem,3.8vw,3.64rem);letter-spacing:-.055em;line-height:1.055;margin-bottom:20px}
+.showcase .opening>p{font-size:clamp(1.05rem,1.32vw,1.2rem);line-height:1.5;margin-bottom:25px;max-width:42ch}
+.showcase #brief{padding:5px}
+.showcase #brief.over{outline:2px solid #1661d9}
+.showcase #brief .btn.accent{font-size:.96rem;padding-inline:16px}
+.showcase #hint{display:block;font-size:.86rem;line-height:1.42;margin-top:12px}
+#chosenTech{margin:10px 0 0;border:1px solid #bed3f0;color:#154e9d;background:#edf5ff;border-radius:20px;display:inline-flex;align-items:center;gap:10px;padding:5px 12px;font-size:.91rem;min-height:36px}
+#chosenTech .icon{width:16px;height:16px}
+#chosenTech[hidden]{display:none}
+.showcase #specimen{max-width:548px;grid-template-rows:auto auto}
+.showcase #specimen .rotor,.showcase #draftView{grid-row:1;width:100%}
+.showcase #specimen .modes{grid-row:2;justify-self:center;margin-top:16px;border:1px solid #c6d6e8;background:#ffffff75;border-radius:24px;padding:3px}
+.showcase #specimen .modes button{border-radius:20px;min-height:36px}
+.showcase #specimen #turnControl{top:auto;bottom:1px;right:calc(50% - 146px);width:40px;height:40px}
+.showcase .plot{inset:-1% 3% 15%;opacity:.58}
+.showcase #werk{width:100%;margin:0;padding:0;scroll-margin-top:calc(var(--head) + 12px);align-self:center;min-width:0}
+html[data-stijl] .showcase #werk #rackTitle{font:700 clamp(1.08rem,1.35vw,1.26rem)/1.3 Space,Arial,sans-serif;letter-spacing:-.035em;text-align:left;display:block;margin:0 0 13px;padding:0;color:var(--ink);text-transform:none}
+#werk #samples{display:grid;grid-template-columns:1fr;gap:0;position:static;background:none;border:0;padding:0;max-width:none}
+#werk #samples button{min-width:0;display:grid;align-items:center;grid-template-columns:clamp(40px,3.55vw,56px) 1fr 16px;gap:10px;width:100%;height:auto;min-height:clamp(62px,5vw,76px);margin:0;padding:6px 6px 6px 0;border:0;border-top:1px solid #c7d7e8;border-radius:0;background:transparent;box-shadow:none;color:#21374e;text-align:left;font:600 clamp(.94rem,1.13vw,1.05rem)/1.25 Plex,Arial,sans-serif;letter-spacing:-.015em}
+#werk #samples img{object-fit:contain;display:block;width:100%;height:auto;aspect-ratio:1.24}
+#werk #samples .icon{opacity:0;width:17px;height:17px;stroke-width:2.5}
+#werk #samples button[aria-pressed=true] .icon{opacity:1}
+#werk #samples button:is([aria-pressed=true],:hover,:focus-visible){color:#0958c8;background:#ffffff9c}
+#werk #samples button:last-child{border-bottom:1px solid #c7d7e8}
+#werk #showFit{margin-top:10px;font-size:.97rem;font-weight:500}
+#hoe.wrap,.makersBand .wrap,.compareStory .wrap,footer .wrap{max-width:1376px}
+#hoe.wrap{padding-block:32px 22px}
+.stepPaper:has(#hoe){background:white}
+#hoe .heading{margin-bottom:25px}
+#hoe #steps article p{line-height:1.55;max-width:39ch}
+@media(min-width:1101px) and (max-width:1270px){
+ .bench .stage.showcase{grid-template-columns:41% 36% 19%}
+ #werk #samples button{gap:7px;grid-template-columns:40px 1fr 14px;padding-right:2px}
+ .showcase #brief .btn.accent{font-size:.87rem;padding-inline:10px;gap:6px}
+ .showcase #brief #briefText{font-size:.93rem}
+}
+@media(max-width:1100px){
+ .bench .stage.showcase{grid-template-columns:51% 47%;gap:24px 2%;padding-block:30px 18px}
+ .showcase #werk{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+ .showcase #werk #samples{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,1fr);gap:10px}
+ #werk #samples button{border-bottom:1px solid #c7d7e8;gap:6px;grid-template-columns:40px 1fr 15px}
+ html[data-stijl] .showcase #werk #rackTitle,#werk #showFit{margin:0}
+ .showcase #brief .btn.accent{font-size:.88rem;padding-inline:11px}
+}
+@media(max-width:800px){
+ .bench .stage.showcase{grid-template-columns:1fr;gap:17px;padding-block:25px 20px}
+ html[data-stijl=ab] .showcase .opening #mainTitle{font-size:clamp(1.85rem,8.5vw,2.65rem);margin-bottom:12px}
+ .showcase .opening>p{font-size:1.03rem;margin-bottom:16px}
+ .showcase #brief .btn.accent{font-size:1rem}
+ .showcase #specimen{max-width:340px}
+ .showcase #specimen .rotor,.showcase #draftView{width:80%}
+ .showcase #specimen .modes{margin-top:4px}
+ .showcase #werk #samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ #werk #samples button:nth-child(-n+2){border-bottom:0}
+ #hoe.wrap{padding-block:20px 14px}
+ #hoe .heading{margin-bottom:9px}
+}
+@media(max-width:500px){
+ .showcase #hint{font-size:.82rem;margin-top:8px}
+ .showcase #specimen{max-width:295px}
+ #werk #showFit{font-size:.84rem;gap:2px}
+ html[data-stijl] .showcase #werk #rackTitle{font-size:1.05rem}
+ #werk #samples button{font-size:.89rem;grid-template-columns:32px 1fr;min-height:54px;padding-right:0;letter-spacing:-.03em}
+ #werk #samples .icon{display:none}
+ #werk #samples button[aria-pressed=true]{box-shadow:inset 0 -2px #195ed9}
+}
+@media(max-width:365px){
+ .showcase #werk #samples{gap:0 6px}
+ #werk #samples button{font-size:.84rem;grid-template-columns:25px 1fr;gap:4px}
+ #werk #showFit{font-size:.79rem}
+ html[data-stijl] .showcase #werk #rackTitle{font-size:.93rem}
+ .showcase #specimen #turnControl{right:1px}
+}
+#werk #samples button{cursor:pointer}
+#werk #samples button:focus-visible,#chosenTech:focus-visible{outline:3px solid #185dcc;outline-offset:2px}
+@media(min-width:1101px){
+ #werk #samples button[aria-pressed=true]{border-radius:8px;box-shadow:0 2px 6px #21447108}
+}
