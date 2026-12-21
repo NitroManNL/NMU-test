@@ -596,7 +596,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </style>
 <link rel="stylesheet" href="assets/nmu.css?v=badaa0224a">
 <script defer src="assets/viewer.js?v=7bc06218f4"></script>
-<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4a73779511"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=f0b300a2e7"></head>
+<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4a73779511"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=bc0702ef0e"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-3v4h5v9ZM17 12l1-9h2l1 9M7 16h1m4 0h1m4 0h.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4m10-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 17v4h18v-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol></defs></svg>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -664,6 +664,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
  <div id="checkedProfiles"></div>
 </div>
 </section>
+</section>
+<section data-page="explain" aria-labelledby="stepsTitle" hidden>
 <section id="studio" aria-label="Probeer de matching" tabindex="-1" hidden>
 <div class="studioTools wrap"><strong>Van tekening naar onderdeel</strong><button type="button" id="fold">Voorbeeld sluiten <span aria-hidden="true">×</span></button></div>
 <div class="studioSplit wrap"><figure id="showcase" aria-label="Voorbeelden van maakwerk" aria-roledescription="carrousel">
@@ -707,7 +709,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </section>
 </div></section>
 <div class="stepPaper"><div class="wrap space" id="hoe" tabindex="-1">
-<div class="row heading"><h2 id="stepsTitle">Zo werkt NMU</h2><div class="switch" role="group" aria-label="Bekijk de stappen voor">
+<a class="backHome" href="#home">← Terug naar NMU</a>
+<div class="row heading"><h1 id="stepsTitle">Zo werkt NMU</h1><div class="switch" role="group" aria-label="Bekijk de stappen voor">
 <button aria-pressed="true" data-how="0">Opdrachtgevers</button><button aria-pressed="false" data-how="1">Fabrikanten</button></div></div>
 <div class="howBody"><div><div id="steps" class="steps" aria-live="polite"></div>
 <div class="buttons stepActions"><a class="btn accent" id="startMake" href="#aansluiten" hidden>Profiel maken</a>
@@ -732,12 +735,12 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div id="quickOffers"></div>
 <a class="link" href="#mijn-nmu">Vergelijk voorbeeldoffertes <span aria-hidden="true">→</span></a></div>
 </div></section></div>
-<section class="makersBand" id="fabrikanten" aria-labelledby="forMaker" tabindex="-1">
+<section class="makersBand" id="fabrikanten" hidden aria-labelledby="forMaker" tabindex="-1">
  <div class="wrap">
   <div class="bandText">
    <h2 id="forMaker">Jouw machines.<br>Nieuwe opdrachtgevers.</h2>
    <p>Laat inkopers zien wat je kunt maken. Met één profiel bereik je nieuwe opdrachtgevers, ook als je weinig tijd hebt voor acquisitie.</p>
-   <div class="buttons"><a class="btn accent" href="#aansluiten">Profiel maken</a><a href="#voor-fabrikanten" class="link">Zo werkt het <span aria-hidden="true">›</span></a></div>
+   <div class="buttons"><a class="btn accent" href="#aansluiten">Profiel maken</a></div>
   </div>
   <div class="process photo1" id="workImage" aria-hidden="true"></div>
  </div>
@@ -892,6 +895,9 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </section>
 </main>
 <footer><div class="wrap">
+<div class="homeBase" hidden><span>© 2026 Nederlandse Maak Unie</span>
+<button id="moreLinks" type="button" aria-expanded="false" aria-controls="footerLinks">Menu<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg></button></div>
+<div id="footerLinks">
 <div class="foot">
 <div><a class="brand" href="#home" aria-label="NMU – Nederlandse Maak Unie, startpagina"><svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M1 36V10L11 3v26zM14 3l14 10v22L14 25zM31 9l10-7v26l-10 7z"/></svg>NMU</a><p>Nederlandse Maak Unie</p></div>
 <div><b>Opdrachtgevers</b><a href="#opdrachtgevers">Productie uitbesteden</a><a href="#offerte">Aanvraag starten</a></div>
@@ -912,7 +918,7 @@ if(location.hash==='#offerte' && topic && /^[0-5]$/.test(topic)){
  if(+topic===5)document.querySelector('#delivery input').click();
 }
 })
-</script><!-- gids:end --><div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span><!--pilot:footer-->Gratis pilot · Je invoer wordt niet verstuurd.<!--/pilot--></span></div></div></footer>
+</script><!-- gids:end --><div class="row bottom"><span>© 2026 Nederlandse Maak Unie</span><span><!--pilot:footer-->Gratis pilot · Je invoer wordt niet verstuurd.<!--/pilot--></span></div></div></div></footer>
 <noscript>Schakel JavaScript in om de formulieren en de andere pagina’s van NMU te gebruiken.</noscript>
 <script>'use strict';
 (()=>{
@@ -1178,6 +1184,8 @@ function how(i){
  if(i)b.setAttribute('aria-expanded','false');else b.removeAttribute('aria-expanded');
  b.textContent='Bekijk een voorbeeldaanvraag';
  $('.stepPaper .compareStory').hidden=!!i;
+ $('.makersBand').hidden=!i;
+ $('#studio').hidden=true;
  dashboardLinks(!!i);
 }
 function expandMatches(open){
@@ -1273,19 +1281,32 @@ burger.onclick=()=>toggle(!menu.classList.contains('visible'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('visible')){toggle(false);burger.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
 function setCurrent(key){
- const section=key==='opdrachtgevers'||key==='voor-fabrikanten'?'hoe':key;
+ const section=key==='opdrachtgevers'?'hoe':key==='voor-fabrikanten'?'fabrikanten':key;
  $$('header a').forEach(a=>a.hash==='#'+section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=key==='home'?titles.home:titles[key]+' | Nederlandse Maak Unie';
 }
+function footerMode(home,open=false){
+ const base=$('.homeBase');
+ base.hidden=!home;
+ $('#footerLinks').hidden=home&&!open;
+ $('#moreLinks').setAttribute('aria-expanded',String(open));
+ $('footer').classList.toggle('quiet',home&&!open);
+}
+$('#moreLinks').onclick=()=>{
+ const open=$('#footerLinks').hidden;
+ footerMode(true,open);
+ if(open)$('#moreLinks').scrollIntoView({block:'start'});
+};
 function route(focus=true){
  closeChoice();syncChoices();
  if(location.hash==='#slots')history.replaceState(null,'','#flex');
  const hash=location.hash.slice(1),name=hash==='flex-fabrikant'?'flex':hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
  const onSteps=['hoe','opdrachtgevers','fabrikanten','voor-fabrikanten'].includes(key);
- const page=onSteps||key==='werk'?'home':['vragen','pilot'].includes(key)?'over':key;toggle(false);
+ const page=onSteps?'explain':key==='werk'?'home':['vragen','pilot'].includes(key)?'over':key;toggle(false);
  if(onSteps||key==='home'||key==='werk')how(key==='fabrikanten'||key==='voor-fabrikanten'?1:0);
  if(key==='pilot')topics[0].click();
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!==page);
+ footerMode(page==='home');
  setCurrent(page==='over'?'over':key);
  if(key==='flex')flexRole(hash==='flex-fabrikant');
  else if(!onSteps)dashboardLinks(page==='aansluiten');
@@ -1294,10 +1315,10 @@ function route(focus=true){
  $('#makerEntry').hidden=!enterAsMaker;
  $('#menu a[href="#fabrikanten"]').classList.toggle('mobile',enterAsMaker);
  $('#buyerEntry').hidden=enterAsMaker||page==='aansluiten';
- const section=onSteps||key==='vragen'||key==='werk';
- const target=section?document.getElementById(onSteps&&key!=='fabrikanten'?'hoe':key):$('main');
+ const section=key==='vragen'||key==='werk';
+ const target=section?document.getElementById(key):onSteps?$('#hoe'):$('main');
  if(focus)target.focus({preventScroll:true});
- if(key==='werk'&&matchMedia('(min-width:1101px)').matches)window.scrollTo(0,0);else if(section)target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
+ if(onSteps)window.scrollTo(0,0);else if(key==='werk'&&matchMedia('(min-width:1101px)').matches)window.scrollTo(0,0);else if(section)target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
@@ -1307,7 +1328,7 @@ document.addEventListener('click',e=>{
  
  if(a.hash==='#offerte'&&!a.dataset.mode){
   const hasProcess=a.hasAttribute('data-tech');
-  const home=!$('[data-page="home"]').hidden;
+  const home=!$('[data-page="home"]').hidden||!$('[data-page="explain"]').hidden;
   const text=home&&$('#briefText').value.trim();
   if(hasProcess||text||(home&&requestedTech!==null)||(home&&quote.dataset.sample==='true')){
    if(!prepareRequest(home,hasProcess?+a.dataset.tech:home?requestedTech:null,home)){e.preventDefault();return}
