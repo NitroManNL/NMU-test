@@ -596,7 +596,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </style>
 <link rel="stylesheet" href="assets/nmu.css?v=badaa0224a">
 <script defer src="assets/viewer.js?v=7bc06218f4"></script>
-<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4a73779511"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=a81f18c32f"></head>
+<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4a73779511"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=b2f89938b2"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-3v4h5v9ZM17 12l1-9h2l1 9M7 16h1m4 0h1m4 0h.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4m10-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 17v4h18v-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol></defs></svg>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -634,9 +634,10 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <canvas id="sample3d" tabindex="-1" aria-hidden="true" role="img" aria-label="Sleep of gebruik de pijltjestoetsen om het onderdeel te draaien."></canvas>
 </div>
 <button type="button" id="turnControl" aria-label="Draaien pauzeren" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M6.5 5h4v14h-4zM14 5h4v14h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg></button>
-<div id="samples" role="group" aria-label="Kies een voorbeeld"><button type="button" data-item="0" aria-label="Lagerhuis" aria-pressed="true"><img src="identiteit/voorbeeld0.webp" width="70" height="56" alt=""></button><button type="button" data-item="1" aria-label="Flensbus" aria-pressed="false"><img src="identiteit/voorbeeld1.webp" width="70" height="56" alt=""></button><button type="button" data-item="2" aria-label="Schijf met sleuven" aria-pressed="false"><img src="identiteit/voorbeeld2.webp" width="70" height="56" alt=""></button><button type="button" data-item="3" aria-label="Gezette beugel" aria-pressed="false"><img src="identiteit/voorbeeld3.webp" width="70" height="56" alt=""></button></div>
-</div></div></div>
-<section class="wrap proof" id="proof" aria-label="Probeer de matching">
+<div class="sampleTools"><div id="samples" role="group" aria-label="Kies een voorbeeld"><button type="button" data-item="0" aria-label="Lagerhuis" aria-pressed="true"><img src="identiteit/voorbeeld0.webp" width="70" height="56" alt=""></button><button type="button" data-item="1" aria-label="Flensbus" aria-pressed="false"><img src="identiteit/voorbeeld1.webp" width="70" height="56" alt=""></button><button type="button" data-item="2" aria-label="Schijf met sleuven" aria-pressed="false"><img src="identiteit/voorbeeld2.webp" width="70" height="56" alt=""></button><button type="button" data-item="3" aria-label="Gezette beugel" aria-pressed="false"><img src="identiteit/voorbeeld3.webp" width="70" height="56" alt=""></button></div>
+<button type="button" id="showFit" aria-controls="proof" aria-expanded="false">Wie kan dit maken?<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+</div></div></div></div>
+<section class="wrap proof" hidden id="proof" aria-label="Probeer de matching">
 <div class="facts">
  <div class="partInfo">
   <span class="miniIsometric" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="m3 9 12-6 12 6-12 6zM3 9v12l12 6 12-6V9M15 15v12M9 6l12 6v5l-3 1.5v-5L6 7.5"/></svg></span>
@@ -661,7 +662,9 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div>
 </section>
 <section class="rack wrap" id="werk" tabindex="-1" aria-labelledby="rackTitle">
-<h2 id="rackTitle">Kies je bewerking</h2><p>Van één prototype tot een terugkerende serie. Start direct of bekijk eerst een voorbeeld.</p>
+<div class="processHeading"><h2 id="rackTitle">Kies je bewerking</h2><div class="direct"><span class="sr" id="procTitle">Zelf een aanvraag starten</span>
+<a class="link unsure" href="#offerte" data-tech="5">Twijfel je? Beschrijf je idee</a>
+<button type="button" class="link" id="uploadNow"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Tekening kiezen</button></div></div>
 <div class="pieces" id="processCards"><article class="processOption">
 <a class="orderProcess" href="#offerte" data-tech="0" aria-label="Aanvraag starten voor CNC-frezen"><span class="process production photo0" aria-hidden="true"></span><h3>CNC-frezen<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3></a>
 <button type="button" class="piece" data-piece="0" aria-expanded="false" aria-label="Bekijk een voorbeeld van CNC-frezen" aria-controls="studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>Bekijk voorbeeld</button></article>
@@ -675,9 +678,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <a class="orderProcess" href="#offerte" data-tech="3" aria-label="Aanvraag starten voor Plaatbewerking"><span class="process production photo3" aria-hidden="true"></span><h3>Plaatbewerking<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3></a>
 <button type="button" class="piece" data-piece="3" aria-expanded="false" aria-label="Bekijk een voorbeeld van Plaatbewerking" aria-controls="studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>Bekijk voorbeeld</button></article>
 </div>
-<div class="direct"><span class="sr" id="procTitle">Zelf een aanvraag starten</span>
-<a class="link unsure" href="#offerte" data-tech="5">Twijfel je? Beschrijf je idee</a>
-<button type="button" class="link" id="uploadNow"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Tekening kiezen</button></div>
+
 </section>
 <section id="studio" aria-label="Probeer de matching" tabindex="-1" hidden>
 <div class="studioTools wrap"><strong>Van tekening naar onderdeel</strong><button type="button" id="fold">Voorbeeld sluiten <span aria-hidden="true">×</span></button></div>
@@ -725,7 +726,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div class="row heading"><h2 id="stepsTitle">Zo werkt NMU</h2><div class="switch" role="group" aria-label="Bekijk de stappen voor">
 <button aria-pressed="true" data-how="0">Opdrachtgevers</button><button aria-pressed="false" data-how="1">Fabrikanten</button></div></div>
 <div class="howBody"><div><div id="steps" class="steps" aria-live="polite"></div>
-<div class="buttons stepActions"><a class="btn accent" id="startBuy" href="#offerte">Aanvraag starten</a><a class="btn accent" id="startMake" href="#aansluiten" hidden>Profiel maken</a>
+<div class="buttons stepActions"><a class="btn accent" id="startMake" href="#aansluiten" hidden>Profiel maken</a>
 <button type="button" class="btn outline" id="tryExample" aria-expanded="false" aria-controls="exampleArea">Bekijk een voorbeeld</button><a id="makeFlex" class="link" href="#flex-fabrikant" hidden>Vrije uren aanbieden</a></div></div></div>
 </div>
 <div id="exampleArea" hidden><section class="tint joinBand"><div class="wrap space split makersIntro">
@@ -1094,6 +1095,12 @@ precise.onkeydown=e=>{
  if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();precise.onchange();precise.blur()}
 };
 $('#usePart').onclick=()=>$('#matchAction').click();
+$('#showFit').onclick=()=>{
+ const panel=$('#proof');
+ panel.hidden=!panel.hidden;
+ $('#showFit').setAttribute('aria-expanded',String(!panel.hidden));
+ if(!panel.hidden)panel.scrollIntoView({block:'nearest'});
+};
 $('#inspect').onclick=()=>{
  const open=$('#comparison').hidden;
  $('#comparison').hidden=!open;
@@ -1167,7 +1174,7 @@ function how(i){
  $('#stepsTitle').textContent=i?'Zo vinden inkopers je':'Zo werkt NMU';
  $$('[data-how]').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  $('#steps').innerHTML=steps[i].map(([title,copy],j)=>`<article><svg aria-hidden="true" class="diagram" viewBox="0 0 206 120" stroke="#5737db" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${illustrations[i*3+j]}</svg><h3 class="stepName"><em>${j+1}.</em> ${title}</h3><p>${copy}</p></article>`).join('');
- $('#makeFlex').hidden=!i;$('#startBuy').hidden=!!i;$('#startMake').hidden=!i;
+ $('#makeFlex').hidden=!i;$('#startMake').hidden=!i;
  const b=$('#tryExample');
  $('#exampleArea').hidden=true;
  b.setAttribute('aria-controls',i?'exampleArea':'studio');
@@ -1186,7 +1193,7 @@ $('#expandMatches').onclick=()=>{
  if(!$('#matchDetail').hidden)$('#quickMatch').scrollIntoView({block:'nearest'});
 };
 $('#tryExample').onclick=()=>{
- if(!$('#startBuy').hidden){
+ if($('#startMake').hidden){
   openStudio(slide,$('#tryExample'));return;
  }
  const open=$('#exampleArea').hidden;

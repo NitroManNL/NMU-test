@@ -604,3 +604,128 @@ html[data-stijl] main .space:not(#hoe){padding-block:clamp(18px,2vw,28px)}
 @media(min-width:901px){
  html[data-stijl] .guidePage main>section{grid-template-columns:56% 40%;gap:4%}
 }
+
+/* Lezen en aanvragen staan centraal. Voorbeeldgegevens openen op verzoek. */
+html[data-stijl=ab]{--content:min(90%,1280px);--head:64px}
+html[data-stijl] header .brand img.beeldmerk{height:25px}
+html[data-stijl] .top .btn:is(#buyerEntry,#makerEntry){font-size:.96rem;min-height:42px;padding-inline:17px}
+.bench .stage{padding-block:clamp(22px,3.3vh,38px)}
+.bench:before{opacity:.52}
+.stage .origin{font-size:.78rem;margin-bottom:15px}
+html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(2.2rem,3.95vw,3.5rem);line-height:1.04;margin-bottom:16px}
+.stage .opening>p{font-size:clamp(1.05rem,1.34vw,1.2rem);line-height:1.46;max-width:43ch;margin-bottom:21px}
+.stage #brief{max-width:570px;padding:6px;border-radius:14px}
+.stage #brief .btn.accent{min-height:46px;font-size:1rem}
+.stage #hint{font-size:.9rem;margin-top:10px}
+#specimen{max-width:480px}
+#specimen .rotor,#draftView{width:85%}
+.sampleTools{grid-row:3;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 17px;max-width:100%;z-index:1}
+#samples{gap:3px;padding:3px;margin:0;background:#ffffffb8;border:1px solid #c8d8e9;border-radius:12px}
+#samples button{width:52px;height:42px;border:1px solid transparent;background:transparent;border-radius:8px}
+#samples button[aria-pressed=true]{border-color:#5f92e6;background:white;box-shadow:0 1px 5px #22497212}
+#showFit{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:600;min-height:42px;color:#114eac;padding:0;background:none;border:0}
+#showFit:hover{text-decoration:underline}
+#showFit .icon{width:17px;height:17px}
+#showFit[aria-expanded=true] svg{transform:rotate(180deg)}
+#proof{margin:18px auto 0}
+#werk.wrap{padding:26px 0 30px}
+#werk .processHeading{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap}
+#werk .direct{margin:0;gap:4px 24px}
+#werk .direct .link{font-size:.96rem}
+html[data-stijl] #werk #rackTitle,html[data-stijl] #hoe #stepsTitle,html[data-stijl] main :is(.makersBand,.compareStory) h2{font-size:clamp(1.5rem,2.1vw,2rem)}
+#werk #processCards{margin-top:16px;gap:16px}
+#werk .processOption{--thumb:clamp(68px,5.7vw,86px);--inset:calc(var(--thumb) + 15px);border:0;background:#f2f6fb;padding:10px 15px 10px 10px;min-height:calc(var(--thumb) + 20px)}
+#werk .processOption:is(:hover,:focus-within){background:#e8f1ff;box-shadow:inset 0 0 0 1px #98baf0}
+#werk .orderProcess .production{left:10px}
+#werk .orderProcess h3{font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.24}
+#werk .processOption .piece{font-size:.94rem;color:#395b80;min-height:32px}
+#werk .piece .icon{display:none}
+#hoe.wrap{max-width:1280px;padding-block:25px}
+#hoe #steps article .diagram{display:none}
+#hoe #steps article{align-items:flex-start;text-align:left;display:block}
+#hoe #steps article h3.stepName{font-size:1.14rem;text-align:left;justify-content:flex-start;margin:0 0 7px}
+#hoe #steps article p{margin:0;text-align:left;font-size:1rem;max-width:40ch}
+#hoe .heading{margin-bottom:20px}
+#hoe .stepActions{margin-top:18px;justify-content:flex-start}
+#hoe #steps{gap:4%}
+.compareStory .wrap,.makersBand .wrap{max-width:1280px}
+.compareText p,.makersBand p{font-size:1.05rem}
+.makersBand #workImage{aspect-ratio:2.9}
+@media(min-width:1061px) and (max-width:1210px){
+ #werk .processOption{--thumb:60px;--inset:70px;padding-right:10px}
+ #werk #processCards{gap:10px}
+ #werk .processOption .piece{font-size:.87rem}
+}
+@media(max-width:1210px){
+ html[data-stijl=ab]{--content:92%}
+ .stage #brief .btn.accent{font-size:.9rem}
+ #specimen{max-width:420px}
+ #specimen .rotor,#draftView{width:82%}
+ #samples button{width:45px;padding:3px}
+ #showFit{font-size:.89rem}
+}
+@media(max-width:1010px){
+ html[data-stijl=ab]{--head:58px}
+ .stage #brief .btn.accent{font-size:.85rem}
+ .stage #hint{font-size:.82rem}
+ #werk #processCards{gap:10px}
+}
+@media(max-width:840px){
+ #hoe #steps{gap:0}
+ #hoe #steps article p{max-width:none}
+ #hoe .heading{margin-bottom:8px}
+ #hoe .stepActions{justify-content:center}
+}
+@media(max-width:800px){
+ .bench .stage{padding-block:22px 10px;gap:14px}
+ html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(1.86rem,8.6vw,2.6rem);margin-bottom:12px}
+ .stage .opening>p{font-size:1.03rem;margin-bottom:15px}
+ .stage #brief .btn.accent{font-size:1rem}
+ #specimen{max-width:395px}
+ #specimen .rotor,#draftView{width:min(72%,244px)}
+ #werk.wrap{padding-block:19px}
+ #werk .direct{gap:0 15px}
+ #werk .direct .link{font-size:.9rem}
+ #werk #processCards{margin-top:9px}
+}
+@media(max-width:580px){
+ html[data-stijl] header .brand img.beeldmerk{height:21px}
+ #werk .processOption{--thumb:50px;--inset:60px;min-height:64px;padding:7px 8px}
+ #werk .orderProcess .production{left:7px}
+ #werk .processOption .piece{font-size:.85rem;min-height:44px}
+ #werk .orderProcess h3{font-size:.97rem}
+ #werk #processCards{gap:6px}
+ #werk .direct .link{font-size:.86rem}
+ #samples button{height:44px;width:50px}
+ .sampleTools{row-gap:0}
+ .compareText p,.makersBand p{font-size:1rem}
+}
+@media(max-width:365px){
+ #werk .processOption{--thumb:40px;--inset:48px}
+ #werk .processOption .piece{font-size:.8rem}
+ #werk .orderProcess h3{font-size:.92rem}
+ #werk .direct{gap:0 10px}
+ #werk .direct .link{font-size:.81rem}
+}
+#hoe .stepActions{margin-top:10px}
+#hoe #tryExample{font-size:.98rem;min-height:42px}
+#hoe.wrap{padding-bottom:18px}
+.comparePaper .compareItem{margin-bottom:9px;gap:11px}
+.compareItem img{width:53px;height:42px}
+.comparePaper .compareItem h3{font-size:1.13rem;margin-top:0}
+.comparePaper .link{margin-top:6px;min-height:36px}
+footer:has(.foot){padding:26px 0 16px}
+footer .foot a:not(.brand){margin-top:6px}
+footer .wrap{width:var(--content);max-width:1280px}
+@media(min-width:901px){
+ .compareStory .wrap{padding-block:21px}
+ .comparePaper .quickLine{font-size:1rem}
+ .comparePaper .compareItem{align-items:center}
+ .comparePaper .compareItem>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+}
+@media(max-width:840px){
+ #hoe.wrap{padding-block:18px 14px}
+ #hoe .stepActions{margin-top:5px}
+ #hoe #steps article{padding-block:10px}
+ #hoe #steps article h3.stepName{font-size:1.08rem;margin-bottom:4px}
+}
