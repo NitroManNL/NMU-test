@@ -495,3 +495,112 @@ html[data-stijl] .page .inner h1{font-size:clamp(1.6rem,2.25vw,2rem)}
  .formpage .step .pair>label{margin-top:10px}
  .stage #brief #briefText{font-size:1rem}
 }
+
+/* Compacte werkbank. Afbeeldingen horen bij de keuze, voorbeeld blijft apart bereikbaar. */
+html[data-stijl=ab]{--content:min(92%,1120px);--head:54px}
+html[data-stijl] header .brand img.beeldmerk{height:21px}
+html[data-stijl] .top .btn:is(#buyerEntry,#makerEntry){padding:6px 13px;min-height:36px;font-size:.875rem}
+.bench .stage{padding-block:16px 51px}
+.stage .origin{margin-bottom:10px}
+html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(2rem,3.54vw,2.7rem);margin-bottom:10px}
+.stage .opening>p{font-size:1rem;margin-bottom:14px;line-height:1.4}
+.stage #brief{padding:4px;border-radius:11px}
+.stage #hint{margin-top:7px}
+#specimen{max-width:374px}
+#specimen .rotor,#draftView{width:88%}
+#proof{margin-top:-36px}
+@media(min-width:901px){
+ #proof .facts{min-height:74px;padding-block:8px}
+ #proof .facts strong{font-size:.94rem}
+ #proof .facts small{font-size:.8rem}
+ #samples button{width:51px;height:40px}
+}
+#werk.wrap{padding:24px 0 12px}
+html[data-stijl] #werk #rackTitle,html[data-stijl] #hoe #stepsTitle,html[data-stijl] main :is(.makersBand,.compareStory) h2{font-size:clamp(1.38rem,2.1vw,1.76rem);line-height:1.14;letter-spacing:-.043em}
+#werk.wrap>p{font-size:.93rem;line-height:1.4;margin:5px 0 0}
+#werk #processCards{gap:10px;margin-top:14px;align-items:stretch}
+#werk .processOption{--thumb:clamp(60px,5.6vw,74px);--inset:calc(var(--thumb) + 12px);position:relative;padding:8px 11px 8px 8px;border:1px solid #d5e0ec;border-radius:11px;background:white;justify-content:center;min-height:calc(var(--thumb) + 18px);transition:border-color .15s,background .15s}
+#werk .processOption:is(:hover,:focus-within){border-color:#82adea;background:#f6faff}
+#werk .orderProcess{padding-left:var(--inset);border-radius:4px}
+#werk .orderProcess .production{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:var(--thumb);height:var(--thumb);border-radius:7px}
+#werk .orderProcess h3{margin:0;min-height:32px;font-size:1rem;gap:3px;letter-spacing:-.03em}
+#werk .orderProcess h3 .icon{flex:none;width:15px;height:15px}
+#werk .processOption .piece{margin-left:var(--inset);font-size:.84rem;min-height:30px;gap:5px}
+#werk .piece .icon{width:15px;height:15px}
+#werk .direct{justify-content:flex-start;border:0;margin:6px 0 0;padding:0;gap:0 20px}
+#werk .direct .link{margin:0;font-size:.875rem;min-height:36px}
+#werk .direct #uploadNow{padding-inline:0}
+#hoe.wrap{width:var(--content);max-width:1120px;padding-block:23px}
+#hoe .heading{flex-direction:row;flex-wrap:wrap;justify-content:space-between;margin:0 0 16px;gap:10px}
+#hoe #steps{padding-bottom:0}
+#hoe #steps article p{font-size:.94rem;line-height:1.43}
+#hoe .stepActions{margin-top:14px}
+@media(min-width:841px){
+ #hoe #steps article .diagram{height:64px;width:auto}
+ #hoe #steps article h3.stepName{font-size:1.04rem;margin:6px 0}
+}
+.compareStory .wrap,.makersBand .wrap{padding-block:26px;gap:4%}
+.compareText p,.makersBand p{font-size:.96rem;line-height:1.46;margin-block:10px 15px;max-width:51ch}
+.comparePaper{padding:16px 19px;border-radius:12px}
+.comparePaper .quickLine{padding-block:6px;font-size:.94rem}
+.comparePaper .link{margin-top:9px;font-size:.92rem}
+.makersBand #workImage{aspect-ratio:2.55;border-radius:11px}
+@media(min-width:901px){
+ .makersBand .wrap,.compareStory .wrap{width:var(--content);grid-template-columns:50% 46%}
+}
+main+footer:has(.foot){padding:24px 0 14px}
+footer .foot{margin-bottom:12px}
+footer .guide{margin:8px 0;padding:6px 0}
+@media(min-width:1021px){
+ html[data-stijl] #werk #rackTitle,#werk.wrap>p{display:inline-block;vertical-align:baseline}
+ #werk.wrap>p{margin-left:16px;font-size:.88rem}
+}
+@media(max-width:1060px){
+ #werk #processCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #werk .processOption{--thumb:68px}
+}
+@media(max-width:900px){
+ .compareStory .wrap,.makersBand .wrap{gap:16px}
+ #proof .facts :is(.partInfo,.partTech,.partMat){margin-block:10px}
+}
+@media(max-width:840px){
+ #hoe #steps article{padding-block:12px}
+ #hoe .heading{justify-content:center;margin-bottom:6px}
+}
+@media(max-width:800px){
+ .bench .stage{gap:9px;padding-block:17px 47px}
+ html[data-stijl=ab] .stage .opening #mainTitle{font-size:clamp(1.72rem,7.6vw,2.2rem)}
+ #specimen{max-width:275px}
+ #specimen .rotor,#draftView{width:79%}
+ #werk.wrap{padding-block:20px 10px}
+}
+@media(max-width:580px){
+ #proof .facts :is(.partInfo,.partTech,.partMat){margin-block:0}
+ #werk #processCards{grid-template-columns:1fr;gap:6px}
+ #werk .processOption{--thumb:46px;--inset:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:6px 8px;min-height:60px}
+ #werk .orderProcess h3{font-size:.94rem;min-height:44px;justify-content:flex-start;gap:6px}
+ #werk .processOption .piece{margin:0;min-height:44px;font-size:.81rem}
+ #werk .piece .icon{display:none}
+ #werk .direct{gap:0 14px}
+ #werk .direct .link{font-size:.84rem;min-height:42px}
+ .comparePaper .quickLine{font-size:clamp(.81rem,3.6vw,.94rem)}
+ .comparePaper{padding:13px}
+}
+@media(max-width:365px){
+ #werk .processOption{--thumb:40px;--inset:48px}
+ #werk .orderProcess h3 .icon{display:none}
+}
+/* Zelfde schaal voor de verdiepingspagina's. */
+html[data-stijl] .guidePage main>section{padding-block:20px;gap:20px}
+html[data-stijl] .guidePage main>section .story h1,
+html[data-stijl] main :is(.flexHero,.aboutIntro,[data-page="mijn-nmu"]) h1{font-size:clamp(1.7rem,2.85vw,2.36rem);margin-block:12px}
+html[data-stijl] .guidePage main .process{aspect-ratio:2.05;border-radius:10px;width:100%;max-width:440px;justify-self:center}
+html[data-stijl] .guidePage article>div{padding-block:16px 10px}
+.guidePage article h2{font-size:1.28rem;margin:0 0 8px}
+.guidePage article p{margin-block:8px;font-size:1rem}
+.guidePage header{padding-block:10px}
+.guidePage .guideBack{margin-top:12px}
+html[data-stijl] main .space:not(#hoe){padding-block:clamp(18px,2vw,28px)}
+@media(min-width:901px){
+ html[data-stijl] .guidePage main>section{grid-template-columns:56% 40%;gap:4%}
+}
