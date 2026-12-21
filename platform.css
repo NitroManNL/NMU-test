@@ -326,3 +326,52 @@ html[data-stijl] .stepPaper .trust{background:none}
 .formpage .progress .active button{font:inherit;min-height:44px;width:100%;text-align:left;color:var(--primary);padding-top:9px;display:block;overflow-wrap:anywhere;line-height:inherit}
 .formpage .progress .active button:hover{text-decoration:underline;text-underline-offset:3px}
 .formpage .progress .active button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* Offertes naast de inkoopvraag */
+.compareStory{background:linear-gradient(112deg,#eef5ff,#f6f9fd);border-block:1px solid #dae5ef}
+.compareStory .wrap{width:var(--content);max-width:1200px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(28px,7vw,114px);align-items:center;padding:clamp(48px,6.6vw,92px) 0}
+html[data-stijl] .compareStory h2{color:var(--ink);font:700 clamp(2.05rem,3.55vw,3.4rem)/1.07 Space,sans-serif;letter-spacing:-.058em;text-transform:none;text-wrap:balance}
+.compareText p{font-size:clamp(1rem,1.35vw,1.21rem);line-height:1.5;margin:18px 0 24px;max-width:45ch}
+.compareText .btn{gap:16px}
+.comparePaper{background:white;border:1px solid #d5e1ed;border-radius:20px;box-shadow:0 12px 35px #0e34550a;padding:clamp(18px,2.4vw,36px);color:var(--ink)}
+.compareItem{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+.compareItem img{object-fit:contain}
+.compareItem h3{margin:2px 0 0;font:700 1.28rem/1.2 Space,sans-serif;letter-spacing:-.035em}
+.comparePaper small{color:#536780;font-size:.88rem;line-height:1.4}
+.quickLine{display:grid;align-items:baseline;grid-template-columns:1fr .95fr auto;gap:7px;padding:13px 0;border-top:1px solid #e1e9f1;font-size:clamp(.94rem,1.24vw,1.1rem);font-variant-numeric:tabular-nums}
+.quickLine span:nth-child(2){color:#536780}
+.quickLine strong{text-align:right}
+.comparePaper .link{margin:16px 0 0;gap:8px;font-size:1rem;display:flex;width:fit-content;color:var(--primary)}
+#orderPreview{font-weight:600;color:var(--ink);margin-bottom:20px}
+#awardMessage:not(:empty){padding:12px 0;color:#115842}
+#flexTip a{color:var(--primary);text-decoration:underline}
+#quote .progress span{flex:1}
+.orderBox{width:min(92vw,510px);border:1px solid #d2e0eb;border-radius:18px;color:#10243a;background:white;padding:clamp(20px,4vw,34px);box-shadow:0 24px 80px #09254823;overflow-wrap:anywhere}
+.orderBox::backdrop{background:#0d213954}
+.orderBox h2{font-size:1.5rem;line-height:1.18}
+.orderBox p{margin:18px 0}
+.orderBox button,.orderBox .primary{min-height:44px}
+.orderBox .primary{background:#105ae3;color:#fff}
+.rail nav .secondaryNav{border-top:1px solid #ffffff35;margin-top:8px;padding-top:12px}
+#feePreview summary{color:#124eb2}
+#feePreview small{line-height:1.5}
+@media(max-width:800px){
+ .compareStory .wrap{grid-template-columns:1fr;max-width:530px;gap:26px}
+ .compareText p{max-width:none}
+ .compareItem img{width:58px;height:48px}
+}
+@media(max-width:390px){.quickLine{font-size:.865rem}.comparePaper{padding:14px}.comparePaper .link{font-size:.93rem}.compareItem h3{font-size:1.1rem}}
+html[data-stijl] .page .card a:not(.btn),html[data-stijl] .page .card summary{color:var(--primary)}
+html[data-stijl] .page .hint,html[data-stijl] .page .tag:not(.ok),html[data-stijl] .page .pilot .rolePicker{background:#edf4fd;color:#234877}
+html[data-stijl] .page .card+.btn{margin-top:16px}
+html[data-stijl] .page .rolePicker a.chosen{color:white;background:#105ae3}
+html[data-stijl] .page .card p{line-height:1.55}
+html[data-stijl] .page .msg.mine{color:#152e4e;background:#e6f1ff;overflow-wrap:anywhere;white-space:pre-wrap}
+.orderBox .line>div{max-width:100%}
+.orderBox details{margin-top:12px}
+#feePreview:empty{display:none}
+@media(max-width:520px){
+ .page form[data-action="message"]{display:grid;grid-template-columns:1fr;gap:8px}
+ .page form[data-action="message"] button{justify-self:start}
+ .orderBox button{width:100%}
+}
