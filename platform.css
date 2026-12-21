@@ -857,3 +857,53 @@ html[data-stijl] [data-page="explain"] #hoe #stepsTitle{margin:0;font:700 clamp(
  .showcase .opening>p{margin-bottom:12px}
  .showcase #werk #samples{row-gap:0}
 }
+
+/* Eén uitlijning voor de navigatie, het werkstuk en de onderbalk. */
+@media(min-width:1011px){
+ html[data-stijl=ab]{--head:clamp(72px,5.25vw,86px)}
+ html[data-stijl] header .brand img.beeldmerk{height:clamp(26px,2.05vw,34px)}
+ html[data-stijl] header #menu:not(.visible){font-size:clamp(1.065rem,1.14vw,1.19rem);gap:clamp(19px,2.45vw,42px);letter-spacing:-.02em}
+ html[data-stijl] header #menu a,html[data-stijl] header .top .account{font-weight:600;line-height:1.28;color:#162a45;-webkit-text-stroke:0}
+ html[data-stijl] header #menu a{position:relative;text-decoration:none;padding-block:14px}
+ html[data-stijl] header #menu a:is(:hover,[aria-current]),html[data-stijl] header .top .account:hover{color:#0957ce}
+ html[data-stijl] header #menu a:is(:hover,[aria-current])::after{content:"";position:absolute;inset:auto 0 3px;height:3px;border-radius:4px;background:currentColor}
+ html[data-stijl] header .top .account{font-size:clamp(.95rem,1.05vw,1.1rem);gap:8px}
+ html[data-stijl] header .top .account .icon{width:20px;height:20px}
+ html[data-stijl] header .top .language{font-size:.96rem;color:#243b58}
+ html[data-stijl] header .top .btn:is(#buyerEntry,#makerEntry){font-size:clamp(.94rem,1.05vw,1.1rem);min-height:clamp(44px,3vw,50px);padding-inline:clamp(14px,1.45vw,24px);background:#eff5ff;color:#084db8;border-color:#bbd1f2}
+ html[data-stijl] header .top .btn:is(#buyerEntry,#makerEntry):hover{background:#e0edff;border-color:#6a9ce6}
+}
+@media(min-width:1011px) and (max-width:1190px){
+ html[data-stijl] header .top{width:95%;gap:10px}
+ html[data-stijl] header #menu:not(.visible){gap:16px;font-size:.96rem}
+ html[data-stijl] header .actions{gap:12px}
+ html[data-stijl] header .top .account .icon{display:none}
+}
+@media(min-width:1101px){
+ [data-page="home"] .bench:has(.showcase){background:radial-gradient(ellipse 42% 71% at 60% 49%,#c9ddf8 0%,#e0ecfc 49%,transparent 100%),linear-gradient(110deg,#f9fbfe 1%,#eef5ff 56%,#f3f7fc)}
+ [data-page="home"] .bench:before{opacity:.6;mask-image:radial-gradient(ellipse 38% 74% at 60% 47%,#000,transparent);pointer-events:none}
+ .showcase .plot{opacity:.82}
+ html[data-stijl] .showcase #werk #rackTitle{font-size:clamp(1.13rem,1.51vw,1.58rem);letter-spacing:-.035em;margin-bottom:17px}
+ .showcase #werk #samples button{font-size:clamp(.94rem,1.16vw,1.2rem);min-height:clamp(66px,5.4vw,92px);border-color:#b8cce3}
+ .showcase #werk #showFit{font-size:clamp(.95rem,1.06vw,1.1rem);color:#144e96;margin-top:14px}
+}
+@media(min-width:1271px){
+ html[data-stijl] header .top,.bench .stage.showcase,#proof.wrap,footer.quiet .wrap{width:min(91%,1616px)}
+ footer.quiet .wrap{max-width:1616px}
+ .showcase #specimen{max-width:625px}
+ .showcase #werk #samples button{grid-template-columns:clamp(48px,4.2vw,72px) 1fr 17px;gap:clamp(10px,1vw,17px)}
+ html[data-stijl=ab] .showcase .opening #mainTitle{font-size:clamp(3.1rem,4.03vw,4.43rem);line-height:1.045}
+ .showcase .opening>p{font-size:clamp(1.12rem,1.33vw,1.37rem);margin-bottom:clamp(24px,2vw,34px)}
+ .showcase .origin{font-size:clamp(.8rem,.91vw,.96rem);margin-bottom:20px}
+ .showcase #brief{max-width:640px;padding:6px}
+ .showcase #brief #briefText{font-size:clamp(1rem,1.1vw,1.15rem)}
+ .showcase #brief .btn.accent{font-size:clamp(.96rem,1.08vw,1.13rem);min-height:clamp(46px,3.2vw,54px);padding-inline:clamp(16px,1.4vw,23px)}
+ .showcase #hint{font-size:clamp(.88rem,.97vw,1rem)}
+}
+@media(max-width:1010px){
+ html[data-stijl] header #menu.visible a{font-size:1.08rem;font-weight:600;-webkit-text-stroke:0}
+}
+@media(min-width:375px) and (max-width:800px){
+ html[data-stijl] header .brand img.beeldmerk{height:23px}
+ html[data-stijl] header .top .btn:is(#buyerEntry,#makerEntry){font-size:.89rem;padding-inline:5px}
+}
