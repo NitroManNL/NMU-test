@@ -1,6 +1,6 @@
 # NMU – uitgangspunten voor product en website
 
-Bijgewerkt op 21 december 2026. De openbare versie is een gratis oefenomgeving. Gebruik alleen fictieve gegevens.
+Bijgewerkt op 22 december 2026. De openbare versie is een gratis oefenomgeving. Gebruik alleen fictieve gegevens.
 
 ## De kern
 De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrijving of een tekening beginnen, passende fabrikanten vinden, offertes vergelijken en een keuze maken. Een fabrikant beschrijft wat hij in Nederland maakt, bepaalt waarop hij offreert en plant het werk zelf in.
@@ -24,6 +24,14 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - Voorbeeldberichten blijven alleen in het huidige scherm. Aanvraag en profiel zijn te downloaden als tekst. Bijlagen blijven op het apparaat.
 - De rekenhulp voor fabrikanten toont een mogelijke vergoeding op het totaal na korting, exclusief btw. De getoonde bedragen zijn fictief. Een echte tariefkeuze en incasso zijn niet actief.
 - Zie `assets/flow.js` en voer `node tests/pilot.cjs` uit bij wijzigingen. GitHub Pages gebruikt de bestanden in de hoofdmap van main. Houd de ingesloten voorbeeldonderdelen in index.html gelijk aan de gegevens in mijn-nmu.html. Verouderde generators mogen de openbare bestanden niet overschrijven.
+
+## Controle van de pilot op 22 december 2026
+
+- De startpagina combineert aanvraag, onderdeel en bewerkingskeuze. Uitleg en het rekenvoorbeeld staan onder ‘Hoe het werkt’. De route voor fabrikanten toont de profielstappen.
+- De gekozen bewerking moet overeenkomen op de startpagina, in het formulier en bij de controle. Controleer dit ook na een wijziging in het formulier en na het wissen van een concept.
+- Test beide knoppen die vanaf NMU Flex naar de aanvraag leiden. De gekozen bewerking en de planning NMU Flex moeten allebei meekomen. Test ook het bewaren, dubbel invoeren en verwijderen van een vrije productieweek.
+- Bij ‘Nu niet’ worden de Flex-velden van het bedrijfsprofiel uitgesloten van het concept. Wijzig de capaciteit terug naar ‘Ja’ om de invoer in hetzelfde formulier weer te zien.
+- Controleer de Nederlandse en Engelse weergave van de voorbeeldoffertes, het dashboard en de veelgestelde vragen. Gebruik voor de geautomatiseerde controles `node tests/pilot.cjs`.
 
 ## Voor echte transacties
 

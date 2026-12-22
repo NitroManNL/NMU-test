@@ -596,7 +596,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </style>
 <link rel="stylesheet" href="assets/nmu.css?v=badaa0224a">
 <script defer src="assets/viewer.js?v=7bc06218f4"></script>
-<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4a73779511"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=a93acd57c3"></head>
+<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=c0cb61b04d"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js"></script><link rel="stylesheet" href="platform.css?v=e035e8b138"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-3v4h5v9ZM17 12l1-9h2l1 9M7 16h1m4 0h1m4 0h.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4m10-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 17v4h18v-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol></defs></svg>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -713,7 +713,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div class="row heading"><h1 id="stepsTitle">Zo werkt NMU</h1><div class="switch" role="group" aria-label="Bekijk de stappen voor">
 <button aria-pressed="true" data-how="0">Opdrachtgevers</button><button aria-pressed="false" data-how="1">Fabrikanten</button></div></div>
 <div class="howBody"><div><div id="steps" class="steps" aria-live="polite"></div>
-<div class="buttons stepActions"><a class="btn accent" id="startMake" href="#aansluiten" hidden>Profiel maken</a>
+<div class="buttons stepActions">
 <button type="button" class="btn outline" id="tryExample" aria-expanded="false" aria-controls="exampleArea">Bekijk een voorbeeld</button><a id="makeFlex" class="link" href="#flex-fabrikant" hidden>Vrije uren aanbieden</a></div></div></div>
 </div>
 <div id="exampleArea" hidden><section class="tint joinBand"><div class="wrap space split makersIntro">
@@ -785,7 +785,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div><dt>Prijs na korting</dt><dd id="finalPrice"></dd></div></dl></div>
 <button class="btn accent" id="saveFlex"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> <!--pilot:save-->Voorbeeld bewaren<!--/pilot--></button>
 <small class="localNotice"><!--pilot:capacity-->Alleen in dit tabblad. Er worden geen uren gepubliceerd of geboekt.<!--/pilot--></small>
-<div class="error" id="flexError" role="alert"></div><div id="flexOffers" aria-live="polite"></div>
+<div class="error" id="flexError" role="alert"></div><div id="flexNotice" role="status"></div><div id="flexOffers" aria-live="polite"></div>
 </div></div></div>
 </section>
 <section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Voorbeeldoffertes</h1><a class="btn accent small" id="bidQuote" href="#offerte">Aanvraag starten </a></div>
@@ -796,7 +796,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div class="row toolbar"><label class="sort">Sorteren op <select id="sort"><option>Laagste totaalprijs</option><option>Kortste levertijd</option><option>Hoogste leverbetrouwbaarheid</option><option>Hoogste beoordeling</option></select></label><span id="difference"></span></div>
 <div id="offers" aria-live="polite"></div>
 <p class="note">De totaalprijs is exclusief btw en inclusief instellen, ontbramen en transport. ‘Op tijd’ toont de leverbetrouwbaarheid over de afgelopen 12 maanden.</p>
-<a class="link" id="bidStart" href="#offerte">Aanvraag starten</a>
+
 <div id="award" hidden><h3 id="awardTitle"></h3><p>Controleer je keuze. Dit is een oefening, je plaatst geen echte bestelling.</p><p id="orderPreview"></p><button class="btn accent" id="saveAward">Voorbeeldorder bevestigen</button><div id="awardMessage" role="status"></div></div>
 </div><details><summary>Wat gebeurt er als ik een offerte kies?</summary><p>Hier oefen je met een voorbeeld. Je plaatst geen bestelling. Bij een echte order is het de bedoeling dat beide partijen de afspraken bevestigen en dan contactgegevens uitwisselen.</p></details></div>
 <div class="dashContent panel example" hidden><h2>Onderdelenbibliotheek</h2><div id="libraryExamples"></div><div class="lines" id="history"></div><small>Vraag nieuwe offertes aan voor dezelfde revisie. Controleer het aantal en voeg de bijbehorende tekening toe.</small></div>
@@ -804,7 +804,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div></section>
 <section data-page="offerte" class="formpage" hidden>
 <div class="wrap space work">
-<aside><a class="backHome" href="#home">← Terug naar NMU</a><div class="eyebrow">Voor opdrachtgevers</div><h1>Aanvraag starten</h1><p>Een omschrijving en het aantal zijn genoeg. Voor een bestaande serie kun je dezelfde specificaties gebruiken.</p>
+<aside><a class="backHome" href="#home">← Terug naar NMU</a><div class="eyebrow">Voor opdrachtgevers</div><h1>Aanvraag starten</h1><p>Beschrijf je onderdeel en geef het aantal op. Een tekening is optioneel.</p>
 <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Je tekening blijft op je apparaat.</p><div id="buyerPreview" class="livePreview" aria-live="polite"></div></aside>
 <form id="quote" class="panel" novalidate>
 <div class="pilotNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Gratis pilot · Gebruik fictieve gegevens. Er wordt niets verstuurd.</div>
@@ -815,7 +815,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <label>Omschrijving <small>(nodig als je geen tekening hebt)</small><textarea name="Omschrijving" rows="2" placeholder="Bijv. lagerhuis met vier montagegaten"></textarea></label>
 <div class="drop"><input type="file" id="drawing" multiple accept=".step,.stp,.dxf,.pdf,.dwg" aria-label="Tekening toevoegen" aria-describedby="types"><span><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><strong>Tekening toevoegen (optioneel)</strong><small id="types">STEP, STP, DXF, DWG of PDF</small></div>
 <div class="filelist" aria-live="polite"></div><div class="fileerror error" role="alert"></div>
-<small>Gebruik een voorbeeldbestand. Controleer ook het titelblok en de bestandsnaam op contactgegevens.</small><div class="pair"><label>Techniek<select name="Techniek" id="tech"></select></label><label>Aantal stuks *<input name="Aantal stuks" type="number" min="1" step="1" required inputmode="numeric" placeholder="Bijv. 100"></label></div>
+<small>Gebruik een voorbeeldbestand. Controleer ook het titelblok en de bestandsnaam op contactgegevens.</small><div class="pair"><label>Bewerking<select name="Techniek" id="tech"></select></label><label>Aantal stuks *<input name="Aantal stuks" type="number" min="1" step="1" required inputmode="numeric" placeholder="Bijv. 100"></label></div>
 <div class="pair"><label>Materiaal<input name="Materiaal" placeholder="Bijv. aluminium 6082"></label><label><span id="deadlineHint">Gewenste levertijd</span><input name="Gewenste levertijd" placeholder="Bijv. binnen 4 weken"></label></div>
 <fieldset><legend>Planning</legend><div class="delivery" id="delivery"></div><small id="flexTip" hidden>Geef je uiterste leverdatum op. De fabrikant kiest een vrij moment en kan korting aanbieden. <a href="#flex">Bekijk een voorbeeld</a></small></fieldset><details><summary>Afmetingen, toleranties en soort opdracht</summary>
 <div class="pair"><label><span id="dimensionHint">Afmetingen in mm</span><input name="Afmetingen in mm" placeholder="130 × 100 × 40"></label><label>Toleranties<input name="Toleranties" placeholder="Bijv. ±0,05 mm"></label></div>
@@ -829,8 +829,8 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div></section>
 <section data-page="aansluiten" class="formpage" hidden>
 <div class="wrap space work">
-<aside><a class="backHome" href="#home">← Terug naar NMU</a><div class="eyebrow">Voor fabrikanten</div><h1>Bedrijfsprofiel maken</h1><p>Kies wat je maakt en bekijk een passende voorbeeldaanvraag. Je bepaalt zelf waar je op offreert.</p>
-<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Gratis in de pilot. Je profiel wordt niet gepubliceerd.</p><div id="makerPreview" class="livePreview" aria-live="polite"></div></aside>
+<aside><a class="backHome" href="#home">← Terug naar NMU</a><div class="eyebrow">Voor fabrikanten</div><h1>Bedrijfsprofiel maken</h1><p>Kies je bewerkingen en bekijk welke aanvragen erbij passen.</p>
+<p class="note"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Je profiel wordt niet gepubliceerd.</p><div id="makerPreview" class="livePreview" aria-live="polite"></div></aside>
 <form id="join" novalidate class="panel">
 <div class="pilotNote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Gratis pilot · Gebruik fictieve gegevens. Er wordt niets verstuurd.</div>
 <div class="progress"></div>
@@ -846,6 +846,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div id="properties"></div><div class="pair"><label>Minimale orderwaarde (€)<input type="number" min="0" name="Minimale orderwaarde (€)" placeholder="Bijv. 500"></label><label>Maximaal aantal per serie<input type="number" min="1" name="Maximale serie" placeholder="Bijv. 1000"></label></div><label class="tick"><input type="checkbox" name="E-mailmeldingen" value="Bij passende aanvragen"><span>Ik wil een e-mail bij een passende aanvraag. Deze voorkeur staat alleen in mijn concept.</span></label>
 <label>Ruimte voor extra werk<select id="capacity" name="Capaciteit"><option value="">Maak een keuze</option><option>Ja</option><option>Soms</option><option>Nu niet</option></select></label>
 <label class="tick"><input type="checkbox" name="NMU Flex" value="Interesse" id="wantsFlex"><span>Ik wil vrije machine-uren aanbieden via NMU Flex.</span></label>
+<small id="noRoom" hidden>Je hebt aangegeven dat je nu geen ruimte hebt. Kies ‘Ja’ of ‘Soms’ om vrije uren aan te bieden.</small>
 <div id="proposedFlex" hidden><label>Bewerking voor NMU Flex<select name="Flex-bewerking" id="flexOptions"></select></label>
 <div class="pair"><label>Periode<input name="Flex-periode" placeholder="Bijv. week 4 en 5"></label><label>Korting in % (optioneel)<input type="number" name="Flex-korting (%)" min="0" max="100" step="any" placeholder="0"></label></div><label>Vrije uren per week<input type="number" name="Vrije uren per week" min="1" max="168"></label><small>Deze voorkeur staat alleen in je concept. Er worden geen uren gereserveerd.</small></div>
 <label>Besteed je zelf ook werk uit?<input name="Uitbesteding" placeholder="Vermeld eventueel welke technieken"></label>
@@ -856,7 +857,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <label class="tick"><input type="checkbox" name="Vertrouwelijkheid" required value="Akkoord"><span>Ik behandel tekeningen en gegevens van opdrachtgevers vertrouwelijk.</span></label>
 </div></form></div></section>
 <section data-page="over" hidden>
-<div class="tint"><div class="wrap space split aboutIntro"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">Met NMU vind je een fabrikant voor een nieuw onderdeel of vergelijk je offertes voor een bestaande serie. Maakbedrijven bereiken zo inkopers die hun machines en vakkennis nodig hebben.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag starten </a><a class="btn outline" href="#aansluiten">Profiel maken </a><a class="link" href="#vragen">Veelgestelde vragen</a></div></div>
+<div class="tint"><div class="wrap space split aboutIntro"><div><div class="eyebrow"><span class="bars"></span>Over NMU</div><h1>De Nederlandse Maak Unie</h1><p class="lead">Vergelijk offertes voor een nieuw onderdeel of een bestaande serie. Als fabrikant bereik je inkopers die jouw machines en vakkennis zoeken.</p><div class="buttons"><a class="btn accent" href="#offerte">Aanvraag starten </a><a class="btn outline" href="#aansluiten">Profiel maken </a><a class="link" href="#vragen">Veelgestelde vragen</a></div></div>
 <div class="panel aboutPilot"><div class="aboutPhoto process photo0" aria-hidden="true"></div><h2>Zo werkt de pilot</h2><p>De pilot omvat CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.</p><p><!--pilot:pilot-->Gebruik fictieve gegevens. Je kunt je concept downloaden. Er wordt niets verstuurd of gepubliceerd.<!--/pilot--></p><a class="link" href="#hoe">Zo werkt NMU</a></div></div></div>
 <section class="wrap space faq" id="vragen" aria-labelledby="faqTitle" tabindex="-1">
 <div class="row heading"><h2 id="faqTitle">Veelgestelde vragen</h2>
@@ -1177,7 +1178,7 @@ function how(i){
  $('#stepsTitle').textContent=i?'Zo vinden inkopers je':'Zo werkt NMU';
  $$('[data-how]').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  $('#steps').innerHTML=steps[i].map(([title,copy],j)=>`<article><svg aria-hidden="true" class="diagram" viewBox="0 0 206 120" stroke="#5737db" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${illustrations[i*3+j]}</svg><h3 class="stepName"><em>${j+1}.</em> ${title}</h3><p>${copy}</p></article>`).join('');
- $('#makeFlex').hidden=!i;$('#startMake').hidden=!i;
+ $('#makeFlex').hidden=!i;
  const b=$('#tryExample');
  $('#exampleArea').hidden=true;
  b.setAttribute('aria-controls',i?'exampleArea':'studio');
@@ -1198,7 +1199,7 @@ $('#expandMatches').onclick=()=>{
  if(!$('#matchDetail').hidden)$('#quickMatch').scrollIntoView({block:'nearest'});
 };
 $('#tryExample').onclick=()=>{
- if($('#startMake').hidden){
+ if($('#makeFlex').hidden){
   openStudio(slide,$('#tryExample'));return;
  }
  const open=$('#exampleArea').hidden;
@@ -1214,8 +1215,12 @@ $$('[data-how]').forEach((b,i)=>b.onclick=()=>{
 });how(0);
 let flexIndex=2;
 function syncFlexCTA(maker){
- $('#buyerEntry').href=maker?'#aansluiten':'#offerte';
- $('#buyerEntry').textContent=maker?'Profiel maken':'Aanvraag starten';
+ const flexBuyer=!maker&&location.hash==='#flex';
+ const entry=$('#buyerEntry');
+ entry.href=maker?'#aansluiten':'#offerte';
+ if(flexBuyer)entry.dataset.mode='2';else delete entry.dataset.mode;
+ entry.textContent=maker?'Profiel maken':'Aanvraag starten';
+
 }
 function flexRole(maker){
  dashboardLinks(maker);
@@ -1242,7 +1247,7 @@ function flexSample(){
 techs.forEach((name,i)=>{
  const b=el('button',''),image=$('.metal img',parts[i]).cloneNode();
  image.alt='';b.append(image,el('span',displayTech(name)));
- b.onclick=()=>{flexIndex=i;$('#flexError').textContent='';updateFlex()};
+ b.onclick=()=>{flexIndex=i;$('#flexError').textContent='';$('#flexNotice').textContent='';updateFlex()};
  $('#flexTech').append(b);
 });
 function updateFlex(){
@@ -1260,6 +1265,10 @@ function updateFlex(){
  $('#finalPrice').textContent=money(base-savings);
 }
 $('#discount').oninput=updateFlex;
+$('#makerFlex').addEventListener('input',()=>{
+ $('#flexNotice').textContent='';
+ $('#flexError').textContent='';
+});
 /* Pilot */
 const topics=$$('.faq .switch button');
 for(const topic of topics)topic.onclick=()=>{
@@ -1317,7 +1326,10 @@ function route(focus=true){
  $('#buyerEntry').hidden=enterAsMaker||page==='aansluiten';
  const section=key==='vragen'||key==='werk';
  const target=section?document.getElementById(key):onSteps?$('#hoe'):$('main');
- if(focus)target.focus({preventScroll:true});
+ if(focus){
+  const destination=key==='werk'?$('#samples [aria-pressed=true]')||$('#samples button'):target;
+  destination.focus({preventScroll:true});
+ }
  if(onSteps)window.scrollTo(0,0);else if(key==='werk'&&matchMedia('(min-width:1101px)').matches)window.scrollTo(0,0);else if(section)target.scrollIntoView();else if(page==='offerte'&&quote.index>0||page==='aansluiten'&&join.index>0)$(page==='offerte'?'#quote':'#join').scrollIntoView();else window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
@@ -1353,7 +1365,11 @@ function quoteHints(){
 
  quote.elements.namedItem('Gewenste levertijd').placeholder=flex?'Bijv. uiterlijk 18 maart':'Bijv. binnen 4 weken';
 }
-$('#tech').addEventListener('change',quoteHints);
+$('#tech').addEventListener('change',()=>{
+ quoteHints();
+ const pos=$('#tech').selectedIndex-1;
+ chooseProcess(pos>=0&&pos<techs.length?pos:null);
+});
 const methods=[...techs,'Lassen en constructie','3D-printen','Spuitgieten','Oppervlaktebehandeling','Andere techniek'];
 function checks(host,name,items){
  items.forEach(item=>{const l=el('label',displayTech(item)),box=el('input','');box.type='checkbox';box.value=item;box.name=name;l.prepend(box);host.append(l)});
@@ -1379,11 +1395,18 @@ function machineFields(){
  const selected=[];
  $$('#abilities input').forEach((box,k)=>{let l=$$('#machinePanels label')[k];l.hidden=!box.checked;$('input',l).disabled=!box.checked;if(!box.checked)clearError($('input',l));if(box.checked)selected.push(box.value)});
  const last=$('#flexOptions').value;options($('#flexOptions'),selected);if(selected.includes(last))$('#flexOptions').value=last;
- $('#proposedFlex').hidden=!$('#wantsFlex').checked;
+ const unavailable=$('#capacity').value==='Nu niet';
+ const flex=$('#wantsFlex');
+ flex.disabled=unavailable;
+ $('#noRoom').hidden=!unavailable;
+ flex.parentElement.hidden=unavailable;
+ $('#proposedFlex').hidden=unavailable||!flex.checked;
  $$('#proposedFlex input,#proposedFlex select').forEach(e=>e.disabled=$('#proposedFlex').hidden);
  controls.get($('#flexOptions'))?.();
 }
-$('#abilities').onchange=machineFields;$('#wantsFlex').onchange=machineFields;machineFields();
+$('#capacity').addEventListener('change',machineFields);
+$('#abilities').onchange=machineFields;$('#wantsFlex').onchange=machineFields;
+$('#abilities').addEventListener('change',()=>{if($('#abilities input:checked'))clearError($('#abilities input'))});machineFields();
 const files=new Map([[quote,[]],[join,[]]]);
 const hasContact=window.NMUFlow.hasContact;
 function fileUI(form){
@@ -1433,7 +1456,10 @@ function prepareRequest(fromHome,tech=null,ownRequest=false){
   if(!confirm(localise('De bewerking van je concept wijzigen? Controleer daarna de maten en het materiaal.')))return false;
  }
  if(text&&!transferBrief())return false;
- if(next!==null)$('#tech').value=next;
+ if(next!==null){
+  $('#tech').value=next;
+  if(requestedTech!==tech)chooseProcess(tech>=0&&tech<techs.length?tech:null);
+ }
  return true;
 }
 function transferBrief(){
@@ -1486,14 +1512,16 @@ function validate(form){
   else if(name==='KVK-nummer'&&!/^\d{8}$/.test(val))flag(input,'Een KVK-nummer bestaat uit 8 cijfers.');
   else if(input.type==='number'&&!input.validity.valid)flag(input,'Controleer het getal. Minimum '+input.min+(input.max?', maximum '+input.max:'')+'.');
  }
- if(first){if(first.closest('details'))first.closest('details').open=true;first.focus({preventScroll:true});(first.closest('#abilities')||first).scrollIntoView({block:'center'});return false}
+ if(first){if(first.closest('details'))first.closest('details').open=true;
+ const focusNode=first.matches('select')?first.parentElement.querySelector('button.choice')||first:first;
+ focusNode.focus({preventScroll:true});(first.closest('#abilities')||focusNode).scrollIntoView({block:'center'});return false}
  return true;
 }
 function collect(form){
  const values=new Map();
  for(let [key,value] of new FormData(form)){
   if(typeof value!=='string'||!value.trim())continue;
-  const field=displayTech(key),label=['Techniek','Technieken','Flex-bewerking'].includes(key)?displayTech(value.trim()):value.trim();
+  const field=key==='Techniek'?'Bewerking':displayTech(key),label=['Techniek','Technieken','Flex-bewerking'].includes(key)?displayTech(value.trim()):value.trim();
   values.set(field,[values.get(field),label].filter(Boolean).join(', '));
  }
  if(files.get(form).length)values.set('Bijlagen',files.get(form).map(f=>f.name).join('\n'));
@@ -1601,7 +1629,10 @@ for(const form of [quote,join]){
  };
  $('.reset',form).onclick=()=>{
   if(!confirm(localise('Dit concept en de gekozen bijlagen uit dit tabblad verwijderen?')))return;
-  form.reset();if(!j)allowed.clear();$$('details',form).forEach(d=>d.open=false);if(!j)$('#tech').selectedIndex=0;files.get(form).length=0;$('.filelist',form).replaceChildren();$('.fileerror',form).textContent='';
+  form.reset();
+  $$('[aria-invalid="true"]',form).forEach(clearError);
+  if(!j){allowed.clear();}
+  $$('details',form).forEach(d=>d.open=false);if(!j)$('#tech').selectedIndex=0;files.get(form).length=0;$('.filelist',form).replaceChildren();$('.fileerror',form).textContent='';
   $('.endOptions',form).hidden=true;$('.summary',form).replaceChildren();$('#draft-'+form.id)?.remove();
   if(j)machineFields();go(form,0);
  };
@@ -1611,7 +1642,8 @@ const modes=[['Express','Zo snel mogelijk','Vraag om de vroegste leverdatum. De 
 $('#delivery').innerHTML=modes.map(([type,title],i)=>`<label class="tick"><input type="radio" name="Planning" value="NMU ${type}" ${i===1?'checked':''}><span><b>${type==="Flex"?"NMU Flex":type}</b> · ${title}</span></label>`).join('');
 $('#flexQuote').dataset.mode='2';
 $('#delivery').onchange=quoteHints;
-$$('[data-mode]').forEach(a=>a.onclick=e=>{
+$$('#flexQuote,#buyerEntry').forEach(a=>a.onclick=e=>{
+ if(!a.dataset.mode)return;
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(!prepareRequest(false,flexIndex)){e.preventDefault();return}
  $$('#delivery input')[+a.dataset.mode].checked=true;go(quote,0,false)
@@ -1629,7 +1661,7 @@ function drawWeeks(){
 Array.from(weekSelect.options).forEach((option,i)=>{
  const b=el('button',firstDay(i+1));
  b.type='button'; b.setAttribute('aria-label',option.textContent);
- b.onclick=()=>{weekSelect.selectedIndex=i;$('#flexError').textContent='';drawWeeks()};
+ b.onclick=()=>{weekSelect.selectedIndex=i;$('#flexError').textContent='';$('#flexNotice').textContent='';drawWeeks()};
  $('#weekGrid').append(b);
 });
 weekSelect.onchange=drawWeeks;drawWeeks();
@@ -1639,16 +1671,17 @@ function refreshFlex(){
  $('#flexOffers').innerHTML=stored.map(s=>`<div class="saved"><b>${displayTech(s.name)} · ${s.period}</b><small>${s.hours} uur · max. ${s.pieces} stuks · ${s.discount}% korting op de order</small><span>${s.until>now?'Voorbeeld · In optie tot '+new Date(s.until).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Voorbeeld · Beschikbaar'}</span><div class="row"><button class="link" data-hold="${s.id}">${s.until>now?'Optie vrijgeven':'15 min. reserveren'}</button><button class="reset" data-end="${s.id}">Voorbeeld verwijderen</button></div></div>`).join('');
 }
 $('#saveFlex').onclick=()=>{
- const err=$('#flexError');err.textContent='';
+ const err=$('#flexError');err.textContent='';$('#flexNotice').textContent='';
  for(const input of [$('#hours'),$('#pieces')])if(!input.validity.valid){err.textContent='Vul een heel getal in van 1 t/m '+input.max+'.';input.focus();return}
  const name=techs[flexIndex],period=$('#flexWeek').value;
  if(stored.some(s=>s.period===period&&s.name===name)){err.textContent='Je hebt voor deze bewerking en week al een voorbeeld. Verwijder het om een nieuw voorbeeld te bewaren.';return}
- stored.unshift({name,period,id:++seq,end:week($('#flexWeek').selectedIndex+2).getTime(),hours:+$('#hours').value,pieces:+$('#pieces').value,discount:+$('#discount').value,until:0});refreshFlex();$('.saved').scrollIntoView({block:'nearest'})
+ stored.unshift({name,period,id:++seq,end:week($('#flexWeek').selectedIndex+2).getTime(),hours:+$('#hours').value,pieces:+$('#pieces').value,discount:+$('#discount').value,until:0});refreshFlex();$('#flexNotice').textContent='Voorbeeld bewaard in dit tabblad.';$('.saved').scrollIntoView({block:'nearest'})
 };
 $('#flexOffers').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.hold){let s=stored.find(s=>s.id===+b.dataset.hold);s.until=s.until>Date.now()?0:Date.now()+900000}
  else stored=stored.filter(s=>s.id!==+b.dataset.end);
+ $('#flexNotice').textContent=b.dataset.hold?'':'Voorbeeld verwijderd.';
  $('#flexError').textContent='';refreshFlex()
 };
 setInterval(()=>{if(stored.some(s=>(s.until&&s.until<=Date.now())||s.end<=Date.now())){stored.forEach(s=>{if(s.until<=Date.now())s.until=0});refreshFlex()}},1000);
@@ -1792,7 +1825,7 @@ function fillSample(data){
 }
 quote.addEventListener('input',e=>generated.delete(e.target));
 quote.addEventListener('reset',()=>{
- generated.clear();delete quote.dataset.sample;$('#sampleFlag').hidden=true;
+ generated.clear();chooseProcess(null);delete quote.dataset.sample;$('#sampleFlag').hidden=true;
 });
 document.addEventListener('nmu:language',()=>{
  for(const [field,item] of generated){
@@ -1835,7 +1868,7 @@ $('#quickOffers').innerHTML=bids.filter(o=>o.index===0).sort((a,b)=>a.weeks-b.we
 let selected='';
 function offers(){
  const index=$('#exampleTech').selectedIndex,project=projects[index],qty=project.qty;
- $$('#bidQuote,#bidStart').forEach(button=>button.dataset.tech=index);
+ $$('#bidQuote').forEach(button=>button.dataset.tech=index);
  $('#housing').src=$('.metal img',parts[index]).src;
  $('#partTitle').textContent=project.part+' · '+qty+' stuks';
  $('#partDetails').textContent=displayTech(techs[index])+' · '+project.metal+' · Revisie B';

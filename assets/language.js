@@ -1,6 +1,17 @@
 (()=>{
 'use strict';
 const strings={
+ "Naar Mijn NMU": "Go to My NMU",
+ "Bekijk de stappen": "See the steps",
+ "Hier oefen je met een voorbeeld. Je plaatst geen bestelling. Bij een echte order is het de bedoeling dat beide partijen de afspraken bevestigen en dan contactgegevens uitwisselen.": "This is a practice run. No order is placed. For a real order, the plan is for both parties to confirm the terms before exchanging contact details.",
+ "Kies je bewerkingen en bekijk welke aanvragen erbij passen.": "Choose your processes to see matching requests.",
+ "Vergelijk offertes voor een nieuw onderdeel of een bestaande serie. Als fabrikant bereik je inkopers die jouw machines en vakkennis zoeken.": "Compare quotes for a new part or an existing batch. As a manufacturer, reach buyers looking for your equipment and expertise.",
+ "Je hebt aangegeven dat je nu geen ruimte hebt. Kies ‘Ja’ of ‘Soms’ om vrije uren aan te bieden.": "You have no capacity right now. Choose “Yes” or “Sometimes” to offer machine hours.",
+ "Je kunt ook zonder tekening beginnen.": "You can start without a drawing.",
+ "Voorbeeld bewaard in dit tabblad.": "Example saved in this tab.",
+ "Voorbeeld verwijderd.": "Example removed.",
+ "Verwijderde keuze": "Removed selection",
+ "Bij een echte order": "For a real order",
  "De plaatdikte is nog niet gecontroleerd.": "Sheet thickness has not been checked yet.",
  "Vul lengte en breedte in, bijvoorbeeld 120 × 80. Voeg de dikte toe als je die weet.": "Enter length and width, e.g. 120 × 80. Add the thickness if you know it.",
  "Kies 1 tot 2.000 stuks.": "Choose between 1 and 2,000 units.",
@@ -1321,7 +1332,11 @@ try{english=localStorage.getItem(storeKey)==='en'}catch{}
 function translate(raw){
  if(!english||!raw)return raw;
  const key=raw.trim().replace(/\s+/g,' ');
+ if(/^\d+ passende fabrikanten? beschikbaar$/.test(key)||key==='1 passende fabrikant beschikbaar'){
+  const n=key.split(' ')[0];return raw.replace(key,n+' matching manufacturer'+(n==='1'?'':'s')+' available');
+ }
  if(own(strings,key))return raw.replace(raw.trim(),()=>strings[key]);
+ if(/^\d+ van maximaal 5 gekozen\./.test(key))return raw.replace(/^(\d+) van maximaal 5 gekozen\./,'$1 of up to 5 selected.').replace(phrase,x=>strings[x]);
  if(raw.startsWith('Verwijder '))return 'Remove '+raw.slice(10);
  if(/^Offerte [A-Z] bewaren$/.test(key))return 'Save quote '+key[8];
   if(/^Je kunt nog /.test(key))return raw.replace(/Je kunt nog (\d+) fabrikant(?:en)? uitnodigen/,(_,n)=>'You can invite '+n+' more manufacturer'+(n==='1'?'':'s')).replace(phrase,x=>strings[x]);

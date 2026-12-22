@@ -29,4 +29,24 @@ assert(!main.match(/<nav id="menu"[^]*?<\/nav>/)[0].includes('href="#flex"'));
 assert(!/prijscheck/i.test(main+dashboard));
 assert.equal((main.split('<form id="quote"')[1].split('</form>')[0].match(/class="step"/g)||[]).length,2);
 assert(main.includes('Kan jouw maakwerk voordeliger?'));
+// The same version of the stylesheet and translator must reach every entry point.
+const hash = require('node:crypto').createHash;
+for (const asset of ['platform.css','assets/language.js']) {
+  const version = hash('sha256').update(read(asset)).digest('hex').slice(0,10);
+  for (const file of fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html'))) {
+    assert(read(file).includes(asset+'?v='+version),file+' has a stale reference to '+asset);
+  }
+}
+// Run the translation rules without mounting the page or changing browser storage.
+const dictionary = read('assets/language.js').split('window.nmuText=translate;')[0];
+const context = {localStorage:{getItem:()=> 'en'}};
+vm.runInNewContext(dictionary+'globalThis.tr = translate;})();',context);
+for (const [source,expected] of [
+  ['Bekijk de stappen','See the steps'],
+  ['Naar Mijn NMU','Go to My NMU'],
+  ['1 passende fabrikant beschikbaar','1 matching manufacturer available'],
+  ['3 passende fabrikanten beschikbaar','3 matching manufacturers available'],
+  ['Voorbeeld bewaard in dit tabblad.','Example saved in this tab.'],
+  ['Voorbeeld verwijderd.','Example removed.']
+]) assert.equal(context.tr(source),expected);
 console.log('Pilot checks passed');

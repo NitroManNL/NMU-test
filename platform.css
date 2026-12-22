@@ -907,3 +907,100 @@ html[data-stijl] [data-page="explain"] #hoe #stepsTitle{margin:0;font:700 clamp(
  html[data-stijl] header .brand img.beeldmerk{height:23px}
  html[data-stijl] header .top .btn:is(#buyerEntry,#makerEntry){font-size:.89rem;padding-inline:5px}
 }
+
+/* Vervolgschermen: gedeelde kleuren, leesbare bediening, minder dubbele accenten. */
+html[data-stijl] .guidePage main a,html[data-stijl] .guidePage header>a:not(.brand){color:#104da8}
+html[data-stijl] .guidePage .story nav a{background:#e8f1ff;color:#154982;border-radius:10px}
+html[data-stijl] .guidePage .story nav a:first-child{color:white;background:#105ae3}
+html[data-stijl] .guidePage .story nav a:hover{box-shadow:inset 0 0 0 2px #6090df}
+html[data-stijl] .guidePage footer a{background:#f0f5fb;color:#154982}
+html[data-stijl] .guidePage article>div{border-top-color:#b9cde6}
+html[data-stijl] .guidePage article p{line-height:1.55}
+html[data-stijl] .page .inner .stat:first-child{background:#114eb1;color:#fff;box-shadow:none;border-color:#114eb1}
+html[data-stijl] .page .inner .stat:first-child :is(strong,small){color:white}
+html[data-stijl] .page .inner .stat:not(:first-child){border-top-color:#b8d2f3}
+html[data-stijl] .page .inner .stat:not(:first-child) strong{color:#152944}
+html[data-stijl] .page .inner .slice .money{color:#114392}
+html[data-stijl] .page .inner :is(.trend,.legend) .sent{background:#a5c9f8}
+html[data-stijl] .page .inner :is(.trend,.legend) .bids{background:#165bbd}
+html[data-stijl] .page .inner .bar{gap:14px}
+html[data-stijl] .page .inner .card>h2{font-size:clamp(1.14rem,1.4vw,1.35rem)}
+html[data-stijl] .page .inner .card .line{padding-block:13px}
+html[data-stijl] .page .bar .pilot strong{font-size:1rem}
+html[data-stijl] .page .bar .pilot small{font-size:.875rem}
+html[data-stijl] #vragen #faqTitle{font-size:clamp(1.65rem,2.4vw,2.18rem);line-height:1.12;letter-spacing:-.04em}
+html[data-stijl] #vragen{max-width:1120px}
+html[data-stijl] #vragen details{padding-block:2px}
+html[data-stijl] #vragen details summary{padding-block:16px;line-height:1.38}
+html[data-stijl] #vragen details p{line-height:1.56;margin:0 0 17px;color:#364f69}
+html[data-stijl] #vragen .heading{gap:18px;margin:0 0 18px}
+html[data-stijl] #vragen .switch,html[data-stijl] .flexHero .switch{background:#e3edf8;border-radius:11px}
+html[data-stijl] :is(#vragen,.flexHero) .switch button{border-radius:8px;color:#29435c}
+html[data-stijl] :is(#vragen,.flexHero) .switch button[aria-pressed=true]{color:#114ba1;border-color:#bad1ee;background:#fff;box-shadow:0 1px 5px #204a7914}
+html[data-stijl] .aboutIntro .buttons{gap:12px 20px}
+html[data-stijl] .aboutIntro .aboutPilot p{line-height:1.5}
+html[data-stijl] #hoe #makeFlex{font-size:1rem}
+html[data-stijl] #hoe .stepActions{flex-wrap:wrap}
+html[data-stijl] #makerFlex .flexResult{background:#eef5ff}
+html[data-stijl] .flexResult dl>div:last-child{border-top-color:#cddced;color:#114b97}
+html[data-stijl] #weekGrid button[aria-pressed=true]{background:#105ae3;color:#fff;border-color:#105ae3}
+html[data-stijl] #weekLabel{background:#edf5ff;color:#174e94}
+#flexNotice:not(:empty){margin-block:12px;color:#07634c;font-weight:600}
+#noRoom:not([hidden]){display:block;color:#385778;margin:5px 0 10px}
+#join .tick:has(#wantsFlex:disabled){color:#617286;cursor:default}
+html[data-stijl] .formpage .step h2:focus,html[data-stijl] #vragen[tabindex="-1"]:focus{outline:none}
+.formpage .step h2,.formpage .step legend,.formpage :is(input,textarea,button){scroll-margin-block:calc(var(--head) + 18px) 25px}
+.formpage .step label small{font-weight:400}
+.formpage .step .error{font-size:.91rem;line-height:1.45}
+.formpage .formnav{border-top:1px solid #dfe7f1;padding-top:16px}
+.formpage .formnav .btn{min-height:44px}
+.formpage .progress [aria-current=step]{color:#0e52ba}
+.formpage #quote .drop + .filelist:empty{margin:0}
+html[data-stijl] [data-page="mijn-nmu"] .heading{margin-bottom:14px;gap:12px}
+html[data-stijl] [data-page="mijn-nmu"] .dashTabs{margin-top:20px}
+@media(min-width:1011px){
+ html[data-stijl] #vragen{grid-template-columns:36% minmax(0,1fr);gap:5%}
+ .formpage .work aside{padding-top:0}
+ .formpage .work .livePreview{margin-top:18px}
+ .formpage .work .panel{padding:clamp(18px,1.7vw,25px)}
+ .formpage .panel .progress{margin-block:12px 16px}
+ .formpage .panel .step>label,.formpage .panel .step>.pair>label,.formpage .panel .step>fieldset{margin-top:11px}
+}
+@media(max-width:800px){
+ .formpage .work aside .eyebrow{display:none}
+ .formpage .work aside .backHome{margin-bottom:8px}
+ html[data-stijl] main .work aside h1{font-size:1.68rem;margin:4px 0 8px}
+ .formpage .work aside>p:not(.note){font-size:.98rem;margin-block:6px;line-height:1.4}
+ .formpage .work aside .note{font-size:.85rem;margin-block:4px 0}
+ .formpage .work .panel{padding:14px}
+ .formpage .panel .progress{margin-block:10px 13px}
+ .formpage .panel .pilotNote{font-size:.84rem;line-height:1.35;padding:8px 10px}
+ .formpage .work .step h2{line-height:1.2;font-size:1.24rem}
+ .formpage .work .step .livePreview{margin-block:14px 0}
+ .formpage .work .formnav{gap:8px;flex-wrap:wrap}
+ html[data-stijl] #vragen .heading{margin-bottom:10px}
+ html[data-stijl] #vragen details summary{font-size:1.04rem}
+ html[data-stijl] #vragen .switch button{min-height:44px}
+ html[data-stijl] .aboutIntro .buttons{gap:9px}
+ .flexHero>div:first-child{padding-top:0}
+ .flexHero .lead{margin-block:12px}
+ .flexHero .flexIntro h2{margin-block:14px 10px}
+ .flexHero #flexTech{gap:8px}
+}
+/* Op het offerteoverzicht start de bezoeker met de gekozen bewerking. */
+body:has([data-page="mijn-nmu"]:not([hidden])) header #buyerEntry{display:none}
+@media(max-width:600px){
+ [data-page="mijn-nmu"] .heading{flex-wrap:wrap}
+ [data-page="mijn-nmu"] #bidQuote{width:auto}
+}
+html[data-stijl] [data-page="mijn-nmu"] .heading #bidQuote{display:inline-flex;min-height:44px}
+html[data-stijl] [data-page="mijn-nmu"] .heading{flex-wrap:wrap}
+html[data-stijl] .page .inner .line .money{color:#124996}
+html[data-stijl] .formpage .panel .formnav{padding-top:10px;margin-top:12px}
+@media(min-width:1011px) and (max-height:900px){
+ html[data-stijl] main .formpage .work.space{padding-block:18px}
+ .formpage .work .panel{padding-block:17px}
+ .formpage .work .panel .step .drop{padding-block:8px}
+ .formpage .work .panel .step .pair>label{margin-top:8px}
+ .formpage .work .panel .step label>textarea{min-height:68px}
+}
