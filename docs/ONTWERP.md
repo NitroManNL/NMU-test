@@ -52,3 +52,9 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - Eén gedeelde stijl in platform.css. Staalblauw voor het werkvlak, wit voor invoervelden en vergelijkingen, marineblauw voor de afsluiting en elektrisch blauw voor de primaire actie.
 - Het technische raster en de schaduw staan los van de 3D-renderer. Mijn NMU gebruikt de bestaande lijntekening van het lagerhuis. Op smalle schermen blijft alleen het raster achter de welkomsttekst staan.
 - Controleer bij wijzigingen rond 1100 px de Nederlandse en Engelse bewerkingsnamen, de compacte weergave op 390 px en de instelling voor minder beweging. Vernieuw bij CSS-wijzigingen de versiesleutel in alle tien HTML-bestanden.
+
+## Navigatie en koppen · versie 18
+- Manrope 700 uit identiteit voor navigatie en koppen. Gebruik de bestaande letterbestanden en licenties. Voeg geen externe fontserver toe.
+- De vaste kop heeft een linkergroep met lijniconen en een rechtergroep met taal, account en de actie voor de betreffende route. De iconen zijn decoratief. De linktekst en aria-current bepalen de toegankelijke naam en de huidige pagina.
+- Bij 1010 px en smaller opent de menuknop de lijst. Controleer toetsenbordfocus, Escape en het sluiten na een keuze. Test bij 801, 1011 en 1101 px ook de Engelse versie.
+- Het getoonde voorbeeld en de expliciete keuze voor de aanvraag zijn aparte toestanden. Een vinkje of blauwe rand verschijnt alleen na een keuze. De vier bewerkingen blijven direct toegankelijk.

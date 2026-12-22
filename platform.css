@@ -1278,3 +1278,157 @@ html[data-stijl] main #proof #fitTitle{margin:5px 0 0;font:700 clamp(1.38rem,3vw
  .showcase #draftDims{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:90vw;bottom:2px;text-align:center;font-size:.76rem}
  .showcase #specimen:has(#draftView:not([hidden])) .circleMark{opacity:.42}
 }
+
+/* Navigatie en typografie, versie 18 */
+html[data-stijl=ab]{--display:Manrope;--heading:Manrope,DM,Arial,sans-serif}
+html[data-stijl=ab] body :is(h1,h2,h3,h4),html[data-stijl=ab] main :is(.stepName,.faq summary,.jobCard strong),html[data-stijl=ab] #root .stat strong,
+html[data-stijl=ab] main :is(.formpage,.stepPaper,.guidePage,#hoe,.makersBand,.compareStory,.faq) :is(h1,h2,h3),
+html[data-stijl=ab] main .showcase .opening #mainTitle,html[data-stijl=ab] main .showcase #werk #rackTitle,html[data-stijl=ab] #proof :is(h2,h3,strong){
+ font-family:var(--heading);font-weight:700;font-synthesis:none
+}
+html[data-stijl=ab] body :is(h1,h2){letter-spacing:-.043em}
+html[data-stijl=ab] body :is(h3,h4){letter-spacing:-.025em}
+html[data-stijl=ab] main .showcase .opening #mainTitle{letter-spacing:-.058em;line-height:1.09}
+html[data-stijl] body>header:has(.top){background:linear-gradient(108deg,#fffffff7,#f6fafff2 72%,#edf6ffed);border-bottom:1px solid #adcae6;box-shadow:0 4px 24px #173a660b}
+html[data-stijl] header .top{font-family:var(--heading);letter-spacing:-.018em}
+html[data-stijl] header .top #menu a,html[data-stijl] header .top :is(.account,.btn,.language){
+ font-family:var(--heading);font-weight:700;letter-spacing:-.02em;text-decoration:none
+}
+html[data-stijl] header .top #menu a{align-items:center;gap:9px;color:#192f4a}
+header .navGlyph{display:block;color:#175ac6;flex:none;pointer-events:none}
+html[data-stijl] header .top #menu a:is(:hover,[aria-current],:focus-visible){color:#004cc7}
+html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry){
+ color:white;background:linear-gradient(120deg,#163960,#0a203d);border:1px solid #102f54;
+ box-shadow:inset 0 1px 0 #ffffff28,0 3px 8px #0e34551a;gap:12px;border-radius:10px
+}
+html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry):hover{background:#084fc6;border-color:#084fc6}
+html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry):after{
+ content:"";width:13px;height:13px;flex:none;background:linear-gradient(currentColor,currentColor) right top/100% 1.8px no-repeat,linear-gradient(currentColor,currentColor) right top/1.8px 100% no-repeat,linear-gradient(135deg,transparent 44%,currentColor 45% 54%,transparent 55%);color:#abceff
+}
+html[data-stijl] header .top .actions .language{font:500 .9rem/1 Mono,monospace;letter-spacing:.015em;background:transparent;color:#244365}
+html[data-stijl] header .top .actions .language:hover{background:#e2eeff}
+html[data-stijl] header .top .actions .account{color:#193651}
+html[data-stijl] header .top .actions .account:hover{color:#004cc7}
+html[data-stijl] header .top :is(a,button):focus-visible{outline:3px solid #2c72da;outline-offset:3px;border-radius:6px}
+@media(min-width:1011px){
+ html[data-stijl] header .top{justify-content:flex-start;gap:clamp(20px,2.4vw,48px)}
+ html[data-stijl] header .top .brand{padding-right:clamp(20px,2.4vw,48px);border-right:1px solid #b6cae1}
+ html[data-stijl] header .top #menu:not(.visible){height:100%;gap:clamp(21px,2.3vw,42px);font-size:clamp(1.015rem,1.12vw,1.16rem)}
+ html[data-stijl] header .top #menu a:not(.mobile){display:inline-flex;height:100%;padding:0}
+ html[data-stijl] header .top #menu a:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px 3px 0 0;background:#1367eb;transform:scaleX(0)}
+ html[data-stijl] header .top #menu a:is(:hover,[aria-current],:focus-visible):after{transform:scaleX(1)}
+ html[data-stijl] header .top #menu a[aria-current]:before{content:'';position:absolute;inset:0 -9px;background:linear-gradient(transparent 25%,#1262de0d);pointer-events:none}
+ html[data-stijl] header .top .actions{margin-left:auto;gap:clamp(15px,1.45vw,28px)}
+ html[data-stijl] header .top .actions .language{border-radius:0;padding:0 clamp(14px,1.4vw,24px) 0 0;width:auto;min-height:23px;border:0;border-right:1px solid #b6cae1}
+ html[data-stijl] header .top .actions .language:hover{color:#004ecf;background:none}
+ html[data-stijl] header .top .actions .account{font-size:clamp(.94rem,1vw,1.07rem)}
+ html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry){font-size:clamp(.94rem,1vw,1.05rem);padding-inline:clamp(14px,1.25vw,23px)}
+}
+@media(min-width:1011px) and (max-width:1280px){
+ html[data-stijl] header .top{width:95%;gap:17px}
+ html[data-stijl] header .top .brand{padding-right:17px}
+ html[data-stijl] header .top #menu:not(.visible){font-size:.95rem;gap:17px}
+ html[data-stijl] header .top #menu a{gap:6px}
+ header .navGlyph{width:19px;height:19px}
+ html[data-stijl] header .top .actions{gap:12px}
+ html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry){font-size:.88rem;padding-inline:12px;gap:9px}
+}
+@media(min-width:1011px) and (max-width:1059px){
+ html[data-stijl] header .top #menu:has(a[href="#fabrikanten"]:not(.mobile)) .navGlyph{display:none}
+}
+@media(max-width:1010px){
+ html[data-stijl] header .top #menu.visible{background:#f8fbff;padding:10px 4.5% 16px;box-shadow:0 20px 46px #0c2e5833;border-color:#bed3eb}
+ html[data-stijl] header .top #menu.visible a{display:flex;padding:15px 9px;gap:14px;border-bottom:1px solid #d5e2f1;line-height:1.4}
+ html[data-stijl] header .top #menu.visible a:last-child{border-bottom:0}
+ html[data-stijl] header .top #menu.visible a[aria-current]{background:#e4f0ff;box-shadow:inset 3px 0 #1265ec}
+ html[data-stijl] header .top #menu.visible a:after{content:"";width:7px;height:7px;border-top:1.7px solid;border-right:1.7px solid;transform:rotate(45deg);margin:0 4px 0 auto;color:#56779c}
+ html[data-stijl] header .top #burger{margin:0;background:#e6f0fc;color:#153a66;border-radius:9px;height:40px;width:40px}
+ html[data-stijl] header .top #burger[aria-expanded=true]{background:#d4e6ff;color:#0251c6}
+}
+@media(max-width:620px){
+ html[data-stijl] header .top{gap:5px;width:94%}
+ html[data-stijl] header .top .actions{gap:7px}
+ html[data-stijl] header .top .actions .language{width:32px;font-size:.81rem;padding:0}
+ html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry){padding:6px 11px;font-size:.84rem;min-height:38px;border-radius:9px}
+ html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry):after{display:none}
+}
+@media(max-width:374px){
+ html[data-stijl] header .top .brand img.beeldmerk{height:18px}
+ html[data-stijl] header .top .actions{gap:4px}
+ html[data-stijl] header .top .actions .btn:is(#makerEntry,#buyerEntry){font-size:.75rem;padding-inline:6px}
+ html[data-stijl] header .top #burger{width:35px}
+}
+/* De onderdelen zijn keuzeknoppen, ook als er nog geen bewerking is vastgelegd. */
+html[data-stijl=ab] .showcase #werk #samples button,html[data-stijl=ab] .showcase #werk #showFit,
+html[data-stijl=ab] .showcase #specimen :is(.modes button,#modelLabel),html[data-stijl=ab] .showcase #brief .accent,
+html[data-stijl=ab] main :is(.dashTabs,.switch,.progress,.rolePicker) :is(button,a){
+ font-family:var(--heading);font-weight:700;letter-spacing:-.02em
+}
+html[data-stijl=ab] .showcase #werk #samples button{position:relative;border:1px solid #c0d3eb;background:#f8fbffab;box-shadow:inset 0 1px 0 #fff;border-radius:10px;color:#152e4e}
+html[data-stijl=ab] .showcase #werk #samples button[aria-pressed=true]{color:#074db5;background:white;border-color:#246de0;box-shadow:inset 3px 0 #1465e5,0 3px 10px #004cbc15}
+html[data-stijl=ab] .showcase #werk #samples .icon{width:15px;height:15px;justify-self:center;stroke-width:2.6}
+html[data-stijl=ab] .showcase #werk #samples button[aria-pressed=false]::after{content:'';position:absolute;right:13px;width:6px;height:6px;transform:rotate(45deg);border-right:1.6px solid;border-top:1.6px solid;color:#51749f}
+@media(min-width:1101px){
+ html[data-stijl=ab] .showcase #werk{background:linear-gradient(130deg,#f5faffde,#deedffab);border-radius:17px;padding:18px 12px 12px;box-shadow:inset 0 1px 0 white,0 0 0 1px #b1cce785,0 12px 34px -15px #234d7d45}
+ html[data-stijl=ab] main .showcase #werk #rackTitle{display:flex;align-items:center;gap:10px;font-size:clamp(1.02rem,1.31vw,1.34rem);letter-spacing:-.035em;margin:0 0 16px 5px}
+ html[data-stijl=ab] main .showcase #werk #rackTitle:before{content:'';width:19px;height:13px;flex:none;transform:skewX(-19deg);background:repeating-linear-gradient(90deg,#125fe7 0 4px,transparent 4px 7px)}
+ html[data-stijl=ab] .showcase #werk #samples{gap:7px}
+ html[data-stijl=ab] .showcase #werk #samples button{min-height:clamp(60px,4.7vw,80px);padding:5px 8px;grid-template-columns:clamp(34px,3.2vw,56px) minmax(0,1fr) 13px;gap:clamp(5px,.6vw,11px);font-size:clamp(.895rem,1.07vw,1.09rem)}
+ html[data-stijl=ab] .showcase #werk #showFit{margin-top:12px;border:0;border-radius:9px;background:#d1e4ff;color:#084ba6;font-size:clamp(.9rem,1.02vw,1.05rem);box-shadow:none}
+ html[data-stijl=ab] .showcase #werk #showFit:hover{background:#bdd9ff;color:#053680}
+}
+@media(min-width:1101px) and (max-width:1320px){
+ html[data-stijl=ab] .showcase #werk{padding-inline:9px}
+ html[data-stijl=ab] .showcase #werk #samples button{grid-template-columns:33px minmax(0,1fr) 12px;padding-inline:5px;gap:5px;font-size:.88rem}
+ html[data-stijl=ab] .showcase #werk #samples button[aria-pressed=false]::after{right:10px}
+ html[data-stijl=ab] main .showcase #werk #rackTitle{font-size:1rem;gap:7px}
+}
+@media(max-width:1100px){
+ html[data-stijl=ab] .showcase #werk #samples{gap:7px}
+ html[data-stijl=ab] .showcase #werk #samples button{padding-inline:8px;gap:7px}
+}
+@media(max-width:620px){
+ html[data-stijl=ab] .showcase #werk #samples button:after{display:none}
+ html[data-stijl=ab] .showcase #werk #samples button{padding:4px 6px;gap:6px;font-size:.865rem;letter-spacing:-.027em}
+ html[data-stijl=ab] .showcase #werk #samples{gap:6px}
+ html[data-stijl=ab] .showcase #werk #samples button[aria-pressed=true]{background:#e2eeff}
+}
+@media(max-width:374px){
+ html[data-stijl=ab] .showcase #werk #samples button{padding-inline:4px;grid-template-columns:24px minmax(0,1fr);font-size:.8rem;gap:4px}
+}
+@media(hover:hover){
+ html[data-stijl=ab] .showcase #werk #samples button:hover{border-color:#639bea;background:#fff;color:#074db5}
+ html[data-stijl=ab] .showcase #werk #samples button:hover::after{color:#075bd6}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-stijl] header .top #menu a:after{transition:transform .19s ease-out}
+ html[data-stijl] header .top #menu a,html[data-stijl] .showcase #werk #samples button{transition:color .16s,background-color .16s,border-color .17s,box-shadow .16s}
+ html[data-stijl] header .top .actions .btn:after,header .navGlyph{transition:transform .18s ease-out}
+ html[data-stijl] header .top .actions .btn:hover:after{transform:translate(1px,-1px)}
+ @media(hover:hover){header #menu a:hover .navGlyph{transform:translateY(-2px)}}
+}
+/* Gedeelde keuzebalken */
+html[data-stijl] main #hoe .switch{border-radius:12px;background:#d6e6f8;box-shadow:inset 0 0 0 1px #bfd5ed}
+html[data-stijl] main :is(#hoe,#vragen,.flexHero) .switch button{border-radius:9px;-webkit-text-stroke:0;color:#27476e}
+html[data-stijl] main :is(#hoe,#vragen,.flexHero) .switch button[aria-pressed=true]{color:#0749b1;background:#fff;box-shadow:0 1px 5px #204a7921}
+html[data-stijl] main .dashTabs button[aria-pressed=true]{border-color:#1061de;color:#0646a7}
+html[data-stijl] #root :is(.railToggle,#appNav a,.rolePicker a),html[data-stijl] body.guidePage header>a:not(.brand){font-family:var(--heading);font-weight:700;letter-spacing:-.02em}
+html[data-stijl] body.guidePage header>a:not(.brand){display:inline-flex;align-items:center;padding:8px 13px;border-radius:9px;background:#112f52;color:#fff;text-decoration:none}
+html[data-stijl] body.guidePage header>a:not(.brand):hover{background:#084fc6}
+@media(min-width:801px) and (max-width:1100px){
+ html[data-stijl=ab] .showcase #werk #showFit{background:transparent;box-shadow:none;padding:6px 0}
+ html[data-stijl=ab] .showcase #werk #samples button{grid-template-columns:clamp(29px,3.8vw,40px) minmax(0,1fr) 12px;gap:5px;font-size:clamp(.84rem,1.52vw,.95rem);padding-inline:6px}
+ html[data-stijl=ab] .showcase #werk #samples button[aria-pressed=false]::after{right:10px}
+}
+@media(min-width:1321px) and (max-width:1500px){
+ html[data-stijl=ab] .showcase #werk #samples button{grid-template-columns:clamp(37px,3vw,44px) minmax(0,1fr) 13px;gap:6px;padding-inline:6px}
+}
+@media(min-width:1101px) and (max-width:1710px){
+ html[lang=en][data-stijl=ab] main .showcase #werk #rackTitle:before{display:none}
+ html[lang=en][data-stijl=ab] main .showcase #werk #rackTitle{font-size:clamp(.99rem,1.25vw,1.28rem)}
+ html[lang=en][data-stijl=ab] .showcase #werk #samples button{grid-template-columns:clamp(29px,2.52vw,43px) minmax(0,1fr) 12px;gap:4px;padding-inline:5px;font-size:clamp(.85rem,1.035vw,1.07rem)}
+}
+@media(min-width:801px) and (max-width:915px){
+ html[data-stijl=ab] .showcase #werk #samples button{grid-template-columns:29px minmax(0,1fr);gap:4px}
+ html[data-stijl=ab] .showcase #werk #samples button::after,html[data-stijl=ab] .showcase #werk #samples button .icon{display:none}
+}
