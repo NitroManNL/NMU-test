@@ -41,3 +41,9 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - Beslis over tarieven, uitzonderingen en annulering voor activering. Test fabrikantkosten en toon het netto bedrag vóór het indienen. Leg tarieven per order vast. Automatische facturen en creditnota’s moeten herhaalbaar zijn zonder dubbele kosten.
 - Toets voorwaarden, privacy, betalingsafspraken en de eerste echte klantreis. Meet hoeveel aanvragen uitmonden in bruikbare offertes en bevestigde orders.
 - Later beoordelen op basis van vraag uit de pilot: automatisch tekeningen uitlezen, stuklijsten en verdere analyses.
+
+## Presentatie van de pilot · versie 16
+- Start met het lagerhuis. ‘Wie kan dit maken?’ toont voor 100 stuks drie fictieve offertes met transport, exclusief btw. Bij 600 stuks past alleen fabrikant C. Alleen de vaste voorbeeldseries hebben prijzen. Een ander aantal toont de capaciteit per fabrikant.
+- ‘Gebruik dit voorbeeld’ neemt het gekozen onderdeel en aantal mee naar het formulier. ‘Vergelijk offertes’ opent de bijbehorende voorbeeldserie. Ook het rekenvoorbeeld bij ‘Hoe het werkt’ volgt de bewerking.
+- Laat een fabrikant de aanvraag voor 120 flensbussen openen. Mijn NMU werkt met een vaste peildatum, zodat de voorbeelden reproduceerbaar blijven.
+- Controleer bij wijzigingen ook op een echte telefoon de 3D-weergave en het toetsenbord bij invoer van aantallen. De pilot gebruikt fictieve gegevens. Echte verzending, accounts en actuele beschikbaarheid vallen buiten deze versie.

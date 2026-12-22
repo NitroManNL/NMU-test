@@ -49,4 +49,26 @@ for (const [source,expected] of [
   ['Voorbeeld bewaard in dit tabblad.','Example saved in this tab.'],
   ['Voorbeeld verwijderd.','Example removed.']
 ]) assert.equal(context.tr(source),expected);
+// Home, capacity preview and price comparison must describe the same batch.
+const sampleData=vm.runInNewContext(
+  main.slice(main.indexOf('const makers=['),main.indexOf('function previewFit()'))+
+  main.slice(main.indexOf('const projects=['),main.indexOf("options($('#exampleTech')"))+
+  '({makers,examples,projects})',
+  {displayTech:x=>x,techs:[]}
+);
+assert.equal(sampleData.projects.length,4);
+sampleData.examples.forEach(([part,metal,dims,qty],method)=>{
+  const p=sampleData.projects[method];
+  assert.equal(p.part,part);
+  assert.equal(p.qty,qty);
+  const candidates=sampleData.makers.filter(m=>m.method===method && m.metal.includes(metal) && dims.every((v,i)=>v<=m.size[i]));
+  assert.equal(candidates.map(m=>m.id).sort().join(''),Array.from(p.ids).sort().join(''));
+  assert(candidates.every(m=>m.max>=qty));
+  assert.equal(p.prices.length,p.ids.length);
+  assert(p.prices.every(n=>n>0));
+  if(!method)assert.equal(candidates.filter(m=>m.max>=600).map(m=>m.id).join(''),'C');
+});
+assert(main.includes('id="showFit" aria-haspopup="dialog"'));
+assert(main.includes("$('#proofQuotes').hidden=!fixed"));
+assert.equal(context.tr('Peildatum pilot'),'Pilot reference date');
 console.log('Pilot checks passed');
