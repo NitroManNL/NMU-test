@@ -58,3 +58,8 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - De vaste kop heeft een linkergroep met lijniconen en een rechtergroep met taal, account en de actie voor de betreffende route. De iconen zijn decoratief. De linktekst en aria-current bepalen de toegankelijke naam en de huidige pagina.
 - Bij 1010 px en smaller opent de menuknop de lijst. Controleer toetsenbordfocus, Escape en het sluiten na een keuze. Test bij 801, 1011 en 1101 px ook de Engelse versie.
 - Het getoonde voorbeeld en de expliciete keuze voor de aanvraag zijn aparte toestanden. Een vinkje of blauwe rand verschijnt alleen na een keuze. De vier bewerkingen blijven direct toegankelijk.
+
+## Technische controle · versie 19
+- De keuzeknoppen gebruiken mini0.webp tot en met mini3.webp (224 pixels breed, samen 28.222 bytes). De originele voorbeelden (samen 496.514 bytes) en tekeningen worden pas geladen wanneer ze in beeld komen. Controleer bij nieuwe voorbeelden ook de miniaturen en beide modelweergaven.
+- Behoud de volledige materiaalaanduiding in de voorbeelden, de offertevergelijking en het aanvraagformulier. De selectie uit de gidsen wordt verwerkt zodra het document klaar is.
+- Voer vanuit de hoofdmap zowel `node tests/pilot.cjs` als `node tests/models.cjs` uit. De tweede test gebruikt een gesimuleerde grafische context voor de laadvolgorde, snelle modelwissels, herladen na een fout en de terugval zonder WebGL. Test de grafische weergave en aanraakbediening ook op een echt toestel.

@@ -71,4 +71,19 @@ sampleData.examples.forEach(([part,metal,dims,qty],method)=>{
 assert(main.includes('id="showFit" aria-haspopup="dialog"'));
 assert(main.includes("$('#proofQuotes').hidden=!fixed"));
 assert.equal(context.tr('Peildatum pilot'),'Pilot reference date');
+for(const file of ['assets/turn.js','assets/viewer.js']){
+ const key=hash('sha256').update(read(file)).digest('hex').slice(0,10);
+ assert(main.includes(file+'?v='+key),'Refresh the cache key for '+file);
+}
+const previewMaterials=vm.runInNewContext(main.match(/,materials=(\[[^;]+\]);/)[1]);
+sampleData.projects.forEach(({metal},index)=>{
+ assert.equal(previewMaterials[index],metal);
+ const thumb='identiteit/mini'+index+'.webp';
+ assert(main.includes('src="'+thumb+'"'));
+ assert(fs.statSync(path.join(__dirname,'..',thumb)).size<20000,'Check thumbnail size');
+ assert(main.includes('loading="lazy" decoding="async" src="identiteit/voorbeeld'+index+'.webp"'));
+});
+assert(main.includes("'Materiaal':projects[slide].metal"));
+assert.equal(context.tr('Staal S235'),'S235 steel');
+assert.equal(context.tr('Rvs 304'),'304 stainless steel');
 console.log('Pilot checks passed');

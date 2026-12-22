@@ -1,14 +1,14 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), modal=$('viewer'),canvas=$('viewport'),ctx=canvas.getContext('2d'),cache=[];
-const info=[['Lagerhuis','CNC-frezen · Aluminium 6082'],['Flensbus','CNC-draaien · Messing'],['Schijf met sleuven','Lasersnijden · Staal'],['Gezette beugel','Plaatbewerking · Rvs']];
+const info=[['Lagerhuis','CNC-frezen · Aluminium 6082'],['Flensbus','CNC-draaien · Messing'],['Schijf met sleuven','Lasersnijden · Staal S235'],['Gezette beugel','Plaatbewerking · Rvs 304']];
 let yaw,pitch,zoom,spin,drag,frame,last,part,mesh,depth,pixels;
 function load(i){
  if(cache[i])return cache[i];
  return cache[i]=new Promise((resolve,reject)=>{
   const s=document.createElement('script');
   s.src='assets/part'+i+'.js';
-  s.onerror=reject;
+  s.onerror=error=>{s.remove();reject(error)};
   s.onload=()=>{
    s.remove();
    try{

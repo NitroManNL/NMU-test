@@ -6,10 +6,10 @@
  const poster=box.querySelector('img');
  let gl,program,spin=!reduced.matches,rotation,count,seen=false,ready=false,loading=false;
  let angle=.61,drag=null,frame=0,last=0,model=0,vertices,indices,generation=0;
- const names=['lager','mesh1','mesh2','mesh3'],meshes=[];
+ const names=['lager','mesh1','mesh2','mesh3'],meshes=[],pending=[];
  function swap(){
   const index=Number(canvas.dataset.part||0);
-  if(model===index)return;
+  if(model===index){if(seen&&!document.hidden)load();return}
   model=index;angle=.61;drag=null;last=0;generation++;
   fallback();
   if(seen&&!document.hidden)load();
@@ -49,10 +49,9 @@
   control.setAttribute('aria-label',on?'Draaien pauzeren':'Draaien starten');
   control.dataset.playing=String(on);schedule();
  }
- function initialize(raw){
+ function initialize(data){
   if(!program){
-  gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
-  if(!gl)throw Error('WebGL');
+  
   program=gl.createProgram();
   function add(type,src){
    const shader=gl.createShader(type);
@@ -151,7 +150,7 @@ void main(){
   vertices=gl.createBuffer();indices=gl.createBuffer();
   }
   gl.uniform1f(gl.getUniformLocation(program,'model'),model);
-  const data=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),length=new DataView(data.buffer).getUint32(0,true);
+  const length=new DataView(data.buffer).getUint32(0,true);
   const end=4+length*12;
   gl.bindBuffer(gl.ARRAY_BUFFER,vertices);
   gl.bufferData(gl.ARRAY_BUFFER,data.subarray(4,end),gl.STATIC_DRAW);
@@ -164,20 +163,39 @@ void main(){
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);ready=true;loading=false;toggle(spin);
  }
- function load(){
+ // Share one download per part, even if the visitor switches back while it is loading.
+ function meshFor(index){
+  if(pending[index])return pending[index];
+  const script=document.createElement('script');
+  script.src='assets/'+names[index]+'.js';
+  const task=new Promise((resolve,reject)=>{
+   script.onerror=reject;
+   script.onload=()=>{
+    try{
+     const raw=atob(script.mesh),data=new Uint8Array(raw.length);
+     for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+     meshes[index]=data;
+     resolve(data);
+    }catch(error){reject(error)}
+   };
+   document.head.appendChild(script);
+  });
+  return pending[index]=task.finally(()=>{script.remove();pending[index]=null});
+ }
+ async function load(){
   if(loading||ready)return;
   loading=true;
-  const token=++generation, target=model;
-  function show(data){
+  const token=++generation,target=model;
+  try{
+   // Keep the poster on devices without WebGL. Do not fetch an unusable mesh.
+   if(!gl)gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
+   if(!gl||gl.isContextLost()){fallback();return}
+   const data=meshes[target]||await meshFor(target);
+   if(token===generation)initialize(data);
+  }catch{
    if(token!==generation)return;
-   try{initialize(data)}catch{program=null;fallback()}
+   program=null;meshes[target]=null;fallback();
   }
-  if(meshes[target]){show(meshes[target]);return}
-  const script=document.createElement('script');
-  script.src='assets/'+names[target]+'.js';
-  script.onload=()=>{meshes[target]=script.mesh;script.remove();show(meshes[target])};
-  script.onerror=()=>{script.remove();if(token===generation)fallback()};
-  document.head.appendChild(script);
  }
  control.onclick=()=>toggle(!spin);
  reduced.addEventListener('change',()=>toggle(!reduced.matches));
@@ -203,6 +221,7 @@ void main(){
  };
  function resume(){last=0;if(!seen||document.hidden){cancelAnimationFrame(frame);frame=0;return}load();schedule()}
  document.addEventListener('visibilitychange',resume);
+ if(!window.ResizeObserver||!window.IntersectionObserver)return;
  swap();
  new ResizeObserver(schedule).observe(canvas);
  new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;resume()},{threshold:.01}).observe(canvas);
