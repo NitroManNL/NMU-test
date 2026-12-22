@@ -1115,3 +1115,166 @@ html[data-stijl] main #proof #fitTitle{margin:5px 0 0;font:700 clamp(1.38rem,3vw
 @media(max-width:540px){#workImage:before{height:345%}}
 .showcase #mainTitle+p,.showcase #hint{text-wrap:balance}
 #proof #restoreQty{gap:.3em}
+
+/* 17 – staalblauw werkvlak, heldere bediening */
+@media screen{
+ html[data-stijl]{
+  --steel:linear-gradient(116deg,#f6f9fd 4%,#e6f0fc 58%,#d1e4fa);
+  --paper:0 12px 32px -17px #0e376b40,0 2px 6px #14386408;
+  --action:linear-gradient(115deg,#1264ef,#004bce 76%,#0346c0);
+  --blueprint:linear-gradient(90deg,#2c69a914 1px,transparent 1px),linear-gradient(#2c69a914 1px,transparent 1px);
+ }
+ html[data-stijl] body>header:has(.top){
+  background:linear-gradient(100deg,#fffffff5,#f0f7ffec);border-color:#b9cde4;
+  box-shadow:0 3px 20px #163c6a0a;
+  -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px)
+ }
+ html[data-stijl] header #menu a[aria-current]:after{background:linear-gradient(90deg,#085ce8,#65a6ff)}
+ html[data-stijl] header .top .btn:is(#buyerEntry,#makerEntry){background:#e2eeff;border-color:#acc8ed;color:#0646a7}
+ html[data-stijl] main .btn.accent,html[data-stijl] #brief .btn.accent,html[data-stijl] .guidePage .story nav a:first-child,html[data-stijl] #root .page .btn.primary{
+  color:white;background:var(--action);border-color:#0753cc;
+  box-shadow:inset 0 1px 0 #ffffff45,0 3px 6px #034fc421,0 7px 17px -8px #0751c15e
+ }
+ html[data-stijl] .btn.accent:active{box-shadow:inset 0 2px 5px #00357961}
+ html[data-stijl] main :is(input,textarea,select):focus-visible{outline:2px solid #135edb;outline-offset:2px}
+ /* Het raster loopt achter het werkstuk door, met rust links bij de aanvraag. */
+ [data-page=home] .bench:has(.showcase){
+  background:radial-gradient(ellipse 32% 51% at 60% 41%,#f8fdff 3%,#d1e7ffab 43%,transparent 100%),
+    radial-gradient(ellipse 42% 77% at 64% 57%,#93baeb 3%,#bbd6f5 49%,transparent 100%),
+    linear-gradient(119deg,#fafcff 1%,#edf4fc 31%,#d8e9fc 66%,#eaf3ff);
+  border-bottom-color:#94b1d1
+ }
+ [data-page=home] .bench:before{display:block;opacity:.92;background-image:var(--blueprint),radial-gradient(#335e9d54 1px,transparent 1.25px);background-size:52px 52px,52px 52px,26px 26px;background-position:50% 50%;mask-image:radial-gradient(ellipse 38% 73% at 61% 50%,#000 10%,#0009 55%,transparent)}
+ .showcase .circleMark{border-color:#2b66ad5c;box-shadow:0 0 0 10px #ffffff18,inset 0 0 34px #fff3}
+ .showcase .circleMark:after{background:repeating-conic-gradient(#2e60a98a 0 .24deg,transparent .24deg 5deg)}
+ .showcase #specimen .rotor:before{content:'';position:absolute;inset:auto 4% 0;height:26%;background:radial-gradient(ellipse closest-side,#173a6a87,#244f8445 50%,transparent);filter:blur(10px);pointer-events:none}
+ .showcase #specimen .modelCaption{color:#11365f}
+ .showcase #specimen .modes,.showcase #specimen #turnControl{background:#f5faffde;border:1px solid #a9c4e6;box-shadow:0 4px 14px #214c8012}
+ .showcase #specimen .modes button[aria-pressed=true]{color:#0749b9;box-shadow:0 1px 5px #12458c2e}
+ .showcase .opening #brief{background:#fff;box-shadow:0 12px 26px -9px #0b418337,0 2px 4px #26487a0c;border-color:#aac3e0}
+ .showcase .opening #brief:focus-within{border-color:#1664e5;box-shadow:0 0 0 4px #1064f020}
+ .showcase #werk #samples button{border-color:#98b7d9}
+ .showcase #werk #showFit{background:#f6fbffde;border-color:#a1bfe0;color:#0749a4;box-shadow:0 3px 8px #0e346411}
+ body footer.quiet:has(.foot),html[data-stijl] body:not(.guidePage)>footer:has(.foot){background:linear-gradient(105deg,#0e213b,#17385e 61%,#102946)}
+ footer.quiet .homeBase{color:#d7e5f7}
+ footer .homeBase #moreLinks{color:#fff}
+ footer .homeBase #moreLinks:hover{color:#9bc9ff}
+ #proof::backdrop{background:#081d3c73;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+ #proof .fitPart{background:var(--steel)}
+ @media(min-width:1101px){
+  .showcase #werk{background:linear-gradient(120deg,#f5faffbd,#edf6ff75);border-radius:20px;box-shadow:0 0 0 1px #ffffffa6,0 14px 36px -18px #204a8030;padding:19px 15px 15px}
+  html[data-stijl] .showcase #werk #rackTitle{margin:0 0 12px 6px}
+  .showcase #werk #samples button{padding-inline:4px;grid-template-columns:clamp(38px,3.8vw,60px) 1fr 13px;gap:8px}
+  .showcase #werk #samples button[aria-pressed=true]{background:white;box-shadow:inset 3px 0 #0957e3,0 4px 12px #164c8812}
+  .showcase #werk #samples button:hover{background:#ffffffab}
+ }
+ @media(max-width:800px){
+  [data-page=home] .bench:has(.showcase){background:radial-gradient(ellipse 75% 29% at 50% 62%,#dcefff,#bdd8fa80 65%,transparent),linear-gradient(172deg,#f9fcff,#eaf3ff 40%,#d1e5fb 70%,#edf5ff)}
+  [data-page=home] .bench:before{mask-image:radial-gradient(ellipse 64% 27% at 50% 62%,#000,transparent)}
+  .showcase #werk #showFit{background:none;box-shadow:none}
+ }
+}
+@media screen{
+ .showcase .circleMark{width:74%}
+ @media(min-width:1101px) and (max-width:1320px){
+  .showcase #werk{padding-inline:10px}
+  .showcase #werk #samples button{grid-template-columns:34px minmax(0,1fr) 13px;gap:5px;padding-inline:3px;font-size:.92rem}
+  .showcase #werk #samples .icon{width:14px}
+ }
+ @media(min-width:801px){
+  .showcase #specimen .modelCaption{top:clamp(-39px,-2.4vw,-26px)}
+  .showcase .opening #mainTitle+p{text-wrap:pretty}
+ }
+ /* Aanvraag en vergelijking */
+ html[data-stijl] main :is(.formpage,[data-page=mijn-nmu]),html[data-stijl] main :is([data-page=flex],[data-page=over])>.tint{
+  background:radial-gradient(ellipse 66% 680px at 10% 12%,#f8fbff83,transparent),linear-gradient(124deg,#dceafb,#edf3fb 57%,#dfeafa)
+ }
+ html[data-stijl] main :is(.work .panel,.panel,.comparePaper,.bid:not(.active)),html[data-stijl] #root .page :is(.card,.stat:not(:first-child)){
+  background-color:#fff;box-shadow:var(--paper);border-color:#bbcee5
+ }
+ html[data-stijl] main .bid.active{border-color:#145ed2;box-shadow:0 0 0 1px #145ed2}
+ html[data-stijl] .formpage .panel .pilotNote{background:#e8f2ff;color:#163d67}
+ html[data-stijl] .formpage .work .livePreview{background:#f9fcff;border-color:#aec6e0;box-shadow:var(--paper)}
+ html[data-stijl] .formpage .panel :is(textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=file])):not([aria-invalid=true]):not(:disabled){background-color:#fcfdff;border-color:#b0c5dd}
+ html[data-stijl] .formpage .work .step .drop{background-color:#f0f7ff;border-color:#8fb2dc}
+ html[data-stijl] .formpage .panel .formnav{border-color:#cddced}
+ html[data-stijl] .formpage .progress [aria-current=step]{color:#0247aa}
+ html[data-stijl] main .bidIntro{background:linear-gradient(107deg,#f9fcff,#e6f1ff);border:1px solid #bcd1ec;padding:16px;border-radius:14px}
+ html[data-stijl] main .bid .money,html[data-stijl] .quickLine strong{color:#073e8e}
+ /* Informatieroutes */
+ html[data-stijl] main .stepPaper:has(#hoe){background:linear-gradient(129deg,#fafcff,#eef5fe 50%,#daeafc)}
+ html[data-stijl] main .stepPaper :is(.compareStory,.makersBand){background:linear-gradient(115deg,#e1edfc,#f6faff);border-top:1px solid #bbd0ea}
+ html[data-stijl] main #hoe .stepName em{background:#d6e8ff;color:#074aae}
+ html[data-stijl] main #hoe .stepName{color:#0a294f}
+ html[data-stijl] main [data-page=over]{background:#f8fbff}
+ html[data-stijl] main .faq details[open]{border-color:#83afe9}
+ html[data-stijl] body.guidePage{background:linear-gradient(162deg,#d6e7fb,#f9fbfe 60%,#ebf3fd)}
+ html[data-stijl] .guidePage main>section .process{box-shadow:0 14px 30px -14px #0f2e54a1}
+ html[data-stijl] .guidePage .story nav a:not(:first-child),html[data-stijl] .guidePage footer a{background:#fff;box-shadow:inset 0 0 0 1px #bcd0ea;color:#0b4a9d}
+ html[data-stijl] .guidePage article>div{border-color:#95b9de}
+ /* Mijn NMU */
+ html[data-stijl] #root .rail{background:linear-gradient(161deg,#122f53,#0b1c34 67%)}
+ html[data-stijl] #root .page{background:linear-gradient(150deg,#edf4fd,#e2ecf8 56%,#f1f6fc)}
+ html[data-stijl] #root .welcome{background:linear-gradient(108deg,#f8fbff 1%,#dfeeff 60%,#bddbff);border:1px solid #a6c4e6}
+ html[data-stijl] #root .welcome:after{
+  background-image:url(identiteit/ab0.svg),var(--blueprint);
+  background-repeat:no-repeat,repeat,repeat;background-size:auto 194%,28px 28px,28px 28px;background-position:92% 43%,center,center;
+  mask-image:linear-gradient(90deg,transparent 42%,#000 73%);opacity:.62
+ }
+ @media(max-width:850px){html[data-stijl] #root .welcome:after{background-image:var(--blueprint);background-size:25px 25px;background-repeat:repeat;opacity:.5}}
+ html[data-stijl] #root .page .inner .stat:first-child{background:linear-gradient(128deg,#125bd2,#083c96);border-color:#064cbb;box-shadow:var(--paper)}
+ html[data-stijl] #root .page .inner .stat:not(:first-child){border-top-color:#85afe3}
+ html[data-stijl] #root .page .inner :is(.stat strong,.money,.line b){font-variant-numeric:tabular-nums}
+ html[data-stijl] #root .card :is(.line,.row.line){border-color:#dbe5f1}
+ html[data-stijl] #root .page .inner .slice .money{color:#073f94}
+ @media(hover:hover){
+  html[data-stijl] main .btn.accent:hover,html[data-stijl] #brief .btn.accent:hover,html[data-stijl] #root .page .btn.primary:hover,html[data-stijl] .guidePage .story nav a:first-child:hover{background:#0347c1;box-shadow:0 6px 16px -5px #0246b180}
+  html[data-stijl] main .bid:not(.active):has(.bidSummary:hover){border-color:#72a4e1}
+  html[data-stijl] .formpage .work .step .drop:hover{background-color:#e3efff}
+  html[data-stijl] .guidePage footer a:hover{background:#deedff}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html[data-stijl] :is(.btn,.bid,.drop,.guidePage nav a,#moreLinks,.guidePage footer a,#showFit,.modes button){transition:background-color .17s,color .17s,border-color .17s,box-shadow .2s,transform .17s}
+  html[data-stijl] #brief .btn svg{transition:transform .18s ease-out}
+  html[data-stijl] #brief .btn:hover svg{transform:translateX(3px)}
+  #proof[open]{animation:presentPart .2s ease-out}
+  @keyframes presentPart{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .showcase #specimen #draftView:not([hidden]){animation:revealPlan .22s ease-out}
+  @keyframes revealPlan{from{opacity:0}to{opacity:1}}
+ }
+ @media(prefers-reduced-motion:reduce){
+  html[data-stijl] :is(.btn,.btn svg,.bid,.drop,#showFit,.modes button,#werk #samples button,#werk #samples button img){transition:none;transform:none}
+ }
+}
+@media screen{
+ html[data-stijl] main .makersBand{background:linear-gradient(115deg,#edf5ff,#f7faff);border-top:1px solid #c7d9ee}
+ html[data-stijl] main .formpage details summary{color:#124883}
+ html[data-stijl] main .bidSummary[aria-expanded=true]{background:#e8f2ff;color:#113e7a}
+ html[data-stijl] :is(main .btn.accent,#root .page .btn.primary):disabled{background:#e1e9f4;color:#516680;border-color:#c3d3e6;box-shadow:none;cursor:not-allowed}
+ @media(min-width:1101px){
+  html[lang=en] .showcase #werk #samples button{grid-template-columns:clamp(34px,3vw,49px) minmax(0,1fr) 12px;gap:6px;letter-spacing:-.025em}
+  html[lang=en][data-stijl] .showcase #werk #rackTitle{font-size:clamp(1rem,1.34vw,1.5rem);margin-inline:0;text-wrap:balance}
+ }
+ @media(min-width:1101px) and (max-width:1399px){
+  html[lang=en] .showcase #werk #samples button{font-size:.9rem;grid-template-columns:32px minmax(0,1fr) 12px;gap:4px;padding-inline:3px}
+  html[lang=en] .showcase #werk{padding-inline:10px}
+ }
+ @media(max-width:800px){
+  .showcase #specimen .circleMark{width:63%}
+  .showcase #specimen .plot{inset:1% 3% 20%}
+  .showcase #specimen .rotor:before{filter:blur(7px)}
+  html[data-stijl] main .bidIntro{padding:12px}
+ }
+ @media(max-width:500px){
+  .showcase #specimen .circleMark{width:56%}
+  .showcase .opening #mainTitle+p{line-height:1.35;max-width:100%;margin-block:10px}
+  .showcase .opening #hint{line-height:1.3}
+  [data-page=home] .bench .stage.showcase{row-gap:10px;padding-block:12px}
+  .showcase #werk #samples button{min-height:51px}
+ }
+}
+@media screen and (max-width:800px){
+ .showcase #draftView img{height:calc(100% - 23px)}
+ .showcase #draftDims{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:90vw;bottom:2px;text-align:center;font-size:.76rem}
+ .showcase #specimen:has(#draftView:not([hidden])) .circleMark{opacity:.42}
+}

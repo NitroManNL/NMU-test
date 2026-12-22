@@ -47,3 +47,8 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - ‘Gebruik dit voorbeeld’ neemt het gekozen onderdeel en aantal mee naar het formulier. ‘Vergelijk offertes’ opent de bijbehorende voorbeeldserie. Ook het rekenvoorbeeld bij ‘Hoe het werkt’ volgt de bewerking.
 - Laat een fabrikant de aanvraag voor 120 flensbussen openen. Mijn NMU werkt met een vaste peildatum, zodat de voorbeelden reproduceerbaar blijven.
 - Controleer bij wijzigingen ook op een echte telefoon de 3D-weergave en het toetsenbord bij invoer van aantallen. De pilot gebruikt fictieve gegevens. Echte verzending, accounts en actuele beschikbaarheid vallen buiten deze versie.
+
+## Vormgeving · versie 17
+- Eén gedeelde stijl in platform.css. Staalblauw voor het werkvlak, wit voor invoervelden en vergelijkingen, marineblauw voor de afsluiting en elektrisch blauw voor de primaire actie.
+- Het technische raster en de schaduw staan los van de 3D-renderer. Mijn NMU gebruikt de bestaande lijntekening van het lagerhuis. Op smalle schermen blijft alleen het raster achter de welkomsttekst staan.
+- Controleer bij wijzigingen rond 1100 px de Nederlandse en Engelse bewerkingsnamen, de compacte weergave op 390 px en de instelling voor minder beweging. Vernieuw bij CSS-wijzigingen de versiesleutel in alle tien HTML-bestanden.
