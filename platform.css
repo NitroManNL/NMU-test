@@ -1470,3 +1470,113 @@ main #offers .bid .fitStatus{font-size:.9rem;color:#154575;font-weight:600;margi
 .guidePage .guidePart{width:100%;height:auto;max-height:300px;object-fit:contain;align-self:center}
 .comparePaper .quickLine{grid-template-columns:auto 1fr}
 #interestLink[hidden]{display:none}
+
+/* NMU 21 • Productieomgeving */
+@font-face{font-family:InterNMU;src:url(identiteit/Inter_400Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:InterNMU;src:url(identiteit/Inter_700Bold.woff) format('woff');font-weight:600 900;font-display:swap}
+@font-face{font-family:NMUmono;src:url(identiteit/mono.woff) format('woff');font-display:swap}
+html[data-stijl=ab] body{--heading:Manrope,InterNMU,sans-serif;--accent:#1259ed;--ink:#0b1729;--line:#dce5ef;--sheet:#f3f6fa;font-family:InterNMU,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+html[data-stijl=ab] body :is(h1,h2,h3,.btn,.top nav a,#brief .accent){font-family:Manrope,InterNMU,sans-serif}
+html[data-stijl=ab] body :is(input,textarea,select,.choiceButton){font-family:InterNMU,Arial,sans-serif}
+html[data-stijl=ab] body :is(.eyebrow,#modelIndex,#measure21,.jobTop strong,.fitFlag,.jobCard>span,.bidBody>.label,.workDate){font-family:NMUmono,monospace;font-weight:400}
+html[data-stijl] body :is(button,a,input,select,textarea):focus-visible{outline:3px solid #3475de;outline-offset:3px}
+html[data-stijl=ab] body header{border-bottom:1px solid #d6e1f0;box-shadow:0 3px 18px #15365f08}
+html[data-stijl=ab] body main :is(.accent.btn,.jobActions .primary){background:#1259ed;color:white;border:1px solid #0b51dc;box-shadow:inset 0 1px #ffffff38,0 3px 8px #003d9b21}
+html[data-stijl=ab] body .showcase #brief{border:1px solid #b2c8e4;box-shadow:0 5px 16px #1039610d,0 1px 3px #162b4812}
+html[data-stijl=ab] body .showcase #brief:focus-within{border-color:#1259ed;box-shadow:0 0 0 4px #1259ed18}
+html[data-stijl=ab] body .showcase #mainTitle{letter-spacing:-.052em;line-height:1.095;color:#0b1729}
+html[data-stijl=ab] body .showcase #mainTitle span{color:#1259ed}
+html[data-stijl=ab] body .showcase #specimen .modelCaption{gap:10px;font-size:clamp(.77rem,1vw,.94rem)}
+#measure21{border-left:1px solid #9db5d3;padding-left:10px;color:#365574;letter-spacing:-.035em;font-size:.91em}
+#specimen:has(#draftView:not([hidden])) #measure21{display:none}
+html[data-stijl=ab] body .showcase #specimen .rotor:before{bottom:-1%;height:26%;background:radial-gradient(ellipse closest-side,#17385e75,#365e8c35 53%,transparent);filter:blur(8px)}
+html[data-stijl=ab] body .showcase #specimen .circleMark{border:1px solid #36578326;box-shadow:0 0 0 14px #eef7ff30,0 0 0 15px #32578212}
+html[data-stijl=ab] .showcase #specimen .plot{background-image:radial-gradient(#4775a531 .7px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(ellipse,#0009 20%,#000 60%,transparent 86%)}
+@media(min-width:1101px){
+ html[data-stijl=ab] body .showcase #werk{background:#ffffff80;border:1px solid #fff;box-shadow:0 12px 32px #263e6410,0 0 0 1px #b5cbe33d;backdrop-filter:blur(12px)}
+ html[data-stijl=ab] body .showcase #werk #samples button{background:#ffffffb8;border-color:#cfdef0}
+ html[data-stijl=ab] body .showcase #werk #samples button[aria-pressed=true]{background:#e8f1ff;border-color:#1259ed;box-shadow:inset 3px 0 #1259ed}
+}
+@media(min-width:801px) and (max-width:1060px){#measure21{display:none}}
+html[data-stijl=ab] body .formpage .panel,html[data-stijl=ab] .page .inner .card,html[data-stijl=ab] body main .bid,html[data-stijl=ab] #practice{border:1px solid #d2dfed;border-radius:16px;background:white;box-shadow:0 2px 3px #0f244805,0 9px 22px #203c6408}
+html[data-stijl=ab] .page .inner .card h2{color:#112643;letter-spacing:-.035em}
+html[data-stijl=ab] body .formpage .panel :is(input,textarea,select):focus{border-color:#1259ed}
+html[data-stijl=ab] body .formpage .drop{border-color:#90b3dd;background:#f4f8ff}
+html[data-stijl=ab] body #buyerPreview.ready{display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid #c8d9ed;box-shadow:0 5px 18px #1235660c;background:white;border-radius:14px}
+html[data-stijl=ab] #buyerPreview .process{height:clamp(82px,13vh,135px);width:100%;min-height:0;aspect-ratio:auto}
+html[data-stijl=ab] #buyerPreview .liveText{padding:15px 19px}
+#buyerPreview .liveText p:empty{display:none}
+.spec21{margin:0;padding:0 19px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:.875rem;line-height:1.45}
+.spec21 :is(dt,dd){margin:0;border-top:1px solid #e0e8f2;padding:7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec21 dt{color:#465f7e}
+.spec21 dd{text-align:right;font-family:NMUmono,monospace;letter-spacing:-.035em;color:#142d4b;padding-left:10px}
+@media(max-width:1010px){
+ html[data-stijl=ab] body #buyerPreview.ready{display:flex;flex-wrap:wrap;align-items:center;padding:10px;gap:8px}
+ html[data-stijl=ab] #buyerPreview .process{width:48px;height:48px;border-radius:7px}
+ html[data-stijl=ab] #buyerPreview .liveText{flex:1;padding:0}
+ #buyerPreview .spec21{width:100%;padding:0;font-size:.8rem}
+ #buyerPreview .spec21 :is(dt,dd){padding-block:4px}
+ #buyerPreview .spec21 :is(dt,dd):nth-child(n+9){display:none}
+}
+html[data-stijl=ab] body main #offers .bid.active{border-color:#1259ed;box-shadow:0 0 0 2px #1259ed20}
+html[data-stijl=ab] body #offers .bidBody .fitStatus{color:#0c487f;font-weight:700}
+html[data-stijl=ab] #offers .bidBody .bidBenefit{color:#184575;background:#ebf3ff}
+html[data-stijl=ab] #workImage .jobCard{background:#fffffff5;border:1px solid #ffffffcf;box-shadow:0 12px 38px #03122540}
+.jobSample{float:right;object-fit:contain;max-width:24%}
+html[data-stijl=ab] body .guidePage :is(.story,nav){color:#173250}
+#practice .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;padding:0;margin:18px 0 22px}
+#practice .journey li{border-top:4px solid #dce5ef;padding:7px 0 0;color:#51647d;font-size:.83rem}
+#practice .journey li.now{border-color:#1259ed;color:#0a4bc4;font-weight:700}
+#practice .journey li.past{border-color:#087f68;color:#066654}
+#practice .jobPart{float:right;width:clamp(56px,12%,105px);margin:0 0 4px 8px;object-fit:contain}
+#practice h2{letter-spacing:-.035em}
+#practice .jobActions{clear:both}
+#practice .jobActions :is(.editJob,.quietAction){background:white;border:1px solid #cad9eb;color:#254561;box-shadow:none}
+#practice .jobTerms{padding:12px 14px;border:1px solid #d8e6fa;background:#f3f8ff;border-radius:9px}
+#practice .jobDelete{display:block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.taskPanel .taskPart{width:100%;max-width:44px;height:36px;object-fit:contain;align-self:center}
+@media(max-width:580px){
+ #practice .journey li{font-size:clamp(.63rem,2.85vw,.8rem);letter-spacing:-.03em}
+ #practice .jobPart{width:52px}
+ .taskPanel .taskPart{display:block}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-stijl=ab] body :is(.btn,.workItem,.bid,.showcase #samples button,.formpage .drop){transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+ #practice .journey li.now,.step:not([hidden]),.bidBody:not([hidden]){animation:nmuReveal .2s ease-out}
+ @keyframes nmuReveal{from{opacity:.55;transform:translateY(3px)}}
+}
+@media(hover:hover){
+ html[data-stijl=ab] body main :is(.btn.accent,.jobActions .primary):hover{background:#094acb;box-shadow:0 5px 13px #1259ed30}
+ html[data-stijl=ab] body .showcase #werk #samples button:hover,.inner .workItem:hover{border-color:#83abe4;background:#edf5ff}
+}
+@media(max-width:740px){.taskPanel .taskPart{grid-row:1/3;align-self:start}}
+@media(min-width:1101px){
+ #specimen .modelCaption:before,#specimen .modelCaption:after{content:'';width:clamp(16px,2.2vw,40px);height:9px;background:linear-gradient(#7997b8,#7997b8) center/100% 1px no-repeat;border-inline-start:1px solid #7997b8;opacity:.76}
+ #specimen .modelCaption:after{transform:rotate(180deg)}
+}
+html[data-stijl=ab] .formpage span.error:not(:empty),html[data-stijl=ab] .formpage .fileerror:not(:empty){display:block;font:400 .875rem/1.45 InterNMU,Arial,sans-serif;border-radius:6px;padding:7px 10px;color:#922139;background:#fff2f4;margin-top:6px}
+html[data-stijl=ab] .formpage [aria-invalid=true]:focus-visible{outline-color:#ab2133}
+html[data-stijl=ab] .page .card .empty:not([hidden]){background:#f5f8fc;border:1px dashed #c7d7e8;border-radius:10px;padding:18px;color:#405976}
+#practice :is(h2,p,small),.page .workItem .workName{overflow-wrap:anywhere}
+#practice .jobTop select{min-width:0}
+#practice:is([data-stage=confirmed],[data-stage=done]) h2{color:#08745f}
+#practice .jobTop strong{font-size:.87rem}
+@media(prefers-reduced-motion:no-preference){
+ .showcase #specimen .rotor>img,.showcase #specimen .rotor>canvas{transition:opacity .2s ease-out}
+ .showcase #specimen[data-model="0"] .rotor{animation:appear0 .21s ease}
+ .showcase #specimen[data-model="1"] .rotor{animation:appear1 .21s ease}
+ .showcase #specimen[data-model="2"] .rotor{animation:appear0 .21s ease}
+ .showcase #specimen[data-model="3"] .rotor{animation:appear1 .21s ease}
+ @keyframes appear0{from{opacity:.68}}@keyframes appear1{from{opacity:.68}}
+}
+html[data-stijl=ab] #workImage .jobCard{background:#071d36ed;color:white;text-shadow:none;border:1px solid #b1d3f347;border-radius:14px;padding:clamp(15px,1.58vw,24px);grid-template-columns:1fr auto;align-items:center;gap:7px 12px;max-width:100%}
+#workImage .jobCard .jobSample{grid-column:2;grid-row:1/4;max-width:none;width:62px;height:53px;padding:6px;background:#eff5fd;border-radius:10px}
+#workImage .jobCard :is(span,strong,small,button){grid-column:1}
+#workImage .jobCard>span{font-size:.76rem}
+#workImage .jobCard #jobOpen{margin:5px 0 0;grid-column:1/-1;color:white;min-height:36px;border:0}
+#workImage .jobCard #jobOpen:hover{text-decoration:underline}
+@media(max-width:1100px){#workImage .jobCard .jobSample{display:none}html[data-stijl=ab] #workImage .jobCard{grid-template-columns:1fr}}
+@media(max-width:374px){
+ html[data-stijl=ab] body .showcase #mainTitle{font-size:clamp(1.7rem,8.5vw,2rem)}
+ #practice .jobTop strong{font-size:.78rem}
+}

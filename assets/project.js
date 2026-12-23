@@ -68,10 +68,24 @@ function render(){
  }else markup+='<p>'+T('Details blijven verborgen tot je de geheimhouding in deze oefening accepteert.','Details are hidden until you accept the simulated NDA.')+'</p>';
  if(!closed)markup+='<small>'+T('Aan zet','Next')+' · '+(states[s][2]?T('Fabrikant','Manufacturer'):T('Inkoper','Buyer'))+'</small>';
  if(maker&&['nda','request','accepted'].includes(s))action+=b('decline',T('Afwijzen','Decline'),'');
- if(!maker&&['nda','request','question','offer'].includes(s))action+=repeat(true);
+ if(!maker&&['nda','request','question','offer'].includes(s))action+=repeat(true).replace('btn primary','btn editJob');
  if(!maker&&['draft','nda','request','question','offer','accepted'].includes(s))action+=b('cancel',T('Annuleren','Cancel'),'');
  markup+='<div class="jobActions">'+action+'</div><small>'+T('Fictief · Alleen in dit tabblad. Geen verzending of betaling. De fabrikant levert en factureert rechtstreeks.','Simulation · This tab only. Nothing sent or charged. The manufacturer delivers and invoices directly.')+'</small>'+b('delete',T('Project wissen','Delete project'),'jobDelete');
+ const stages=[['draft','nda','request','question'],['offer','accepted'],['confirmed','production'],['sent','done']];
+ const position=stages.findIndex(group=>group.includes(s));
+ const labels=T(['Aanvraag','Voorstel','Productie','Levering'],['Request','Proposal','Production','Delivery']);
+ const timeline=position<0?'':'<ol class="journey">'+labels.map((label,i)=>'<li '+(i===position?'aria-current="step"':'')+' class="'+(i<position||s==='done'?'past':i===position?'now':'later')+'">'+label+'</li>').join('')+'</ol>';
  host.innerHTML=markup;
+ host.querySelector('.jobTop').insertAdjacentHTML('afterend',timeline);
+ const heading=host.querySelector('h2');
+ if(!locked&&codes[p.tech]&&Number.isInteger(p.tech)){
+  const img=document.createElement('img');
+  img.src='identiteit/mini'+p.tech+'.webp';img.className='jobPart';img.alt='';
+  heading.before(img);
+ }
+ host.dataset.stage=s;
+ const secondary=host.querySelector('[data-act=cancel],[data-act=decline]');
+ if(secondary)secondary.classList.add('quietAction');
  const select=host.querySelector('select');
  if(select)select.onchange=()=>{const item=list.find(x=>x.id===select.value);if(item&&save([item,...list.filter(x=>x!==item)]))render()};
  host.onclick=e=>{

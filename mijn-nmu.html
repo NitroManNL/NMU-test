@@ -242,7 +242,7 @@ body{background:linear-gradient(115deg,#f8f9fd,#f2f3fb);color:#12152a;min-height
  .railToggle{padding:7px 10px}
 }
 @media(max-width:365px){.rail nav a{gap:5px;font-size:12px}.rail nav a svg{width:14px}}
-.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=6ddbf93a19"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="platform.css?v=f30834fe9a"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=30b76f6d4f"></script></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
+.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=6ddbf93a19"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="platform.css?v=6005465206"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=f5be313818"></script></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
 const $=q=>document.querySelector(q), root=$('#root');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=c=>Number(c/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),date=t=>new Date(t*1000).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
@@ -466,11 +466,13 @@ function taskPanel(requests,full=false){
  const urgent=tasks.filter(x=>x.when&&x.when<=next).length;
  if(!tasks.length&&!full)return '';
  const content=(full?tasks:tasks.slice(0,3)).map(x=>{
+   const part=requests.find(r=>r.id===x.id)?.parts?.[0];
+   const imageIndex=['CNC frezen','CNC draaien','Lasersnijden','Plaatbewerking'].indexOf(part?.tech);
    const due=x.when===S.today?'vandaag':x.when===next?'morgen':dayLabel(x.when);
    const label=x.when?x.kind+' '+due:'Geen einddatum';
    const tone=!x.when||x.when>next?'':x.when<S.today?'past':'soon';
    return '<a class="workItem" href="#'+x.id+'" data-owner="'+(x.own?'buy':'sell')+'" data-soon="'+(tone?'yes':'no')+'">'+
-    '<span class="workIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+(x.own?'M5 4h14v16H5z M9 9h6 M9 13h4':'M4 20V9l6 4V9l5 4V4h5v16z')+'"/></svg></span>'+
+    (imageIndex>=0?'<img class="taskPart" alt="" loading="lazy" src="identiteit/mini'+imageIndex+'.webp">':'<span class="workIcon"  aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+(x.own?'M5 4h14v16H5z M9 9h6 M9 13h4':'M4 20V9l6 4V9l5 4V4h5v16z')+'"/></svg></span>')+
     '<span class="workName"><strong>'+esc(x.title)+'</strong><small>'+esc(x.note)+'</small></span>'+
     '<span class="workDate '+tone+'">'+esc(label)+'</span><span class="workLink">'+esc(x.label)+' <span aria-hidden="true">→</span></span></a>'
  }).join('');

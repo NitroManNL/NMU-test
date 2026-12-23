@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const host={querySelector:()=>null},box=new Map(),storage=new Map();
-const ctx={window:{addEventListener:(k,fn)=>{if(!box.has(k))box.set(k,fn)}},document:{documentElement:{lang:'nl'},addEventListener(){},getElementById:()=>host},URLSearchParams,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},location:{search:'?inkoper',assign(){}},confirm:()=>true};
+const host={dataset:{},querySelector:k=>k==='.jobTop'?{insertAdjacentHTML:(pos,s)=>host.timeline=s}:k==='h2'?{before(){},focus(){}}:null},box=new Map(),storage=new Map();
+const ctx={window:{addEventListener:(k,fn)=>{if(!box.has(k))box.set(k,fn)}},document:{createElement:()=>({}),documentElement:{lang:'nl'},addEventListener(){},getElementById:()=>host},URLSearchParams,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},location:{search:'?inkoper',assign(){}},confirm:()=>true};
 vm.runInNewContext(fs.readFileSync(__dirname+'/../assets/project.js','utf8'),ctx);
 const api=ctx.window.NMUProject;
 const example={tech:3,qty:50,metal:'Rvs',desc:'<test>',to:['K'],nda:true,rev:'A'};
@@ -8,7 +8,7 @@ const click=act=>host.onclick({target:{closest:()=>({dataset:{act}})},stopPropag
 api.create(example);api.create(example);assert.equal(api.all().length,1);
 ctx.location.search='?fabrikant';api.render();
 assert.doesNotMatch(host.innerHTML,/&lt;test|&#60;test/);
-click('agree');assert.match(host.innerHTML,/&#60;test/);
+click('agree');assert.match(host.timeline,/aria-current="step"/);assert.match(host.innerHTML,/&#60;test/);
 assert.equal(api.all()[0].stage,'request');
 const id=api.all()[0].id;
 assert.ok(api.replace(id,{...example,nda:false}));

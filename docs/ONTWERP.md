@@ -93,3 +93,11 @@ Meet per bron afzonderlijk de interesse en de voltooide profielen. Tel per proje
 ### Vrijgave
 
 De registratie, rechten en orderverwerking staan op de aparte ontwikkeltak platform-pilot. Zie platform/V20.md. Test toegang met twee onafhankelijke bedrijven vóór gebruik van echte bestanden. Houd de pilot gratis. Beslis pas na de proef over betaler, grondslag, annulering en vergoeding bij herhaling. Geen automatische incasso.
+
+## Versie 21 • 23 december 2026
+
+- De hoofdpagina houdt één primaire actie. Toon de maatvoering van het actieve voorbeeld bij het 3D-model op brede schermen. Op smallere schermen blijft de tekening beschikbaar. De afmetingen beschrijven het voorbeeld en zijn geen afgeleide maat van de ingevoerde aanvraag.
+- Gebruik Manrope voor koppen, Inter voor de invoer en lopende tekst en NMU Mono voor maatvoering en projectgegevens. De laatste is een lokale websubset van IBM Plex Mono. De lettertypen en licenties staan in identiteit. Laad geen extern lettertypescript.
+- Het technische overzicht bij de aanvraag leest de huidige formulierwaarden. Een lege waarde blijft leeg. Op mobiel staan de vier belangrijkste gegevens bij elkaar. De voorgestelde materiaalnaam volgt de taal van de interface. Vrije gebruikersinvoer wordt niet automatisch vertaald.
+- Mijn NMU groepeert de stappen van een oefenproject in aanvraag, voorstel, productie en levering. De status en de primaire knop tonen de volgende handeling. De miniaturen zijn voorbeelden per bewerking, geen weergave van een upload. De oefenomgeving, gegevensopslag en servergrens van versie 20 blijven gelijk.
+- Controleer bij wijzigingen op een smal en breed scherm de vier voorbeeldonderdelen, wisselen van taal, foutmeldingen, fabrikantenkaart, suggesties, selectie, bevestiging en herhaalserie. Draai daarnaast node tests/pilot.cjs, node tests/models.cjs en node tests/project.cjs.
