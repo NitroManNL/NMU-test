@@ -1432,3 +1432,41 @@ html[data-stijl] body.guidePage header>a:not(.brand):hover{background:#084fc6}
  html[data-stijl=ab] .showcase #werk #samples button{grid-template-columns:29px minmax(0,1fr);gap:4px}
  html[data-stijl=ab] .showcase #werk #samples button::after,html[data-stijl=ab] .showcase #werk #samples button .icon{display:none}
 }
+
+/* Productieroute v20 */
+#proof .fitActions #usePart{color:white;margin:0;justify-content:center}
+#proof .fitActions #proofQuotes{font-size:.92rem;color:#134e9a}
+#proof .fitActions{flex-wrap:wrap;gap:8px}
+#proof .fitActions .link{min-height:44px}
+#proof #checkedProfiles .fitCost{color:#355476;font-size:.95rem}
+#proof .fitQty p{line-height:1.35}
+#methodHint,#revNote,#useSuggestion,#turnProfile{display:block;color:#154e98;font-size:.93rem;margin:10px 0 0}
+#useSuggestion{padding:9px 12px;background:#edf5ff;border:1px solid #b9d1f6;border-radius:8px;text-align:left}
+#useSuggestion:hover{background:#dcecff}
+#projectInfo{color:#134676;padding:10px;background:#edf5ff;border-radius:8px}
+main #offers .bid .fitStatus{font-size:.9rem;color:#154575;font-weight:600;margin:8px 0}
+#offers .bid .bidBody>strong{font-size:1.4rem}
+#practice{border:1px solid #b5cce7;background:white;box-shadow:var(--paper);border-radius:15px;padding:clamp(15px,2vw,26px);margin-bottom:20px;overflow-wrap:anywhere}
+#practice .jobTop,#practice .jobActions,#practice .jobFields{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#practice .jobTop{color:#174c95;font-size:.93rem}
+#practice h2{margin:12px 0;font:700 1.4rem/1.2 Manrope,sans-serif}
+#practice :is(p,small){display:block;color:#355170;margin:6px 0;max-width:80ch}
+#practice :is(select,label){width:auto;max-width:100%}
+#practice .jobActions{justify-content:flex-start;margin:12px 0}
+#practice .jobFields,#practice .jobActions>label{flex-basis:100%}
+#practice .jobFields label{flex:1 1 198px}
+#practice .jobTerms{font-weight:bold;color:#114790}
+#practice .jobDelete{border:none;background:none;box-shadow:none;padding:6px 0;font-size:.85rem;color:#445b78}
+#practice .jobActions input{display:block;width:100%;margin-top:5px}
+#practice .btn{min-height:42px}
+@media(max-width:580px){
+ #proof .fitActions{flex-direction:column;align-items:stretch}
+ #proof .fitActions .link{justify-content:center}
+ #usePart{order:-1}
+ #practice .jobActions .btn{width:100%;justify-content:center}
+ .toolbar .sort{width:100%;margin:0}
+ .toolbar{gap:9px}
+}
+.guidePage .guidePart{width:100%;height:auto;max-height:300px;object-fit:contain;align-self:center}
+.comparePaper .quickLine{grid-template-columns:auto 1fr}
+#interestLink[hidden]{display:none}

@@ -28,7 +28,7 @@ for(const request of data[0].requests) {
 assert(!main.match(/<nav id="menu"[^]*?<\/nav>/)[0].includes('href="#flex"'));
 assert(!/prijscheck/i.test(main+dashboard));
 assert.equal((main.split('<form id="quote"')[1].split('</form>')[0].match(/class="step"/g)||[]).length,2);
-assert(main.includes('Kan jouw maakwerk voordeliger?'));
+assert(main.includes('Dezelfde serie opnieuw nodig?'));
 // The same version of the stylesheet and translator must reach every entry point.
 const hash = require('node:crypto').createHash;
 for (const asset of ['platform.css','assets/language.js']) {

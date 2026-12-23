@@ -1,9 +1,9 @@
 # NMU – uitgangspunten voor product en website
 
-Bijgewerkt op 22 december 2026. De openbare versie is een gratis oefenomgeving. Gebruik alleen fictieve gegevens.
+Bijgewerkt op 23 december 2026. De openbare versie is een gratis oefenomgeving. Gebruik alleen fictieve gegevens.
 
 ## De kern
-De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrijving of een tekening beginnen, passende fabrikanten vinden, offertes vergelijken en een keuze maken. Een fabrikant beschrijft wat hij in Nederland maakt, bepaalt waarop hij offreert en plant het werk zelf in.
+De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrijving of een tekening beginnen, passende fabrikanten uitnodigen en één opdracht volgen tot de levering. Een fabrikant beschrijft wat hij in Nederland maakt, bepaalt waarop hij offreert en plant het werk zelf in.
 
 ## Toets voor elke wijziging
 
@@ -21,7 +21,7 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - Een leverancier vergelijken is een reden om de gewone aanvraag te starten. Geen aparte prijsfunctie, prijsveld voor de huidige leverancier of extra menu.
 - NMU Flex is een leveringskeuze. De uitleg en de bestaande directe links blijven beschikbaar.
 - Mijn NMU gebruikt openbare voorbeeldrecords. Herhalen gebruikt uitsluitend de identificatie van een fictief onderdeel. Een echte order moet opnieuw worden bevestigd. Een eerdere prijs geldt nooit automatisch.
-- Voorbeeldberichten blijven alleen in het huidige scherm. Aanvraag en profiel zijn te downloaden als tekst. Bijlagen blijven op het apparaat.
+- De vaste voorbeelden staan los van een eigen oefenproject. Berichten in dat project blijven in het tabblad. Aanvraag en profiel zijn te downloaden als tekst. Bijlagen blijven op het apparaat.
 - De rekenhulp voor fabrikanten toont een mogelijke vergoeding op het totaal na korting, exclusief btw. De getoonde bedragen zijn fictief. Een echte tariefkeuze en incasso zijn niet actief.
 - Zie `assets/flow.js` en voer `node tests/pilot.cjs` uit bij wijzigingen. GitHub Pages gebruikt de bestanden in de hoofdmap van main. Houd de ingesloten voorbeeldonderdelen in index.html gelijk aan de gegevens in mijn-nmu.html. Verouderde generators mogen de openbare bestanden niet overschrijven.
 
@@ -63,3 +63,33 @@ De Nederlandse maakindustrie binnen handbereik. Een inkoper kan met een omschrij
 - De keuzeknoppen gebruiken mini0.webp tot en met mini3.webp (224 pixels breed, samen 28.222 bytes). De originele voorbeelden (samen 496.514 bytes) en tekeningen worden pas geladen wanneer ze in beeld komen. Controleer bij nieuwe voorbeelden ook de miniaturen en beide modelweergaven.
 - Behoud de volledige materiaalaanduiding in de voorbeelden, de offertevergelijking en het aanvraagformulier. De selectie uit de gidsen wordt verwerkt zodra het document klaar is.
 - Voer vanuit de hoofdmap zowel `node tests/pilot.cjs` als `node tests/models.cjs` uit. De tweede test gebruikt een gesimuleerde grafische context voor de laadvolgorde, snelle modelwissels, herladen na een fout en de terugval zonder WebGL. Test de grafische weergave en aanraakbediening ook op een echt toestel.
+
+## Versie 20 • 23 december 2026
+
+De kern is een productieopdracht met één projectnummer. Laat eerst zien waarom een fabrikant past. Prijs is één van de gegevens bij het voorstel. De fabrikant beoordeelt de maakbaarheid, levert en factureert zelf. Geen belofte van een directe offerte, beschikbare machine of vaste leverdatum.
+
+### Demonstratie zonder persoonsgegevens
+
+1. Typ ‘50 rvs-beugels’ op de homepage. Start de aanvraag en neem het voorstel over. Eenvoudige herkenningsregels suggereren aantal, bewerking en materiaal. Controleer de specificaties. Een tekening is optioneel.
+2. Bekijk de machinegrenzen en kies een ontvanger. Geen passend profiel? Verander de specificaties of bewaar een concept. Bij meerdere ontvangers speelt de eerste de reactie in de oefening.
+3. Volg het project in Mijn NMU. Wissel van rol, accepteer zo nodig de gesimuleerde geheimhouding en stel een vraag. Geef als inkoper antwoord. Een gewijzigde revisie maakt een eerder voorstel ongeldig.
+4. Doe als fabrikant een voorstel met bedrag en datum. Kies als inkoper het voorstel. Laat de fabrikant apart bevestigen. Test ook afwijzen en intrekken vóór bevestiging.
+5. Start productie, meld verzending en bevestig als inkoper de ontvangst. Maak een herhaalserie met een nieuw aantal en een nieuwe datum. Verwijder daarna het oefenproject.
+
+De oefening gebruikt sessionStorage voor maximaal twaalf projecten. Er worden geen bijlagen in het project opgeslagen. Het wisselen van rol is een simulatie op hetzelfde apparaat. De bestaande bibliotheek en historie bevatten losse fictieve voorbeelden.
+
+### De eerste tien gebruikstests
+
+Vraag vijf inkopers zonder hulp de 50 beugels aan te vragen. Vraag vijf fabrikanten of zij de 120 flensbussen zouden aannemen en op basis waarvan. Noteer zonder namen het eerste struikelpunt, de tijd tot de juiste actie en of men weet wie aan zet is. Streef per groep naar minstens vier van de vijf zonder uitleg. Stuur bij als iemand de simulatie aanziet voor een echte bestelling.
+
+### Werving na activering van de registratie
+
+- Inkopers via LinkedIn — “Je vaste leverancier zit vol. Laat dezelfde serie opnieuw beoordelen met de juiste revisie en een nieuwe leverdatum.” Link naar [Kleine series](../kleine-series.html).
+- Fabrikanten — “Volgende week ruimte op de draaibank? Bekijk of 120 flensbussen passen bij je machine en planning.” Link naar [Opdrachtgevers vinden](../opdrachtgevers-vinden.html).
+- Zoekverkeer — begin met “rvs beugels laten kanten” en [Plaatbewerking](../plaatbewerking.html). Test vervolgens “aluminium lagerhuis frezen”, “messing flensbus draaien” en “rvs plaat lasersnijden” op de eigen techniekpagina's. Publiceer alleen aantoonbare praktijkresultaten met toestemming.
+
+Meet per bron afzonderlijk de interesse en de voltooide profielen. Tel per project één gekwalificeerde aanvraag met een passende ontvanger, daarna een ontvangen voorstel en pas na twee akkoorden een order. Rapporteer intrekkingen en herhaalorders apart. Sluit oefenverkeer en fictieve scores uit. Deze site stuurt geen meetgegevens door.
+
+### Vrijgave
+
+De registratie, rechten en orderverwerking staan op de aparte ontwikkeltak platform-pilot. Zie platform/V20.md. Test toegang met twee onafhankelijke bedrijven vóór gebruik van echte bestanden. Houd de pilot gratis. Beslis pas na de proef over betaler, grondslag, annulering en vergoeding bij herhaling. Geen automatische incasso.
