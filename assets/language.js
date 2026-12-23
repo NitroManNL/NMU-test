@@ -1,6 +1,27 @@
 (()=>{
 'use strict';
 const strings={
+"NMU brengt Nederlandse maakbedrijven en opdrachtgevers samen. Ontdek het platform of bereid je als fabrikant voor op de gratis pilot.":"NMU connects Dutch manufacturers and buyers. Explore the platform or prepare your business for the free pilot.",
+"Platform ontdekken":"Explore the platform",
+"Demo-omgeving":"Demo environment",
+"Interesse als opdrachtgever":"Interested as a buyer",
+"Demo starten":"Start demo",
+"Start demo":"Start demo",
+"Demo starten →":"Start demo \u2192",
+"Demo met NMU Flex":"NMU Flex demo",
+"Demoprofiel maken":"Create a demo profile",
+"Terug naar de startpagina":"Back to the homepage",
+"Gratis en vrijblijvend. Aanmelden kan nog niet.":"Free and without obligation. Registration is not open yet.",
+"Demo · Gebruik fictieve gegevens. Er wordt niets verstuurd.":"Demo \u00b7 Use sample data. Nothing will be sent.",
+"Demo · Je kunt nog geen echte aanvragen plaatsen.":"Demo \u00b7 Real requests are not open yet.",
+"Demo · Alleen fictieve gegevens":"Demo \u00b7 Sample data only",
+"Aansluiten als fabrikant →":"Join as a manufacturer \u2192",
+"Aanmelden voorbereiden":"Prepare registration",
+"Demo bekijken":"View demo",
+"Zorg dat jouw bedrijf klaarstaat voor de eerste opdrachten. Kies welke aanvragen bij je machines passen en bepaal zelf waarop je straks reageert.":"Get ready for the first jobs. Choose requests that suit your machines and decide which ones to respond to.",
+"NMU | Pilot voor Nederlandse maakbedrijven":"NMU | Pilot for Dutch manufacturers",
+"Ontdek hoe NMU Nederlandse maakbedrijven en opdrachtgevers samenbrengt. Bekijk de demo voor CNC-frezen, CNC-draaien, lasersnijden en plaatbewerking.":"Discover how NMU connects Dutch manufacturers and buyers. Explore CNC milling, CNC turning, laser cutting and sheet metal work in the demo.",
+
 "Voorbeeldonderdeel":"Sample part",
 "Voorbeeldmaten in mm. Je aanvraag blijft ongewijzigd.":"Sample dimensions in mm. Your request stays unchanged.",
 "Onderdeel vergroten":"Enlarge part",

@@ -115,3 +115,20 @@ De registratie, rechten en orderverwerking staan op de aparte ontwikkeltak platf
 ### Grenzen
 
 Er is geen serververbinding toegevoegd. De pilot verstuurt geen aanvragen, gegevens of bestanden en sluit geen overeenkomsten. Rollen in hetzelfde tabblad zijn een demonstratie van de workflow. Gebruik alleen fictieve gegevens. Echte accounts, toegangscontrole, registratie van pilotinteresse en orderverwerking vereisen de afzonderlijke serveromgeving en de controles uit versie 20.
+
+## Versie 23 • werving vóór aanvragen
+
+De openbare website is een demo. De primaire route is [Aansluiten als fabrikant](https://nitromannl.github.io/NMU-test/?v=23#deelnemen). Deelnemers kunnen een hoofdbewerking en beschikbaarheid kiezen en een demoprofiel uitwerken. De route [Interesse als opdrachtgever](https://nitromannl.github.io/NMU-test/?v=23#interesse) leidt naar een oefenaanvraag. [Platform ontdekken](https://nitromannl.github.io/NMU-test/?v=23#demo) opent de interactieve ervaring uit versie 22.
+
+### Controle voor een demonstratie
+
+1. Kies als fabrikant CNC-draaien en Nu ruimte. Bewaar het oefenprofiel en controleer de voorselectie.
+2. Kies als inkoper Lasersnijden en simuleer interesse. Bekijk een voorbeeld in de demo.
+3. Bezoek in hetzelfde tabblad [het beheervoorbeeld](https://nitromannl.github.io/NMU-test/mijn-nmu.html?beheer#beheer). Controleer de bovenste tabel. Ze bevat maximaal één lokale keuze per rol. Een nieuwe keuze vervangt de vorige. De overige cijfers zijn losse fictieve oefendata.
+4. Via de oorspronkelijke aanmeldknoppen kun je een keuze wissen. Er vindt geen verzending plaats. Sluit het tabblad na de demonstratie.
+
+### Vrijgave
+
+Alle vier de bewerkingen zijn gesloten voor echte aanvragen. De demo kan geen registraties of bestellingen accepteren. Een lokaal profiel geldt nooit als lead. Het eigen beheer met echte gegevens en vrijgave per bewerking staat in de apart bewaarde serverwijzigingen. Publiceer nooit persoonsgegevens of geheime instellingen via GitHub Pages.
+
+Configureer de afzonderlijke registratie pas na verificatie van de beveiligde dienst. De schakelaar voor die registratie staat in assets/pilot.js. Werk de scriptversie op beide HTML-pagina's en de test voor gesloten registratie dan mee bij. Voor echte inkoopaanvragen is een afzonderlijke vrijgave op de server nodig. De richtlijn van twintig bedrijven is een zakelijk doel. Drie actieve, geverifieerde fabrikanten per vrijgegeven bewerking en toelating van de inkoper zijn technische voorwaarden.

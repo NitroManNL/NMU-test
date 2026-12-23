@@ -133,28 +133,3 @@ window.NMUProject={create,all,render,replace(id,fields){
 document.addEventListener('nmu:language',render);
 window.addEventListener('pageshow',render);
 })();
-// Set only after the standalone registration service has been verified.
-document.addEventListener('DOMContentLoaded',()=>{
- const endpoint='';
- const link=document.querySelector('#interestLink');
- if(!link||!endpoint.startsWith('https://'))return;
- const update=()=>{
-  const url=new URL(endpoint);
-  const route=location.hash;
-  const query=new URLSearchParams(location.search);
-  const tech=query.get('bewerking');
-  const source=['frezen','draaien','laser','plaat','series'][tech]||'pilot';
-  const maker=['#aansluiten','#fabrikanten','#flex'].includes(route);
-  url.searchParams.set('role',maker?'maker':'buyer');
-  if(/^[0-3]$/.test(tech))url.searchParams.set('method',['cnc-milling','cnc-turning','laser','sheet'][tech]);
-  url.searchParams.set('source',query.get('source')==='linkedin'?'linkedin':maker?'makers':source);
-  url.searchParams.set('lang',document.documentElement.lang==='en'?'en':'nl');
-  link.href=url.href;
-  link.hidden=false;
- };
- const options=[...document.querySelectorAll('#hint,#join .actions')].map(parent=>{
-  const copy=link.cloneNode(true);copy.removeAttribute('id');copy.className='link';parent.append(' · ',copy);return copy;
- });
- const sync=()=>{update();for(const copy of options){copy.href=link.href;copy.hidden=false;copy.textContent=document.documentElement.lang==='en'?'Register interest':'Interesse registreren'}};
- sync();document.addEventListener('nmu:language',sync);window.addEventListener('hashchange',sync);
-});
