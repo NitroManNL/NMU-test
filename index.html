@@ -596,7 +596,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </style>
 <link rel="stylesheet" href="assets/nmu.css?v=badaa0224a">
 <script defer src="assets/viewer.js?v=5df75f86c4"></script>
-<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=6ddbf93a19"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js?v=05efd3bce3"></script><link rel="stylesheet" href="platform.css?v=6005465206"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=f5be313818"></script></head>
+<link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4fd2249dd2"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><script defer src="assets/turn.js?v=fdf4fe2ef0"></script><link rel="stylesheet" href="platform.css?v=a569da2c5e"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=06df2502a4"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-3v4h5v9ZM17 12l1-9h2l1 9M7 16h1m4 0h1m4 0h.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4m10-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 17v4h18v-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol></defs></svg>
 <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -623,7 +623,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <input id="briefText" type="text" aria-label="Wat wil je laten maken?" placeholder="Bijv. 50 beugels van rvs" aria-describedby="hint">
 <button class="btn accent" type="submit">Aanvraag starten<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 </form>
-<button type="button" id="chosenTech" hidden><span></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg><span class="sr">Verwijder</span></button>
+<button type="button" id="briefSuggestion" hidden translate="no"></button><button type="button" id="chosenTech" hidden><span></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg><span class="sr">Verwijder</span></button>
 <small id="hint"><a href="#pilot">Gratis pilot</a> · Gebruik fictieve gegevens. Er wordt niets verstuurd.</small>
 </div>
 <div class="displayPart" id="specimen">
@@ -634,12 +634,18 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <img src="assets/lager.webp" width="1392" height="960" alt="Gefreesd aluminium lagerhuis met montagegaten" fetchpriority="high">
 <canvas id="sample3d" tabindex="-1" aria-hidden="true" role="img" aria-label="Sleep of gebruik de pijltjestoetsen om het onderdeel te draaien."></canvas>
 </div>
-<button type="button" id="turnControl" aria-label="Draaien pauzeren" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M6.5 5h4v14h-4zM14 5h4v14h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg></button>
+<button id="inspectOpen" aria-label="Onderdeel vergroten" title="Onderdeel vergroten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><button type="button" id="turnControl" aria-label="Draaien pauzeren" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M6.5 5h4v14h-4zM14 5h4v14h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg></button>
 </div>
 <section id="werk" tabindex="-1" aria-labelledby="rackTitle">
 <h2 id="rackTitle">Kies je bewerking</h2>
 <div id="samples" role="group" aria-labelledby="rackTitle"><button type="button" data-item="0" aria-pressed="false" aria-controls="specimen"><img src="identiteit/mini0.webp" width="56" height="45" alt=""><span>CNC-frezen</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></button><button type="button" data-item="1" aria-pressed="false" aria-controls="specimen"><img src="identiteit/mini1.webp" width="56" height="45" alt=""><span>CNC-draaien</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></button><button type="button" data-item="2" aria-pressed="false" aria-controls="specimen"><img src="identiteit/mini2.webp" width="56" height="45" alt=""><span>Lasersnijden</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></button><button type="button" data-item="3" aria-pressed="false" aria-controls="specimen"><img src="identiteit/mini3.webp" width="56" height="45" alt=""><span>Plaatbewerking</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></button></div><button type="button" id="showFit" aria-haspopup="dialog" aria-controls="proof">Wie kan dit maken?<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </section></div></div>
+<dialog id="inspect22" aria-labelledby="inspectTitle">
+<div class="inspectBar"><div><small>Voorbeeldonderdeel</small><h2 id="inspectTitle"></h2><small id="finish22"></small></div><button id="inspectClose" aria-label="Sluiten" autofocus>×</button></div>
+<div id="inspectStage"><div hidden id="dimensionView"><img alt=""><strong id="activeDimension"></strong></div></div>
+<div id="controls22"><button id="inspect3d">3D</button><button id="zoomLess" aria-label="Uitzoomen">−</button><output id="zoomValue"></output><button id="zoomMore" aria-label="Inzoomen">+</button><button id="resetView22">Herstellen</button></div>
+<div id="measurements" translate="no"></div><small>Voorbeeldmaten in mm. Je aanvraag blijft ongewijzigd.</small>
+</dialog>
 <dialog id="proof" aria-labelledby="fitTitle">
  <div class="fitHeader">
   <div><small class="fitFlag">Fictief voorbeeld</small><h2 id="fitTitle">Wie kan dit maken?</h2></div>
@@ -779,7 +785,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <div><dt>Prijs na korting</dt><dd id="finalPrice"></dd></div></dl></div>
 <button class="btn accent" id="saveFlex"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> <!--pilot:save-->Voorbeeld bewaren<!--/pilot--></button>
 <small class="localNotice"><!--pilot:capacity-->Alleen in dit tabblad. Er worden geen uren gepubliceerd of geboekt.<!--/pilot--></small>
-<div class="error" id="flexError" role="alert"></div><div id="flexNotice" role="status"></div><div id="flexOffers" aria-live="polite"></div>
+<div class="error" id="flexError" role="alert"></div><div id="flexNotice" role="status"></div><details class="notes22" id="plan22"><summary>Eigen capaciteitsplanning</summary><small>Alleen zichtbaar in deze oefening. Kies een vrij vak om uren in te plannen.</small><div id="calendar22" translate="no"></div></details><div id="flexOffers" aria-live="polite"></div>
 </div></div></div>
 </section>
 <section data-page="mijn-nmu" hidden><div class="wrap space"><div class="row heading"><h1>Voorbeeldoffertes</h1><a class="btn accent small" id="bidQuote" href="#offerte">Aanvraag starten </a></div>
@@ -816,7 +822,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 <label>Soort opdracht<select id="orderType" name="Soort opdracht"><option>Eenmalig</option><option>Terugkerend</option><option>Nog te bepalen</option></select></label>
 <label>Leverplaats<input name="Leverplaats" maxlength="80"></label><label>Extra specificaties<textarea name="Extra specificaties" rows="2" placeholder="Bijv. herhaalfrequentie, ruwheid of afwerking"></textarea></label></details>
 </div>
-<div class="step" hidden data-title="Selectie"><h2>Selectie voor je aanvraag</h2><p>Kies wie je wilt uitnodigen. Je kunt ook eerst je concept bewaren. De fabrikant moet de leverdatum nog bevestigen.</p><div id="shortlist"></div><button type="button" id="adjustRequest" class="link" hidden>Specificaties aanpassen</button>
+<div class="step" hidden data-title="Selectie"><h2>Selectie voor je aanvraag</h2><p>Kies wie je wilt uitnodigen. Je kunt ook eerst je concept bewaren. De fabrikant moet de leverdatum nog bevestigen.</p><div id="shortlist"></div><details class="notes22"><summary>Gegevens en afspraken</summary><p>Deze profielen zijn fictief. De selectie controleert technische gegevens, geen bedrijfsidentiteit of beschikbaarheid. Alleen jouw gekozen voorbeelden komen in het project. Een NDA is hier een simulatie.</p></details><button type="button" id="adjustRequest" class="link" hidden>Specificaties aanpassen</button>
 <label class="tick"><input type="checkbox" name="Geheimhouding" value="Eerst om een NDA vragen"><span>Ik wil eerst om een geheimhoudingsverklaring (NDA) vragen.</span></label>
 <div class="pilotNote" id="permission" aria-live="polite"></div><details class="matchHelp"><summary>Hoe kiest NMU de fabrikanten?</summary><p>NMU vergelijkt de bewerking en het aantal met het machinepark en de capaciteit. Materiaal en afmetingen tellen mee als je ze invult. De fabrikant beoordeelt de toleranties en levertijd.</p></details></div>
 </form>
@@ -888,6 +894,7 @@ input[aria-invalid=true]:not([type=checkbox]),textarea[aria-invalid=true]{backgr
 </div>
 </section>
 </section>
+<dialog id="ask22" aria-labelledby="askTitle"><form method="dialog"><h2 id="askTitle">Vraag over voorstel</h2><p id="quote22"></p><label>Technische vraag voor de fabrikant<textarea required maxlength="200" rows="3"></textarea></label><small>Voer uitsluitend fictieve gegevens in. Er wordt geen bericht verzonden.</small><button class="btn accent" value="save">Vraag vastleggen in Mijn NMU</button><button formnovalidate value="close">Sluiten</button></form></dialog>
 </main>
 <footer><div class="wrap">
 <div class="homeBase" hidden><span>© 2026 Nederlandse Maak Unie</span>
@@ -1094,6 +1101,10 @@ precise.onkeydown=e=>{
 };
 const proof=$('#proof');
 $('#showFit').onclick=()=>{
+ if($('#briefText').value.trim()){
+  $('#brief').requestSubmit();
+  return;
+ }
  previewFit();
  proof.showModal();
  proof.scrollTop=0;
@@ -1162,6 +1173,7 @@ function showPart(i){
  $('#modelLabel').textContent=examples[i][0];
  $('#measure21').textContent=(i===1?'Ø ':'')+examples[i][2].join(' × ')+' mm';
  $('#specimen').dataset.model=i;
+ $('#sample3d').dataset.finish=0;document.dispatchEvent(new Event('nmu:finish'));
 
  parts.forEach((p,k)=>p.hidden=k!==slide);
  $('#viewModel').dataset.index=slide;
@@ -1353,6 +1365,7 @@ $('#moreLinks').onclick=()=>{
 };
 function route(focus=true){
  if($('#proof').open)$('#proof').close();
+ if($('#ask22').open)$('#ask22').close();
  closeChoice();syncChoices();
  if(location.hash==='#slots')history.replaceState(null,'','#flex');
  const hash=location.hash.slice(1),name=hash==='flex-fabrikant'?'flex':hash==='klanten'?'opdrachtgevers':hash==='makers'?'fabrikanten':hash,key=Object.hasOwn(titles,name)?name:'home';
@@ -1514,7 +1527,7 @@ function transferBrief(){
  if(field.value.trim()&&field.value.trim()!==text&&!confirm(localise('De omschrijving in je aanvraag vervangen?')))return false;
  field.value=text;
  field.dispatchEvent(new Event('input',{bubbles:true}));
- input.value='';
+ input.value='';preview22();
  return true;
 }
 $('#brief').onsubmit=e=>{
@@ -1705,6 +1718,7 @@ options($('#flexWeek'),Array.from({length:8},(_,i)=>'Vanaf '+firstDay(i+1)+' '+w
 // De kalender gebruikt dezelfde index als de planning van de besloten pilot.
 const weekSelect=$('#flexWeek');
 function drawWeeks(){
+ if(previewsReady)calendar22();
  $('#weekLabel').textContent=weekSelect.value;
  $$('#weekGrid button').forEach((b,i)=>b.setAttribute('aria-pressed',String(weekSelect.selectedIndex===i)));
 }
@@ -1716,16 +1730,26 @@ Array.from(weekSelect.options).forEach((option,i)=>{
 });
 weekSelect.onchange=drawWeeks;drawWeeks();
 let stored=[],seq=0;
+ const planKey='nmu:flex:'+monday.getTime();
+ try{
+  const plans=JSON.parse(sessionStorage.getItem(planKey)||'[]');
+  for(const s of plans){
+   if(!Number.isInteger(s.week)||s.week<0||s.week>7||!techs.includes(s.name)||![s.hours,s.pieces,s.discount,s.until].every(Number.isFinite))continue;
+   stored.push({...s,id:++seq,period:weekSelect.options[s.week].value,end:week(s.week+2).getTime()});
+  }
+ }catch{}
+ 
 function refreshFlex(){
- const now=Date.now();stored=stored.filter(s=>now<s.end);
- $('#flexOffers').innerHTML=stored.map(s=>`<div class="saved"><b>${displayTech(s.name)} · ${s.period}</b><small>${s.hours} uur · max. ${s.pieces} stuks · ${s.discount}% korting op de order</small><span>${s.until>now?'Voorbeeld · In optie tot '+new Date(s.until).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Voorbeeld · Beschikbaar'}</span><div class="row"><button class="link" data-hold="${s.id}">${s.until>now?'Optie vrijgeven':'15 min. reserveren'}</button><button class="reset" data-end="${s.id}">Voorbeeld verwijderen</button></div></div>`).join('');
+ const now=Date.now();stored=stored.filter(s=>now<s.end);calendar22();
+ try{sessionStorage.setItem(planKey,JSON.stringify(stored))}catch{}
+ $('#flexOffers').innerHTML=stored.map(s=>`<div class="saved" id="slot22-${s.id}"><b>${displayTech(s.name)} · ${s.period}</b><small>${s.hours} uur · max. ${s.pieces} stuks · ${s.discount}% korting op de order</small><span>${s.until>now?'Voorbeeld · In optie tot '+new Date(s.until).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Voorbeeld · Beschikbaar'}</span><div class="row"><button class="link" data-hold="${s.id}">${s.until>now?'Optie vrijgeven':'15 min. reserveren'}</button><button class="reset" data-end="${s.id}">Voorbeeld verwijderen</button></div></div>`).join('');
 }
 $('#saveFlex').onclick=()=>{
  const err=$('#flexError');err.textContent='';$('#flexNotice').textContent='';
  for(const input of [$('#hours'),$('#pieces')])if(!input.validity.valid){err.textContent='Vul een heel getal in van 1 t/m '+input.max+'.';input.focus();return}
  const name=techs[flexIndex],period=$('#flexWeek').value;
  if(stored.some(s=>s.period===period&&s.name===name)){err.textContent='Je hebt voor deze bewerking en week al een voorbeeld. Verwijder het om een nieuw voorbeeld te bewaren.';return}
- stored.unshift({name,period,id:++seq,end:week($('#flexWeek').selectedIndex+2).getTime(),hours:+$('#hours').value,pieces:+$('#pieces').value,discount:+$('#discount').value,until:0});refreshFlex();$('#flexNotice').textContent='Voorbeeld bewaard in dit tabblad.';$('.saved').scrollIntoView({block:'nearest'})
+ stored.unshift({name,period,week:weekSelect.selectedIndex,id:++seq,end:week($('#flexWeek').selectedIndex+2).getTime(),hours:+$('#hours').value,pieces:+$('#pieces').value,discount:+$('#discount').value,until:0});$('#plan22').open=true;refreshFlex();$('#flexNotice').textContent='Voorbeeld bewaard in dit tabblad.';$('.saved').scrollIntoView({block:'nearest'})
 };
 $('#flexOffers').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -1840,6 +1864,7 @@ function shortlist(){
  const why=['techniek','aantal'];if(materialType)why.push('materiaal');if(hasDims)why.push(flat&&dims.length===3?'plaatmaat en dikte':'afmetingen');
  const feedback=!tech?'Kies in de vorige stap een techniek om voorstellen te zien.':tech>4?'Voor deze techniek zijn er nog geen voorbeeldprofielen. Je kunt wel een concept maken.':!found.length?reason+' Je kunt doorgaan zonder ontvangers.':'NMU vergelijkt '+why.slice(0,-1).join(', ')+' en '+why.at(-1)+'. De fabrikant beoordeelt of de opdracht en leverdatum haalbaar zijn.';
  $('#shortlist').innerHTML='<small>'+feedback+(notice?' '+notice:'')+'</small>'+found.map(m=>`<label class="tick"><input type="checkbox" name="Geselecteerde fabrikanten" value="Fabrikant ${m.id}" data-recipient="${m.id}" ${allowed.has(m.id)?'checked':''}><span><b>Fabrikant ${m.id} · ${m.tech}</b><small>${m.range} · tot ${m.max.toLocaleString('nl-NL')} stuks${m.iso?' · ISO 9001':''}</small></span></label>`).join('');
+ if(found.length)$('#shortlist').prepend(fit22({found,materialType,hasDims,dims,flat}));
  permission()
 }
 function permission(){
@@ -1935,11 +1960,23 @@ function offers(){
  const m=makers.find(m=>m.id===o.id);
  const fit=o.weeks<=target?'Binnen termijn':'Latere levering';
  const capability=index===0?['Frezen',m.axes+'-assig']:index===1?['Max. diameter',m.size[0]+' mm']:['Max. plaatdikte',m.size[2]+' mm'];
- return `<article class="bid ${selected===o.id?'active':''}"><button type="button" class="bidSummary" data-detail="${o.id}" aria-expanded="${expanded===o.id}" aria-controls="detail-${o.id}"><span><b>${o.mode}</b><small>Fabrikant ${o.id}</small></span><span>${o.weeks} weken<small>${fit}</small></span><b>${money(o.price*qty)}</b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="bidBody" id="detail-${o.id}"><div class="row"><span class="label">${o.mode}</span>${heart(o.id)}</div><h3>Fabrikant ${o.id}</h3><p class="fitStatus">${fit} · ${o.weeks} weken</p><strong>${money(o.price*qty)}</strong><small>${money(o.price)} per stuk</small><span class="bidBenefit">${capability.join(" · ")}</span><dl class="spec">${[['Levering',o.weeks+' weken'],['Op tijd',o.ontime+'%'],['Beoordeling',o.score.toFixed(1).replace('.',',')+' / 5'],capability,['ISO 9001',m.iso?'Ja':'Onbekend'],['Transport','Inclusief']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="btn small ${selected===o.id?'accent':'outline'}" data-bid="${o.id}" aria-pressed="${selected===o.id}">${selected===o.id?'Gekozen':'Kies offerte'} ${o.id}</button></div></article>`
+ return `<article class="bid ${selected===o.id?'active':''}"><button type="button" class="bidSummary" data-detail="${o.id}" aria-expanded="${expanded===o.id}" aria-controls="detail-${o.id}"><span><b>${o.mode}</b><small>Fabrikant ${o.id}</small></span><span>${o.weeks} weken<small>${fit}</small></span><b>${money(o.price*qty)}</b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="bidBody" id="detail-${o.id}"><div class="row"><span class="label">${o.mode}</span>${heart(o.id)}</div><h3>Fabrikant ${o.id}</h3><p class="fitStatus">${fit} · ${o.weeks} weken</p><strong>${money(o.price*qty)}</strong><small>${money(o.price)} per stuk</small><div class="bidFit22" translate="no"><b>${localise(o.weeks<=target?'Waarom dit voorstel past':'Controleer de planning')}</b><p>${document.documentElement.lang==='en'?'Suitable for '+qty+' units of '+localise(project.metal)+'. '+(o.weeks<=target?'Within your delivery window.':'Later than requested.'):'Geschikt voor '+qty+' stuks in '+project.metal+'. '+(o.weeks<=target?'Binnen je levertermijn.':'Later dan gevraagd.')}</p></div><dl class="spec">${[['Levering',o.weeks+' weken'],['Op tijd',o.ontime+'%'],['Beoordeling',o.score.toFixed(1).replace('.',',')+' / 5'],capability,['ISO 9001',m.iso?'Ja':'Onbekend'],['Transport','Inclusief']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="btn small ${selected===o.id?'accent':'outline'}" data-bid="${o.id}" aria-pressed="${selected===o.id}">${selected===o.id?'Gekozen':'Kies offerte'} ${o.id}</button><button type="button" class="link ask22" data-ask="${o.id}">Vraag over voorstel</button></div></article>`
  }).join('');
 }
 $('#exampleTech').onchange=()=>{selected='';$('#award').hidden=true;$('#awardMessage').textContent='';offers()};
 $('#offers').onclick=e=>{
+ const ask=e.target.closest('[data-ask]');
+ if(ask){
+  const dialog=$('#ask22'),form=$('form',dialog),q=$('textarea',form);
+  const tech=$('#exampleTech').selectedIndex,p=projects[tech],o=bids.find(x=>x.index===tech&&x.id===ask.dataset.ask);
+  $('#quote22').textContent=localise('Fabrikant')+' '+o.id+' · '+localise(p.part)+' · '+money(p.qty*o.price);
+  form.reset();dialog.showModal();q.focus();
+  form.onsubmit=event=>{
+   if(event.submitter?.value==='close')return;
+   event.preventDefault();if(!q.value.trim()){q.focus();return}
+   NMUProject.create({tech,rev:'B',desc:p.part,metal:p.metal,dims:examples[tech][2].join(' × '),qty:p.qty,to:[o.id],due:$('#targetWeeks').value+' '+localise('weken'),plan:o.mode,total:(o.price*p.qty).toFixed(2),weeks:o.weeks,stage:'clarify',log:[['Inkoper · '+q.value.trim(),'Buyer · '+q.value.trim()]]});
+  };return;
+ }
  const summary=e.target.closest('[data-detail]');
  if(summary){
   const open=summary.getAttribute('aria-expanded')!=='true';
@@ -2061,12 +2098,9 @@ const hints=[
 ];
 function suggest(){
  const source=field('Omschrijving').value.trim(),tech=$('#tech');
- const qty=source.match(/^\s*(\d{1,7})\s*(?:x\s*)?(?=[a-zA-Z])/i);
- const grade=source.match(/\b(?:rvs\s*(?:304|316)L?|staal\s*S(?:235|355)|aluminium\s*(?:6082|7075|6061))\b/i);
- const metal=grade?.[0]||[['Rvs',/\b(rvs|stainless|inox)\b/i],['Staal',/\b(staal|steel)\b/i],['Aluminium',/\b(aluminium|aluminum)\b/i],['Messing',/\b(messing|brass)\b/i]].find(x=>x[1].test(source))?.[0];
- const index=[/frez|mill/i,/draai|bus(sen)?\b|turning|bushing/i,/laser/i,/beugel|bracket|plaatwerk|sheet metal/i].findIndex(x=>x.test(source));
+ const {qty,metal,index}=recognise(source);
  const values=[];
- if(qty&&+qty[1]>0&&!field('Aantal stuks').value)values.push(['Aantal stuks',qty[1]]);
+ if(qty&&!field('Aantal stuks').value)values.push(['Aantal stuks',qty]);
  if(!tech.selectedIndex&&index>=0)values.push(['Techniek',techs[index]]);
  if(!field('Materiaal').value&&metal)values.push(['Materiaal',metal]);
  const btn=$('#useSuggestion');
@@ -2122,7 +2156,113 @@ if(qp.get('bewerking')==='4')field('Soort opdracht').value='Terugkerend';
 if(qp.get('bewerking')==='5')$('details',quote).open=true;
 suggest();
 
-previewsReady=true;
+const text22=(nl,en)=>document.documentElement.lang==='en'?en:nl;
+const brief22=$('#briefText'), hint22=$('#briefSuggestion'), viewer22=$('#inspect22'), model22=$('.rotor');
+let provisional=null,declined22=false,zoom22=1;
+function recognise(source){
+ const qty=/^\d+\s*(?:mm\b|cm\b|[x×]\s*\d)/i.test(source)?null:source.match(/^\s*(\d{1,7})\s*(?:x\s*)?(?=[a-zA-Z])/i);
+ const grade=source.match(/\b(?:rvs\s*(?:304|316)L?|staal\s*S(?:235|355)|aluminium\s*(?:6082|7075|6061))\b/i);
+ const metal=grade?.[0]||[['Rvs',/\b(rvs|stainless|inox)\b/i],['Staal',/\b(staal|steel)\b/i],['Aluminium',/\b(aluminium|aluminum)\b/i],['Messing',/\b(messing|brass)\b/i]].find(x=>x[1].test(source))?.[0];
+ const index=[/frez|mill|lagerhui|bearing housing/i,/draai|(?:flens|lager|pas|\b)bus(sen)?\b|turning|bushing/i,/laser|sleufschijf/i,/kantwerk|buigwerk|beugel|bracket|plaatwerk|sheet metal/i].findIndex(x=>x.test(source));
+ return {qty:qty&&+qty[1]>0?qty[1]:'',metal,index};
+}
+function preview22(){
+ const {qty,metal,index}=recognise(brief22.value.trim());
+ const raw=brief22.value.trim();
+ $('#showFit').setAttribute('aria-haspopup',raw?'false':'dialog');
+ $('#showFit').setAttribute('aria-controls',raw?'quote':'proof');
+ $('#showFit').setAttribute('aria-label',raw?text22('Controleer je aanvraag voor de selectie','Review your request before matching'):text22('Wie kan dit maken?','Who can make this?'));
+ const auto=requestedTech===null&&!declined22&&index>=0;
+ hint22.hidden=!auto;
+ if(auto){
+  if(slide!==index)showPart(index);
+  provisional=index;
+  hint22.textContent=text22('Voorstel','Suggestion')+' · '+[qty,localise(metal||''),localise(displayTech(techs[index]))].filter(Boolean).join(' · ');
+  hint22.setAttribute('aria-label',hint22.textContent+text22(' • Klik om te kiezen',' • Click to select'));
+ }else provisional=null;
+ $$('#samples button').forEach((btn,i)=>btn.classList.toggle('predicted',i===provisional));
+ const finish=(auto||requestedTech===index)&&metal?metal:'';
+ const tint=/alum/i.test(finish)?1:/messing/i.test(finish)?2:/rvs/i.test(finish)?3:/staal/i.test(finish)?4:0;
+ $('#sample3d').dataset.finish=tint;
+ document.dispatchEvent(new Event('nmu:finish'));
+}
+brief22.addEventListener('input',()=>{declined22=false;preview22()});
+hint22.onclick=()=>{if(provisional!==null)chooseProcess(provisional);preview22();brief22.focus()};
+$('#chosenTech').addEventListener('click',()=>{declined22=true;preview22()});
+$('#samples').addEventListener('click',()=>{declined22=true;preview22()});
+document.addEventListener('nmu:language',preview22);
+function zoomTo(z){
+ zoom22=Math.max(1,Math.min(2,z));
+ $('#zoomValue').textContent=Math.round(100*zoom22)+'%';
+ $('#inspectStage').style.setProperty('--mag',zoom22);
+ $('#zoomLess').disabled=zoom22===1;$('#zoomMore').disabled=zoom22===2;
+}
+$('#zoomMore').onclick=()=>zoomTo(zoom22+.25);
+$('#zoomLess').onclick=()=>zoomTo(zoom22-.25);
+$('#resetView22').onclick=()=>{zoomTo(1);document.dispatchEvent(new Event('nmu:reset'))};
+$('#inspectOpen').onclick=()=>{
+ const [part,,dims]=examples[slide], dimensions=slide===1?['Diameter','Lengte']:['Lengte','Breedte',slide===0?'Hoogte':'Dikte'];
+ const values=dimensions.map((d,i)=>text22(d,slide===1?['Diameter','Length'][i]:['Length','Width',slide===0?'Height':'Thickness'][i])+' '+dims[i]+' mm');
+ $('#inspectTitle').textContent=localise(part);
+ const colour=Number($('#sample3d').dataset.finish);
+ const metal=colour&&model22.classList.contains('ready')?['','Aluminium','Messing','Rvs','Staal'][colour]:projects[slide].metal;
+ $('#finish22').textContent=localise(metal);
+ $('#measurements').replaceChildren(...values.map((v,i)=>{
+  const button=el('button',v);button.type='button';
+  button.onclick=()=>{
+   $$('#measurements button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   zoomTo(1);$('#dimensionView').hidden=false;model22.hidden=true;
+   $('#activeDimension').textContent=v;
+   $('#dimensionView img').src='identiteit/ab'+slide+'.svg';
+  };return button;
+ }));
+ const stage=$('#inspectStage');stage.append(model22);
+ $('#dimensionView').hidden=true;model22.hidden=false;
+ $('#inspect3d').onclick=()=>{zoomTo(1);$('#dimensionView').hidden=true;model22.hidden=false;$$('#measurements button').forEach(b=>b.setAttribute('aria-pressed','false'))};
+ zoomTo(1);viewer22.showModal();
+};
+$('#inspectStage').addEventListener('keydown',e=>{
+ if(e.key==='+'||e.key==='-'){e.preventDefault();zoomTo(zoom22+(e.key==='+'?.25:-.25))}
+});
+$('#inspectClose').onclick=()=>viewer22.close();
+viewer22.addEventListener('close',()=>{$('#turnControl').before(model22);model22.hidden=!$('#draftView').hidden});
+window.addEventListener('hashchange',()=>{if(viewer22.open)viewer22.close()});
+function fit22({found,materialType,hasDims,dims,flat}){
+ const block=el('div','','fit22');block.translate=false;
+ if(!found.length)return block;
+ const items=[
+  [text22('Bewerking','Process'),localise(displayTech(techs[$('#tech').selectedIndex-1])),true],
+  [text22('Serie','Batch'),field('Aantal stuks').value+text22(' stuks',' units'),true],
+  [text22('Materiaal','Material'),materialType?localise(materialType):text22('Nog opgeven','Not specified'),!!materialType],
+  [text22('Machinebereik','Machine size'),!hasDims?text22('Maten ontbreken','Dimensions missing'):flat&&dims.length<3?text22('Dikte ontbreekt','Thickness missing'):dims.join(' × ')+' mm',hasDims&&(!flat||dims.length===3)],
+  [text22('Levering','Delivery'),text22('Te bevestigen','To confirm'),false]
+ ];
+ for(const [k,v,ok] of items){
+  const cell=el('div','','');cell.append(el('small',k),el('strong',(ok?'✓ ':'')+v,ok?'fitOk':''));block.append(cell);
+ }
+ return block;
+}
+function calendar22(){
+ const table=$('#calendar22'),start=weekSelect.selectedIndex;
+ 
+ const from=Math.min(start,5);
+ table.replaceChildren(el('strong',text22('Eigen planning','My schedule')));
+ for(let i=from;i<from+3;i++)table.append(el('small',week(i+1).toLocaleDateString(document.documentElement.lang,{day:'numeric',month:'short'})));
+ techs.forEach((name,k)=>{
+  table.append(el('span',localise(displayTech(name))));
+  for(let i=from;i<from+3;i++){
+   const item=stored.find(s=>s.name===name&&s.week===i);
+   const button=el('button',item?item.until>Date.now()?text22('Optie','Held'):item.hours+text22(' u',' h'):'＋');
+   button.type='button';button.className=item?'free22':'';
+   button.setAttribute('aria-label',localise(displayTech(name))+' '+weekSelect.options[i].textContent+' '+button.textContent);
+   button.onclick=()=>{$$('#flexTech button')[k].click();weekSelect.selectedIndex=i;drawWeeks();if(item)document.getElementById('slot22-'+item.id)?.scrollIntoView({block:'center'});else $('#hours').focus()};
+   table.append(button);
+  }
+ });
+}
+document.addEventListener('nmu:language',()=>{calendar22();if(quote.index===1)shortlist();offers()});
+
+previewsReady=true;refreshFlex();
 updateFlex();quoteHints();$$('select:not(#flexWeek)').forEach(makeChoice);updatePreviews();
 window.addEventListener('pageshow',event=>{
  machineFields();syncChoices();quoteHints();updatePreviews();

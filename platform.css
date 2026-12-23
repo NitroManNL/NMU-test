@@ -1580,3 +1580,67 @@ html[data-stijl=ab] #workImage .jobCard{background:#071d36ed;color:white;text-sh
  html[data-stijl=ab] body .showcase #mainTitle{font-size:clamp(1.7rem,8.5vw,2rem)}
  #practice .jobTop strong{font-size:.78rem}
 }
+
+/* NMU 22 */
+#briefSuggestion{display:block;max-width:100%;margin:10px 0 0;background:#e8f2ff;color:#124eaa;border:1px solid #a6c6ed;border-radius:9px;padding:7px 12px;font-size:.88rem;text-align:left;overflow-wrap:anywhere}
+#briefSuggestion:after{content:'  ↗';font-weight:bold}
+html[data-stijl=ab] body main .showcase #werk #samples button.predicted{border-color:#4383e1;background:#edf5ff;box-shadow:inset 3px 0 #1259ed}
+#inspectOpen{position:absolute;z-index:3;bottom:1px;left:max(1px,calc(50% - 146px));display:grid;place-items:center;background:#f8fbffde;color:#17416e;border:1px solid #aac6e3;border-radius:50%;width:40px;height:40px}
+#inspectOpen svg{width:18px;height:18px}
+#inspectOpen:hover,#briefSuggestion:hover{background:white;border-color:#1259ed}
+#inspect22,#ask22{position:fixed;inset:0;margin:auto;max-height:94dvh;padding:clamp(15px,2vw,26px);width:min(94vw,800px);background:white;color:#0b1729;border:1px solid #c9daee;border-radius:20px;box-shadow:0 20px 70px #08234e38}
+#inspect22::backdrop,#ask22::backdrop{background:#071d3b99;backdrop-filter:blur(6px)}
+html:has(:is(#inspect22,#ask22)[open]){overflow:hidden}
+.inspectBar,#controls22,#measurements{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inspectBar{justify-content:space-between;margin-bottom:12px}
+#inspect22 h2,#ask22 h2{margin:0;font-size:1.55rem}
+#inspect22 small,#ask22 small{font-size:.87rem;color:#416081}
+#inspect22 button,#ask22 button:not(.btn),#calendar22 button{min-height:40px;min-width:40px;border-radius:10px;padding:6px 12px;background:#f1f6fc;color:#153a66;font-weight:600}
+#inspect22 button:hover,#inspect22 button[aria-pressed=true],#calendar22 button:hover{background:#deedff;color:#0646af}
+#inspect22 button:disabled{opacity:.55}
+#inspectStage{background:radial-gradient(ellipse,#d0e4fc,#eff6ff);display:grid;place-items:center;border:1px solid #ccdef1;border-radius:14px;overflow:hidden;height:min(56vh,58vw,485px)}
+#inspectStage .rotor,#dimensionView{grid-area:1/1;width:100%;max-width:78vh;transform:scale(var(--mag,1));transform-origin:center}
+#inspectStage .rotor canvas{touch-action:none}
+#dimensionView{display:grid;justify-items:center;position:relative;background:#f8fbff;height:100%}
+#dimensionView img{position:absolute;width:100%;height:100%;object-fit:contain}
+#activeDimension{align-self:end;margin:5px;background:#114eae;color:white;padding:5px 10px;border-radius:6px;z-index:1}
+#controls22,#measurements{justify-content:center;margin:12px 0}
+#controls22 output,#measurements button{font:400 .9rem NMUmono,monospace}
+#inspect22>small{text-align:center;display:block}
+#ask22{max-width:480px}
+#ask22 form{display:grid;gap:12px}
+#ask22 textarea{width:100%;margin-top:8px}
+#ask22 p{margin:0;color:#315072}
+#ask22 button.btn{justify-content:center;white-space:normal}
+.fit22{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;background:#f1f6fd;border:1px solid #d5e4f6;padding:14px;border-radius:12px}
+#shortlist .fit22 small{font-size:.83rem;margin:0 0 4px;color:#405978}
+.fit22 strong{font-size:.88rem;overflow-wrap:anywhere}
+.fitOk{color:#056958}
+.notes22{padding:10px 0;border-top:1px solid #dbe5f1;margin:8px 0}
+.notes22 summary{font-weight:600;color:#16498b;cursor:pointer;font-size:.93rem}
+.notes22 p{font-size:.93rem;color:#324e71;margin:6px 0}
+#practice .notes22 p{padding:8px 12px;background:#f2f7fd;border-radius:7px}
+#offers .bidFit22{background:#eff6fc;border-left:3px solid #4487e6;border-radius:5px;padding:10px 12px;font-size:.91rem;margin:12px 0;text-align:left}
+#offers .bidFit22 p{font-size:.9rem;line-height:1.42;margin:4px 0;color:#375372}
+#offers .ask22{font-size:.93rem;display:block;margin:10px auto 0;min-height:38px}
+#calendar22{display:grid;grid-template-columns:1.55fr repeat(3,minmax(0,1fr));align-items:center;gap:5px;margin:18px 0;font-size:.88rem}
+#calendar22 small{text-align:center;font-size:.8rem}
+#calendar22 button{min-width:0;padding:4px}
+#calendar22 .free22{background:#dff5ef;color:#076753}
+@media(max-width:600px){
+ #briefSuggestion{margin:5px auto 0;font-size:.79rem}
+ #inspect22 button{font-size:.82rem;padding:5px 7px;min-width:34px}
+ #measurements{gap:4px}
+ #inspect22 #measurements button{font-size:.72rem;min-height:34px}
+ #controls22{gap:5px}
+ #calendar22{font-size:.77rem}
+}
+#inspect22 .inspectBar h2{display:inline-block;margin:0 12px 0 0}
+#inspect22 .inspectBar small:first-child{display:block;color:#1751a3;font-family:NMUmono,monospace}
+#inspect22 .inspectBar>div{max-width:calc(100% - 55px)}
+#inspect22 #finish22{display:inline-block}
+@media(max-width:600px){
+ #inspect22 h2{font-size:1.15rem}
+ #inspect22 #finish22{display:block}
+ #ask22 .btn{font-size:.92rem;padding-inline:8px}
+}

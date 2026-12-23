@@ -17,3 +17,23 @@ assert.equal(api.all()[0].stage,'declined');assert.equal(api.replace(id,example)
 box.get('pageshow')();api.create({...example,to:[]});
 assert.equal(api.all()[0].stage,'draft');
 console.log('Practice project checks passed');
+box.get('pageshow')();
+api.create({...example,nda:false,total:250,weeks:3,stage:'clarify',log:[['Vraag','Question']]});
+api.render();
+assert.match(host.innerHTML,/Vraag over voorstel beantwoorden/);
+host.querySelectorAll=()=>[{value:'<answer>',reportValidity:()=>true}];
+click('answer');
+assert.equal(api.all()[0].stage,'offer');
+assert.equal(api.all()[0].total,250);
+assert.match(host.innerHTML,/&#60;answer/);
+ctx.location.search='?inkoper';api.render();click('choose');
+ctx.location.search='?fabrikant';api.render();click('confirm');click('start');click('ship');
+ctx.location.search='?inkoper';api.render();click('receive');
+assert.equal(api.all()[0].stage,'done');assert.equal(api.all()[0].history.length,5);
+const source=fs.readFileSync(__dirname+'/../index.html','utf8');
+const read=vm.runInNewContext('('+source.match(/function recognise\(source\)\{[\s\S]*?\n\}/)[0]+')');
+for(const [term,n,metal,idx] of [['250 aluminium flensbussen','250','Aluminium',1],['50 rvs-beugels','50','Rvs',3],['80 steel laser cut plates','80','Staal',2],['2 lagerhuizen','2',undefined,0],['onderdeel','',undefined,-1]]){
+ const part=read(term);
+ assert.deepEqual([part.qty,part.metal,part.index],[n,metal,idx]);
+}
+console.log('Proposal, history and suggestion checks passed');

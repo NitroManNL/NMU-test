@@ -242,7 +242,7 @@ body{background:linear-gradient(115deg,#f8f9fd,#f2f3fb);color:#12152a;min-height
  .railToggle{padding:7px 10px}
 }
 @media(max-width:365px){.rail nav a{gap:5px;font-size:12px}.rail nav a svg{width:14px}}
-.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=6ddbf93a19"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="platform.css?v=6005465206"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=f5be313818"></script></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
+.bar{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/language.css?v=e4047221c8"><script defer src="assets/language.js?v=4fd2249dd2"></script><link rel="stylesheet" href="identiteit/stijlen.css"><script src="assets/flow.js?v=ed39fe0194"></script><script src="werk-thema.js"></script><link rel="stylesheet" href="werk.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="platform.css?v=a569da2c5e"><link rel="preload" href="identiteit/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin><script src="assets/project.js?v=06df2502a4"></script></head><body><main id="root">Mijn NMU laden…</main><div id="toast" role="status" hidden></div><script>'use strict';
 const $=q=>document.querySelector(q), root=$('#root');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=c=>Number(c/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),date=t=>new Date(t*1000).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
@@ -533,6 +533,8 @@ function dashboard(all,buys,jobs,orders,income){
  let body='<div class="welcome">'+intro+'</div>'+taskPanel(all)+stats(summary);
  if(buying)body+='<div class="cols">'+buyerCard+purchaseCard(purchased)+'</div>';
  if(production){
+  const d=S.commercial;
+  body+=card('Resultaten uit de oefendata · 30 dagen',stats([['Passende aanvragen',d.matches],['Offertes',d.quotes],['Gewonnen',d.orders],['Orderwaarde',eur(d.value)],['Geboekte Flex-uren',d.hours+' uur']]));
   const chart=S.commercial.invited||S.commercial.quotes||S.commercial.orders?trend(S.commercial.trend):empty('Je eerste uitnodigingen en offertes verschijnen hier.');
   body+='<div class="cols">'+sellerCard+card('Verkoop in de afgelopen 30 dagen',chart+link('werk','Bekijk alle resultaten →'))+'</div>'
  }else if(owner())body+=card('',disclosure('Wil je ook produceren?','<p>Voeg je machines en doorlooptijd toe zodat NMU je kan voorstellen bij passende aanvragen.</p>'+link('bedrijf','Naar je productieprofiel →')));

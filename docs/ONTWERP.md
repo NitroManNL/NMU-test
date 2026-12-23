@@ -101,3 +101,17 @@ De registratie, rechten en orderverwerking staan op de aparte ontwikkeltak platf
 - Het technische overzicht bij de aanvraag leest de huidige formulierwaarden. Een lege waarde blijft leeg. Op mobiel staan de vier belangrijkste gegevens bij elkaar. De voorgestelde materiaalnaam volgt de taal van de interface. Vrije gebruikersinvoer wordt niet automatisch vertaald.
 - Mijn NMU groepeert de stappen van een oefenproject in aanvraag, voorstel, productie en levering. De status en de primaire knop tonen de volgende handeling. De miniaturen zijn voorbeelden per bewerking, geen weergave van een upload. De oefenomgeving, gegevensopslag en servergrens van versie 20 blijven gelijk.
 - Controleer bij wijzigingen op een smal en breed scherm de vier voorbeeldonderdelen, wisselen van taal, foutmeldingen, fabrikantenkaart, suggesties, selectie, bevestiging en herhaalserie. Draai daarnaast node tests/pilot.cjs, node tests/models.cjs en node tests/project.cjs.
+
+## Versie 22 • 23 december 2026
+
+### Proef in vijf minuten
+
+1. Typ “250 aluminium flensbussen” en controleer de suggestie. Een expliciete proceskeuze heeft voorrang. De herkenning gebruikt lokale taalregels en genereert geen CAD-bestand. De voorbeeldmaten zijn geen ingevulde productspecificaties.
+2. Vergroot het model. Sleep horizontaal of verticaal, zoom in en kies een maat om de voorbeeldtekening te openen. De WebGL-weergave toont een materiaalindruk. Bij ontbrekende WebGL-ondersteuning blijft een vaste voorbeeldafbeelding beschikbaar.
+3. Start de aanvraag, neem het voorstel over en controleer de bewerking. Alleen ingevulde criteria worden getoetst aan fictieve machineprofielen. De fabrikant beoordeelt uiteindelijke haalbaarheid, materiaalkwaliteit en levering.
+4. Open een voorbeeldofferte en kies Vraag over voorstel. Wissel van rol in Mijn NMU en geef antwoord. Controleer het bedrag, bevestig als beide partijen en volg productie en levering. Bekijk het tijdstip van iedere stap. Een nieuwe revisie vervangt eerdere voorstellen. Bijlagen worden niet opgeslagen.
+5. Kies als fabrikant NMU Flex. Bewaar uren, open Eigen capaciteitsplanning en wissel van week of bewerking. De tabel toont drie weken binnen een periode van acht weken. Alleen de oefening in dit tabblad gebruikt de planning. Het dashboard toont aparte voorbeeldresultaten over dertig dagen.
+
+### Grenzen
+
+Er is geen serververbinding toegevoegd. De pilot verstuurt geen aanvragen, gegevens of bestanden en sluit geen overeenkomsten. Rollen in hetzelfde tabblad zijn een demonstratie van de workflow. Gebruik alleen fictieve gegevens. Echte accounts, toegangscontrole, registratie van pilotinteresse en orderverwerking vereisen de afzonderlijke serveromgeving en de controles uit versie 20.

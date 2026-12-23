@@ -1,6 +1,21 @@
 (()=>{
 'use strict';
 const strings={
+"Voorbeeldonderdeel":"Sample part",
+"Voorbeeldmaten in mm. Je aanvraag blijft ongewijzigd.":"Sample dimensions in mm. Your request stays unchanged.",
+"Onderdeel vergroten":"Enlarge part",
+"Vraag over voorstel":"Ask about proposal",
+"Technische vraag voor de fabrikant":"Technical question for the manufacturer",
+"Vraag vastleggen in Mijn NMU":"Save question in My NMU",
+"Waarom dit voorstel past":"Why this fits",
+"Controleer de planning":"Check the schedule",
+"Eigen capaciteitsplanning":"My capacity schedule",
+"Alleen zichtbaar in deze oefening. Kies een vrij vak om uren in te plannen.":"Only visible in this exercise. Select an empty cell to schedule hours.",
+"Gegevens en afspraken":"Data and terms",
+"Deze profielen zijn fictief. De selectie controleert technische gegevens, geen bedrijfsidentiteit of beschikbaarheid. Alleen jouw gekozen voorbeelden komen in het project. Een NDA is hier een simulatie.":"These profiles are fictional. Matching checks technical data, not company identity or availability. Only selected examples are included in the project. The NDA is simulated.",
+"Resultaten uit de oefendata · 30 dagen":"Sample results \u00b7 30 days",
+"Voer uitsluitend fictieve gegevens in. Er wordt geen bericht verzonden.":"Use sample data only. No message will be sent.",
+
  "Beschrijf wat je wilt laten maken. NMU laat zien welke Nederlandse fabrikanten bij je opdracht passen, ook zonder tekening.": "Tell us what you need made. NMU shows you which Dutch manufacturers fit your job, even without a drawing.",
  "Dezelfde serie opnieuw nodig?": "Need another batch?",
  "Neem de laatste revisie als uitgangspunt. Pas het aantal en de gewenste leverdatum aan. De fabrikant beoordeelt de nieuwe planning en prijs.": "Start from the latest revision. Update the quantity and delivery date. The manufacturer reviews the schedule and price for the new batch.",

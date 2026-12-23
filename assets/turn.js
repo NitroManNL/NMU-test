@@ -5,12 +5,12 @@
  const control=document.getElementById('turnControl'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const poster=box.querySelector('img');
  let gl,program,spin=!reduced.matches,rotation,count,seen=false,ready=false,loading=false;
- let angle=.61,drag=null,frame=0,last=0,model=0,vertices,indices,generation=0;
+ let pitch=0,angle=.61,drag=null,frame=0,last=0,model=0,vertices,indices,generation=0;
  const names=['lager','mesh1','mesh2','mesh3'],meshes=[],pending=[];
  function swap(){
   const index=Number(canvas.dataset.part||0);
   if(model===index){if(seen&&!document.hidden)load();return}
-  model=index;angle=.61;drag=null;last=0;generation++;
+  model=index;pitch=0;angle=.61;drag=null;last=0;generation++;
   fallback();
   if(seen&&!document.hidden)load();
  }
@@ -29,7 +29,8 @@
   if(canvas.width!==w){canvas.width=w;canvas.height=Math.round(w*60/87)}
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniform2f(rotation,angle,[.5,.44,.7,.5][model]);
+  gl.uniform2f(rotation,angle,[.5,.44,.7,.5][model]+pitch);
+  gl.uniform1i(gl.getUniformLocation(program,'finish'),Number(canvas.dataset.finish)||0);
   gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
   if(!box.classList.contains('ready')){
    if(gl.getError()!==gl.NO_ERROR){fallback();return}
@@ -90,6 +91,7 @@ varying vec3 N;
 varying vec3 V;
 varying vec3 localN;
 float soft(float v,float w){return exp(-v*v/(w*w));}
+uniform int finish;
 float grain(vec2 seed){
  vec3 v=fract(vec3(seed.xyx)*vec3(.1031,.1030,.0973));
  v+=dot(v,v.yzx+33.33);
@@ -139,7 +141,10 @@ void main(){
  l+=.04*(grain(vec2(floor(brushing),8.))-.5)+.028*(grain(floor((P.xy+P.zz)*6.))-.5);
  l=clamp(l*ambient,.065,1.);
  vec3 col=vec3(l*.986,l*1.012,l*1.052)+vec3(-.018,.002,.033)*(1.-l);
- if(model>.5&&model<1.5)col=vec3(l*1.18,l*.90,l*.49)+vec3(0.,.04,.24)*smoothstep(.73,1.,l);
+ if(finish==1)col=mix(col,vec3(l),.45)*1.045;
+ if(finish==3)col=mix(col,vec3(l),.38);
+ if(finish==4)col*=.84;
+ if(finish==2||(finish==0&&model>.5&&model<1.5))col=vec3(l*1.18,l*.90,l*.49)+vec3(0.,.04,.24)*smoothstep(.73,1.,l);
  gl_FragColor=vec4(col,1.);
 }
 `);
@@ -203,23 +208,29 @@ void main(){
  canvas.addEventListener('webglcontextrestored',()=>{if(seen)load()});
  canvas.onpointerdown=e=>{
   if(!ready||!e.isPrimary||e.button!==0)return;
-  drag={x:e.clientX,angle,id:e.pointerId};
+  drag={x:e.clientX,y:e.clientY,pitch,angle,id:e.pointerId};
   canvas.setPointerCapture(e.pointerId);
  };
  canvas.onpointermove=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x;
-  if(Math.abs(dx)<3&&spin)return;
+  const dy=e.clientY-drag.y;
+  if(Math.hypot(dx,dy)<3&&spin)return;
+  pitch=drag.pitch+dy*3/canvas.clientHeight;
   if(spin)toggle(false);
   angle=drag.angle+dx*4/canvas.clientWidth;schedule();
  };
  canvas.onlostpointercapture=()=>{drag=null};
  canvas.onkeydown=e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+   e.preventDefault();pitch+=(e.key==='ArrowUp'?-1:1)*Math.PI/12;toggle(false)
+  }else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
    e.preventDefault();angle+=(e.key==='ArrowRight'?1:-1)*Math.PI/12;toggle(false)
   }else if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(!spin)}
  };
  function resume(){last=0;if(!seen||document.hidden){cancelAnimationFrame(frame);frame=0;return}load();schedule()}
+ document.addEventListener('nmu:finish',schedule);
+ document.addEventListener('nmu:reset',()=>{angle=.61;pitch=0;toggle(false);schedule()});
  document.addEventListener('visibilitychange',resume);
  if(!window.ResizeObserver||!window.IntersectionObserver)return;
  swap();
